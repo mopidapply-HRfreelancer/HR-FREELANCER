@@ -22,11 +22,6 @@ section{padding:56px 0 8px}
 p{margin:0 0 12px}.mut{color:var(--mut)}
 .ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ic.f{fill:currentColor;stroke:none}
-/* intro */
-#intro{position:fixed;inset:0;z-index:20;background:#141414;display:grid;place-items:center;transition:clip-path .7s cubic-bezier(.7,0,.2,1);clip-path:circle(150%);cursor:pointer}
-#intro svg{width:96px;height:96px;animation:flip 1.2s ease}
-#intro.go{clip-path:circle(0);pointer-events:none}
-@keyframes flip{from{transform:perspective(500px) rotateY(-180deg) scale(.4);opacity:0}}
 /* nav */
 nav{position:sticky;top:0;z-index:6;background:#101010f2;border-bottom:1px solid #ffffff18}
 nav div{max-width:1080px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:22px}
@@ -273,10 +268,6 @@ main,nav,footer{position:relative;z-index:1}nav{position:sticky}
 .card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px 200px at var(--mx,50%) var(--my,0),#e9d7b822,transparent 70%)}
 .card:hover:before{opacity:1}
 section+section:before{content:"";display:block;height:1px;margin-bottom:0;background:linear-gradient(90deg,transparent,#e9d7b833,transparent)}
-.mq{overflow:hidden;border-block:1px solid #ffffff12;margin:48px -20px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.mq div{display:flex;gap:44px;width:max-content;padding:18px 0;animation:mq 38s linear infinite}
-.mq span{font:400 22px var(--serif);color:#cfc3b3;white-space:nowrap}.mq span:after{content:"\2726";margin-left:44px;color:var(--o);font-size:14px}
-@keyframes mq{to{transform:translateX(-50%)}}.mq:hover div{animation-play-state:paused}
 nav a.l.on{color:#fff;box-shadow:0 2px 0 var(--o)}
 .js .rv.in .grid>.card,.js .rv.in .steps>.card{animation:up .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
 @keyframes up{from{opacity:0;transform:translateY(22px)}}
@@ -284,7 +275,7 @@ nav a.l.on{color:#fff;box-shadow:0 2px 0 var(--o)}
 #done:not([hidden]) h2:before{content:"\2713";display:grid;place-items:center;width:72px;height:72px;margin:0 auto 18px;border-radius:50%;font:400 34px Inter;color:#1e1812;background:linear-gradient(180deg,#f3e4c8,#d9bf94);box-shadow:0 0 0 8px #e9d7b81f;animation:pop2 .6s cubic-bezier(.2,.9,.3,1.4) both}
 @keyframes pop2{from{transform:scale(.3);opacity:0}}
 #shr{color:#999}
-@media(max-width:640px){.mq{margin-inline:-14px}.trust{padding:24px}}
+@media(max-width:640px){.trust{padding:24px}}
 
 /* single-flow form */
 .formwrap{max-width:780px}
@@ -433,7 +424,7 @@ body{counter-reset:sec}
 main>section>h2:before{counter-increment:sec;content:counter(sec,decimal-leading-zero);display:block;font:600 64px/1 "Cormorant Garamond",serif;color:transparent;-webkit-text-stroke:1px #e7704c99;margin-bottom:4px}
 main>section:nth-of-type(odd){position:relative;isolation:isolate}
 main>section:nth-of-type(odd):before{content:"";position:absolute;inset:0 -4%;background:#ffffff05;transform:skewY(-1.2deg);z-index:-1;pointer-events:none}
-@media print{.ann,nav,#pg,#dock,#done,#f,#contact,#portal,#stats,.hero,.btn,.cta,.skip,#stage,details,footer,#intro{display:none!important}body{background:#fff;color:#000}*{color:#000!important;background:none!important;box-shadow:none!important;-webkit-text-stroke:0!important}section{break-inside:avoid}.tl li{opacity:1;transform:none}}
+@media print{.ann,nav,#pg,#dock,#done,#f,#contact,#portal,#stats,.hero,.btn,.cta,.skip,#stage,details,footer{display:none!important}body{background:#fff;color:#000}*{color:#000!important;background:none!important;box-shadow:none!important;-webkit-text-stroke:0!important}section{break-inside:avoid}.tl li{opacity:1;transform:none}}
 
 /* ---- Dark form, choice cards, tracker ---- */
 #f{background:transparent;color-scheme:dark;color:#f1ebe6}
@@ -542,6 +533,31 @@ nav .l.on{color:#f2b38f;background-size:100% 1px}
 @media(max-width:760px){.audience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.audience-card{padding:16px}}
 @media(max-width:480px){.fld[data-group-title]{grid-column:1/-1!important}.audience-grid{grid-template-columns:1fr;gap:9px}.audience-card{display:grid;grid-template-columns:30px 1fr;column-gap:10px;align-items:start;padding:14px}.audience-card .ic{grid-row:1/3;width:24px;height:24px;margin:1px 0 0}.audience-card h3{margin:0 0 4px}.audience-card p{grid-column:2}.fld[data-group-title]{margin-top:19px;padding-top:13px}#f .ph{grid-template-columns:1fr!important;gap:7px}.meeting-note{padding-right:10px}.hero .row>a{width:100%}}
 @media(hover:none){.audience-card:hover{transform:none}}
+
+/* Calm, consistent motion and clearer visual hierarchy */
+main>section>h2:before{display:none}
+main>section:nth-of-type(odd):before{content:none}
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .42s ease,transform .42s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.card{transform:none!important;transform-style:flat!important;transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease}
+.card .ic{transform:none!important}
+.card:hover{transform:translateY(-2px)!important;box-shadow:0 12px 28px #0003}
+.audience-card:hover{transform:translateY(-2px)}
+.cta,.btn,.pill,.phase a{transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease,filter .2s ease}
+.cta:hover,.btn:hover{transform:translateY(-1px)}
+.how details,.how details[open]{transform:none;transition:background-color .2s ease,border-color .2s ease}
+#done:not([hidden]){animation:soft-in .22s ease both}
+@keyframes soft-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+section+section:before{display:none}
+main>section{border-top:1px solid #ffffff12}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.card:hover,.audience-card:hover,.cta:hover,.btn:hover{transform:none!important}#done:not([hidden]){animation:none}}
+
+.js .rv.in .grid>.card,.js .rv.in .steps>.card{animation:none!important}
+.card:before{display:none!important}
+#done:not([hidden]) h2:before{animation:none!important}
+.btn,.cta,.pill,.phase a{box-shadow:none!important}
+.trust,.contact,.how details,#dock{box-shadow:none}
+form{box-shadow:0 18px 48px #0003}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="logo" viewBox="0 0 301 301"><rect x=".3" y=".6" width="300" height="300" rx="68" fill="#E7704C"/><path fill="#1E1E1E" d="M47.3 68c-.6-10.3 8.8-10.5 15.1-4.6 14.6 11 29.1 22.1 43.6 33.1 1 .8 1.4 1.6 1.4 2.9-.1 45.9.4 91.9 0 137.8-.7 8.4-10.4 7.3-15.1 2.6-12.8-9.8-25.5-19.7-38.3-29.5-7.6-5.7-6.6-4-6.7-13.4V68z"/><path fill="#1E1E1E" d="M255 68c.6-10.3-8.8-10.5-15.1-4.6-14.6 11-29.1 22.1-43.6 33.1-1 .8-1.4 1.6-1.4 2.9.1 45.9-.3 91.9 0 137.8.7 8.4 10.4 7.3 15.1 2.6 12.8-9.8 25.5-19.7 38.3-29.5 7.6-5.7 6.6-4 6.7-13.4V68z"/><path fill="#1E1E1E" d="M181.8 193.8c.1 4.2-1.6 7.1-4.9 9.5-7 5-13.9 10.2-20.9 15.3-3.2 2.3-5.8 2.2-8.9-.2-6.8-5.2-13.6-10.4-20.6-15.4-3.3-2.4-6.1-4.9-6-9.1v-86.4c38.4 25.1 22.9 25.1 61.3 0v86.3z"/></symbol>
@@ -561,85 +577,74 @@ nav .l.on{color:#f2b38f;background-size:100% 1px}
 <symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
 <symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
 <symbol id="vid" viewBox="0 0 24 24"><path d="M3 7.5h11a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 14 16.5H3A1.5 1.5 0 0 1 1.5 15V9A1.5 1.5 0 0 1 3 7.5z M15.5 11 21 8v8l-5.5-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol></defs></svg>
-<a class="skip" href="#f">Skip to the application</a><div id="pg" aria-hidden="true"></div><div id="intro"><svg aria-hidden="true"><use href="#logo"/></svg><span style="position:absolute;bottom:28px;left:0;right:0;text-align:center;font-size:13px;color:#999">Click to skip</span></div>
+<a class="skip" href="#f">Skip to the application</a><div id="pg" aria-hidden="true"></div>
 <a class="ann" href="#f"><b>GET STARTED</b><span>Book a quick 10-minute introductory meeting</span><span aria-hidden="true">→</span></a>
 <nav aria-label="Main"><div><a class="brand" href="#top" aria-label="Mopid home"><svg aria-hidden="true"><use href="#logo"/></svg>Mopid</a><a class="l" href="#about">About Mopid</a><a class="l" href="#do">Responsibilities</a><a class="l" href="#how">How It Works</a><a class="l" href="#faq">FAQ</a><a class="pill" href="#portal">Freelancer Portal</a><a class="cta" href="#f">Apply Now</a><details class="mm"><summary>Menu</summary><div><a href="#about">About Mopid</a><a href="#earn">Earnings</a><a href="#do">Responsibilities</a><a href="#how">How It Works</a><a href="#portal">Freelancer Portal</a><a href="#faq">FAQ</a></div></details></div></nav>
 <noscript><p style="padding:20px;text-align:center;background:#1a1a1a">The application form needs JavaScript. You can apply on WhatsApp at +91 81236 76464 or email support@mopid.me.</p></noscript>
 <main id="top"><noscript><p class="mut" style="padding:16px;text-align:center">Our application form needs JavaScript. Please turn it on, or message us on WhatsApp.</p></noscript>
 <div class="hero">
-<div><h1>Just 10 Minutes to Get Started. Your Talent, Your Earnings.</h1>
-<p class="lead">Explore a flexible freelance HR opportunity with MOPID. Have a quick introductory conversation with our team and discover how you can earn through successful recruitment.</p>
-<div class="chips"><span>10-minute introductory meeting</span><span>Flexible remote working</span><span>Earn through successful placements</span><span>Beginners welcome</span><span>No application fee</span></div>
+<div><h1>Start with a 10-minute conversation.</h1>
+<p class="lead">Explore freelance recruitment with MOPID. Ask questions and see if it fits.</p>
+<div class="chips"><span>Flexible freelance work</span><span>Beginners welcome</span><span>No application fee</span></div>
 <div class="row"><a class="cta" href="#f">Get Started – Book Your Meeting</a><a class="btn g" href="https://wa.me/918123676464?text=Hi%2C%20I%20came%20across%20the%20MOPID%20HR%20Freelancer%20opportunity.%20I%20would%20like%20to%20know%20more%20about%20how%20it%20works." target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true" viewBox="0 0 24 24"><use href="#wa"/></svg>Talk to Our Team on WhatsApp</a></div>
-<p class="cred">Your skills. Your time. Your earnings. Work independently according to your availability and ability. Earnings depend on your contribution, successful placements and applicable payout terms; they are not guaranteed.</p>
-<ul class="tr"><li><svg class="ic" aria-hidden="true"><use href="#shield"/></svg>No application fee</li><li><svg class="ic" aria-hidden="true"><use href="#clock"/></svg>Flexible working arrangements</li><li><svg class="ic" aria-hidden="true"><use href="#pin"/></svg>Beginners welcome</li></ul><nav class="phase" aria-label="Get started"><a href="#about"><b>01</b>Discover the Mopid freelance opportunity</a><a href="#f"><b>02</b>Apply to become a Mopid freelance recruiter</a><a href="#portal"><b>03</b>Get hired, then open your Freelancer Portal</a></nav></div>
+<p class="cred">Work around your availability. Earnings depend on successful placements and are not guaranteed.</p>
+</div>
 <div id="stage" aria-hidden="true"><canvas id="net"></canvas><div id="core"><svg viewBox="0 0 301 301" aria-hidden="true"><use href="#logo"/></svg></div></div>
 </div>
 
-<div class="mq" aria-hidden="true"><div><span>BPO and BPM</span><span>Customer support</span><span>Sales</span><span>Collections</span><span>Store operations</span><span>Delivery operations</span><span>Voice and non-voice hiring</span><span>BPO and BPM</span><span>Customer support</span><span>Sales</span><span>Collections</span><span>Store operations</span><span>Delivery operations</span><span>Voice and non-voice hiring</span></div></div>
-<p id="stats" class="stats" hidden><b id="stn">0</b> applications received so far.</p><section id="about" class="rv"><div class="split"><div><h2>About Mopid</h2><p class="lead">Mopid is a frontline hiring partner helping businesses hire teams across India.</p><div class="row"><a class="btn g" href="https://mopid.me/" target="_blank" rel="noopener">Know More About Mopid ↗</a><button type="button" class="btn g" onclick="print()">Print summary</button><button id="share" type="button" class="btn g">Share Mopid</button></div></div>
-<div class="facts"><div><b>BPO and BPM</b>Hiring for voice and non-voice processes.</div><div><b>Customer support, sales and collections</b>People-facing teams for growing businesses.</div><div><b>Store and delivery operations</b>Store, delivery, warehouse and field roles.</div><div><b>High-volume hiring</b>Other frontline requirements across India. <a href="https://mopid.me/about/" target="_blank" rel="noopener">Read more on mopid.me</a></div></div></div></section>
 
-<section id="earn" class="rv"><h2>Work that <em>adds up.</em></h2><p class="lead">Two numbers to know before you apply.</p>
+<p id="stats" class="stats" hidden><b id="stn">0</b> applications received so far.</p><section id="about" class="rv"><div class="split"><div><h2>About Mopid</h2><p class="lead">Mopid helps businesses hire frontline teams across India.</p><p class="mut">Operated by Tapmark Private Limited, Bengaluru.</p><div class="row"><a class="btn g" href="https://mopid.me/" target="_blank" rel="noopener">About Mopid ↗</a></div></div>
+<div class="facts"><div><b>Customer support</b>Voice and non-voice teams.</div><div><b>Sales and collections</b>People-focused roles.</div><div><b>Store and delivery</b>Frontline operations.</div><div><b>Across India</b>High-volume hiring for growing teams.</div></div></div></section>
+
+<section id="earn" class="rv"><h2>How the freelance work works</h2><p class="lead">Flexible hours. Performance-based earnings.</p>
 <div class="earn">
-<div class="card"><h3>Potential additional income</h3><div class="big">Performance-based</div><p>Potential additional income alongside other work. Earnings are not guaranteed and are not a fixed salary.</p><p class="sub">Earnings depend on successful recruitment and the applicable payout terms, which our team explains during the initial discussion.</p></div>
-<div class="card"><h3>Focused effort</h3><div class="big">1HR+</div><p>One hour or more of continuous, focused effort on recruitment activities.</p></div>
+<div class="card"><h3>Earnings</h3><div class="big">Per placement</div><p>Potential additional income depends on successful recruitment and the payout terms explained by our team. It is not guaranteed.</p></div>
+<div class="card"><h3>Time</h3><div class="big">1+ hour</div><p>At least one hour of focused recruitment work. Your involvement depends on availability and engagement needs.</p></div>
 </div></section>
 
-<section id="voices" class="rv" hidden><h2>In their words</h2><div class="vgrid"></div></section><section id="do" class="rv"><h2>What you’ll do</h2><p class="mut">No HR background needed to understand the role: you help candidates find the right opportunity and help Mopid’s team move hiring forward.</p>
+<section id="voices" class="rv" hidden><h2>In their words</h2><div class="vgrid"></div></section><section id="do" class="rv"><h2>What you’ll do</h2><p class="mut">Help candidates find suitable opportunities and support Mopid’s hiring team. No HR background needed.</p>
 <div class="grid">
-<div class="card"><span class="n">01</span><svg class="ic" aria-hidden="true"><use href="#search"/></svg><h3>Candidate Sourcing</h3><p>Identify and connect with potential candidates for available recruitment requirements.</p></div>
-<div class="card"><span class="n">02</span><svg class="ic" aria-hidden="true"><use href="#screen"/></svg><h3>Initial Screening</h3><p>Understand candidate profiles, interests and suitability.</p></div>
-<div class="card"><span class="n">03</span><svg class="ic" aria-hidden="true"><use href="#chat"/></svg><h3>Candidate Communication</h3><p>Contact candidates, explain opportunities and answer basic questions.</p></div>
-<div class="card"><span class="n">04</span><svg class="ic" aria-hidden="true"><use href="#cal"/></svg><h3>Candidate Coordination</h3><p>Help candidates understand next steps and coordinate with hiring teams.</p></div>
-<div class="card"><span class="n">05</span><svg class="ic" aria-hidden="true"><use href="#loop"/></svg><h3>Recruitment Follow-ups</h3><p>Maintain communication and support the recruitment process.</p></div></div></section>
+<div class="card"><span class="n">01</span><svg class="ic" aria-hidden="true"><use href="#search"/></svg><h3>Candidate Sourcing</h3><p>Find candidates for open roles.</p></div>
+<div class="card"><span class="n">02</span><svg class="ic" aria-hidden="true"><use href="#screen"/></svg><h3>Initial Screening</h3><p>Learn about candidates and their interests.</p></div>
+<div class="card"><span class="n">03</span><svg class="ic" aria-hidden="true"><use href="#chat"/></svg><h3>Candidate Communication</h3><p>Explain roles and answer basic questions.</p></div>
+<div class="card"><span class="n">04</span><svg class="ic" aria-hidden="true"><use href="#cal"/></svg><h3>Candidate Coordination</h3><p>Help candidates through the next steps.</p></div>
+<div class="card"><span class="n">05</span><svg class="ic" aria-hidden="true"><use href="#loop"/></svg><h3>Recruitment Follow-ups</h3><p>Follow up and keep communication clear.</p></div></div></section>
 
-<section id="who" class="rv"><span class="tag">Open to every background</span><h2>Your experience can start anywhere.</h2><p class="lead">Students, working professionals, freelancers, freshers, career changers, homemakers and retirees are all welcome to explore this opportunity. You do not need an HR background.</p>
-<p class="mut audience-intro">If you’re interested in recruitment, willing to learn, or already good at connecting with people, there may be a way to contribute that fits your availability.</p>
-<div class="audience-grid"><article class="audience-card"><svg class="ic" aria-hidden="true"><use href="#screen"/></svg><h3>Students & freshers</h3><p>Build practical recruitment and communication skills alongside your studies or as you start your career.</p></article><article class="audience-card"><svg class="ic" aria-hidden="true"><use href="#case"/></svg><h3>Working professionals</h3><p>Explore freelance recruitment around your existing work and available time.</p></article><article class="audience-card"><svg class="ic" aria-hidden="true"><use href="#chat"/></svg><h3>Freelancers & consultants</h3><p>Use your network, sourcing strengths or people skills in an independent engagement.</p></article><article class="audience-card"><svg class="ic" aria-hidden="true"><use href="#loop"/></svg><h3>Career changers</h3><p>Explore recruitment from a different field. Previous HR experience is not required.</p></article><article class="audience-card"><svg class="ic" aria-hidden="true"><use href="#users"/></svg><h3>Returning to work</h3><p>Learn about a flexible opportunity that can work with your current responsibilities.</p></article><article class="audience-card"><svg class="ic" aria-hidden="true"><use href="#globe"/></svg><h3>Every industry, every path</h3><p>Whatever your background, you’re welcome to apply and find out whether the engagement suits you.</p></article></div>
-<p class="note">There’s no fee to apply and no previous HR experience required. The team will explain responsibilities, availability and payout terms before you decide whether to proceed. Selection is subject to suitability.</p></section>
+<section id="who" class="rv"><span class="tag">Open to every background</span><h2>Your experience can start anywhere.</h2><p class="lead">Any background is welcome: students, professionals, freelancers, freshers, career changers, homemakers and retirees. No HR experience required.</p>
+<p class="mut audience-intro">Interested in people, communication or learning recruitment? Explore whether the flexible engagement fits your schedule.</p>
+<div class="audience-grid"><article class="audience-card"><svg class="ic" aria-hidden="true"><use href="#screen"/></svg><h3>Students & freshers</h3><p>Build practical skills alongside study or as you start your career.</p></article><article class="audience-card"><svg class="ic" aria-hidden="true"><use href="#case"/></svg><h3>Working professionals</h3><p>Fit recruitment work around your current schedule.</p></article><article class="audience-card"><svg class="ic" aria-hidden="true"><use href="#chat"/></svg><h3>Freelancers & consultants</h3><p>Use your network and people skills independently.</p></article><article class="audience-card"><svg class="ic" aria-hidden="true"><use href="#loop"/></svg><h3>Career changers</h3><p>Explore a new field. HR experience isn’t required.</p></article><article class="audience-card"><svg class="ic" aria-hidden="true"><use href="#users"/></svg><h3>Returning to work</h3><p>Explore flexible work around your responsibilities.</p></article><article class="audience-card"><svg class="ic" aria-hidden="true"><use href="#globe"/></svg><h3>Every industry, every path</h3><p>Every background is welcome. Apply to explore fit.</p></article></div>
+<p class="note">We explain the work and payout terms before you decide. Selection depends on suitability.</p></section>
 
-<section id="how" class="rv"><h2>From application to onboarding</h2><p class="lead">A clear, friendly path from your application to your recruitment workspace.</p>
+<section id="how" class="rv"><h2>From application to onboarding</h2><p class="lead">Five simple steps. Selection and onboarding are not automatic.</p>
 <ol class="steps journey-steps">
-<li class="card st"><span class="sn">1</span><svg class="ic" aria-hidden="true"><use href="#screen"/></svg><h3>Apply online</h3><p>Share your basic information through our short application form.</p></li>
-<li class="card st"><span class="sn">2</span><svg class="ic" aria-hidden="true"><use href="#clock"/></svg><h3>Quick 10-minute meeting</h3><p>Have a friendly introductory conversation with the MOPID recruitment team. Ask questions and learn how the opportunity works.</p></li>
-<li class="card st"><span class="sn">3</span><svg class="ic" aria-hidden="true"><use href="#chat"/></svg><h3>Next steps</h3><p>Understand your suitability and the available freelance engagement.</p></li>
-<li class="card st"><span class="sn">4</span><svg class="ic" aria-hidden="true"><use href="#case"/></svg><h3>Get your offer</h3><p>Suitable applicants receive the applicable engagement details.</p></li>
-<li class="card st"><span class="sn">5</span><svg class="ic" aria-hidden="true"><use href="#globe"/></svg><h3>Access your freelancer portal</h3><p>After onboarding, receive your login credentials and access your recruitment workspace.</p></li></ol>
+<li class="card st"><span class="sn">1</span><svg class="ic" aria-hidden="true"><use href="#screen"/></svg><h3>Apply online</h3><p>Complete the short application form.</p></li>
+<li class="card st"><span class="sn">2</span><svg class="ic" aria-hidden="true"><use href="#clock"/></svg><h3>Quick 10-minute meeting</h3><p>Meet the team, learn about the role and ask questions.</p></li>
+<li class="card st"><span class="sn">3</span><svg class="ic" aria-hidden="true"><use href="#chat"/></svg><h3>Next steps</h3><p>Discuss fit and engagement details.</p></li>
+<li class="card st"><span class="sn">4</span><svg class="ic" aria-hidden="true"><use href="#case"/></svg><h3>Get your offer</h3><p>Suitable applicants receive engagement details.</p></li>
+<li class="card st"><span class="sn">5</span><svg class="ic" aria-hidden="true"><use href="#globe"/></svg><h3>Access your freelancer portal</h3><p>After onboarding, receive portal access details.</p></li></ol>
 <p class="note">The meeting helps both sides understand the opportunity and suitability. It does not guarantee selection or onboarding.</p></section>
 
-<section class="rv"><h2>Why consider this opportunity</h2>
-<div class="grid">
-<div class="card"><svg class="ic" aria-hidden="true"><use href="#case"/></svg><h3>Recruitment Experience</h3><p>Work on real recruitment activities.</p></div>
-<div class="card"><svg class="ic" aria-hidden="true"><use href="#users"/></svg><h3>Professional Networking</h3><p>Connect with the Mopid recruitment ecosystem.</p></div>
-<div class="card"><svg class="ic" aria-hidden="true"><use href="#target"/></svg><h3>Talent Acquisition Exposure</h3><p>See how frontline hiring works across industries.</p></div>
-<div class="card"><svg class="ic" aria-hidden="true"><use href="#clock"/></svg><h3>Flexible Engagement Possibilities</h3><p>Engagement options are explained during the initial discussion.</p></div>
-<div class="card"><svg class="ic" aria-hidden="true"><use href="#chat"/></svg><h3>Communication and Coordination Skills</h3><p>Build skills in candidate communication and follow-ups.</p></div>
-<div class="card"><svg class="ic" aria-hidden="true"><use href="#screen"/></svg><h3>Work With a Hiring Team</h3><p>Opportunity to work alongside Mopid’s recruitment team.</p></div></div>
-<p class="note" style="margin-top:18px">Compensation, working hours and working arrangements are not guaranteed. Our recruitment team will explain the engagement model during the discussion.</p>
-<div class="row"><a class="cta" href="#f">Apply as an HR Freelancer</a></div></section>
 
-<section class="rv"><div class="trust"><h2>Your trust matters.</h2><p class="coi"><b>Tapmark Private Limited</b> runs Mopid from Ejipura, Bengaluru. There is no fee to apply, and Mopid never asks applicants to pay to be considered. If anyone asks you for money in our name, tell us at <a href="mailto:support@mopid.me">support@mopid.me</a>.</p><ul>
-<li><svg class="ic" aria-hidden="true"><use href="#shield"/></svg><span>Official Mopid recruitment opportunity</span></li>
-<li><svg class="ic" aria-hidden="true"><use href="#chat"/></svg><span>Clear communication from the recruitment team</span></li>
-<li><svg class="ic" aria-hidden="true"><use href="#screen"/></svg><span>Transparent application process</span></li>
-<li><svg class="ic" aria-hidden="true"><use href="#target"/></svg><span>No payment required to submit an application</span></li></ul>
-<p class="mut">Mopid never asks candidates to pay registration, training or joining fees. <a href="https://www.mopid.me/apply/stay-safe/" target="_blank" rel="noopener">Learn how to stay safe from fake job offers</a></p></div></section>
 
-<section id="why" class="rv"><h2>What’s included</h2><table class="wt"><thead><tr><th>What</th><th>What it means for you</th></tr></thead><tbody><tr><td>Application fee</td><td>None. Applying is free.</td></tr><tr><td>Work style</td><td>Work on your own schedule, with 100% remote opportunities.</td></tr><tr><td>Time</td><td>1HR+: at least one hour of continuous, focused work. Not training or response time.</td></tr><tr><td>Meeting format</td><td>Choose an online or walk-in introductory meeting.</td></tr><tr><td>Meeting hours</td><td>Monday to Saturday, 11:00 AM to 6:00 PM IST. Your requested time is confirmed by our team.</td></tr></tbody></table></section><section id="faq" class="rv"><h2>Questions</h2><label class="fq"><span class="sr">Search questions</span><input id="faq-q" type="search" placeholder="Search questions" autocomplete="off"></label><p id="faq-none" class="mut" hidden>No question matches that. Try another word, or message us on WhatsApp.</p><div class="how">
-<details><summary>Is this a formal interview?</summary><p>The first step is a short introductory meeting of approximately 10 minutes with our recruitment team. You can understand the opportunity, discuss your interests and ask questions before proceeding.</p></details>
-<details><summary>Do I need previous HR experience?</summary><p>No previous HR experience is mandatory to apply. An interest in recruitment, communication and candidate coordination can be helpful.</p></details>
-<details><summary>How much time do I need to spend?</summary><p>The opportunity involves at least one hour of focused recruitment work. Actual involvement can depend on your availability and the engagement requirements.</p></details>
-<details><summary>Can I work remotely?</summary><p>Remote working opportunities are available. The applicable working arrangement will be explained by our team.</p></details>
-<details><summary>How do I earn?</summary><p>Earnings depend on successful recruitment contributions and the applicable payout structure. The team will explain the terms before you proceed. Income is not guaranteed.</p></details>
+<section class="rv"><div class="trust"><h2>Your trust matters.</h2><p class="coi"><b>Tapmark Private Limited</b> operates Mopid from Bengaluru. Applying is free. If anyone asks you for money in Mopid’s name, contact <a href="mailto:support@mopid.me">support@mopid.me</a>.</p><ul>
+<li><svg class="ic" aria-hidden="true"><use href="#shield"/></svg><span>No application or joining fee</span></li>
+<li><svg class="ic" aria-hidden="true"><use href="#chat"/></svg><span>Ask our team before you proceed</span></li></ul>
+<p class="mut"><a href="https://www.mopid.me/apply/stay-safe/" target="_blank" rel="noopener">Learn how to spot fake job offers ↗</a></p></div></section>
+
+<section id="faq" class="rv"><h2>Questions</h2><label class="fq"><span class="sr">Search questions</span><input id="faq-q" type="search" placeholder="Search questions" autocomplete="off"></label><p id="faq-none" class="mut" hidden>No question matches that. Try another word, or message us on WhatsApp.</p><div class="how">
+<details><summary>Is this a formal interview?</summary><p>It’s a friendly 10-minute conversation to understand the opportunity and ask questions. It doesn’t guarantee selection.</p></details>
+<details><summary>Do I need previous HR experience?</summary><p>No. Interest in people, communication or coordination can help.</p></details>
+<details><summary>How much time do I need to spend?</summary><p>At least one hour of focused recruitment work. Your schedule depends on availability and the engagement.</p></details>
+<details><summary>Can I work remotely?</summary><p>Remote options are available. The team will explain the arrangement.</p></details>
+<details><summary>How do I earn?</summary><p>Earnings depend on successful placements and the payout terms. They are not guaranteed.</p></details>
 <details><summary>Is there any application fee?</summary><p>No. Applying is completely free.</p></details>
-<details><summary>Will I automatically get hired after the meeting?</summary><p>The meeting helps both sides understand the opportunity and suitability. Selection and onboarding are subject to the applicable process.</p></details>
-<details><summary>Can students and freshers apply?</summary><p>Yes. Interested students, freshers and individuals from different professional backgrounds are welcome to apply.</p></details>
-<details><summary>What happens after selection?</summary><p>Suitable applicants receive their engagement details and onboarding instructions. Freelancer portal access is provided after onboarding.</p></details>
+<details><summary>Will I automatically get hired after the meeting?</summary><p>No. Selection and onboarding depend on suitability and the process.</p></details>
+<details><summary>Can students and freshers apply?</summary><p>Yes. People from all backgrounds are welcome to apply.</p></details>
+<details><summary>What happens after selection?</summary><p>Suitable applicants receive engagement and onboarding details. Portal access follows onboarding.</p></details>
 <details><summary>What does an HR freelancer do?</summary><p>You can support candidate sourcing, initial screening, candidate communication, coordination and recruitment follow-ups.</p></details>
 <details><summary>How can I contact the recruitment team?</summary><p>Call or WhatsApp +91 81236 76464, or email support@mopid.me.</p></details></div></section>
 
-<section id="portal" class="rv"><div class="split"><div><span class="tag">Hired freelancers</span><h2>Get hired to access your <em>Freelancer Portal.</em></h2><p class="lead">Once your application reaches Hired, your recruitment workspace opens here.</p><p class="mut">Login details are shared privately on WhatsApp or email. The portal is separate from this application page.</p><div class="row"><a id="portal-go" class="btn g pbtn" href="#portal" aria-disabled="true" title="Get hired to access the portal">Freelancer Portal</a><span class="help" id="portal-state" style="align-self:center">Get hired to access the portal.</span></div></div>
+<section id="portal" class="rv"><div class="split"><div><span class="tag">Hired freelancers</span><h2>Get hired to access your <em>Freelancer Portal.</em></h2><p class="lead">Portal access is shared after selection and onboarding.</p><p class="mut">Your login details are sent privately after onboarding.</p><div class="row"><a id="portal-go" class="btn g pbtn" href="#portal" aria-disabled="true" title="Get hired to access the portal">Freelancer Portal</a><span class="help" id="portal-state" style="align-self:center">Get hired to access the portal.</span></div></div>
 <div class="facts"><div><b>Applying</b>Use this page to apply. Applying does not give portal access.</div><div><b>After onboarding</b>Sign in with the login details shared with you privately.</div><div><b>Need help?</b><a href="https://wa.me/918123676464?text=Hi%2C%20I%20have%20a%20question%20regarding%20my%20MOPID%20HR%20Freelancer%20application." target="_blank" rel="noopener">WhatsApp +91 81236 76464</a> or email support@mopid.me.</div></div></div></section>
 
 <section><div class="formwrap"><h2 id="apply">Apply as an HR freelancer</h2><p class="mut">One short form, about two minutes. There is no fee to apply.</p><p class="wal">Prefer chat? <a href="https://wa.me/918123676464?text=Hi%2C%20I%20have%20a%20question%20regarding%20my%20MOPID%20HR%20Freelancer%20application." target="_blank" rel="noopener">Start on WhatsApp</a> and our team will guide you.</p>
@@ -676,15 +681,15 @@ lock();
 <script>
 (()=>{
 const q=s=>document.querySelector(s),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const intro=q("#intro"),go=()=>intro.classList.add("go");intro.onclick=go;let seen=false;try{seen=!!sessionStorage.getItem("mopid_seen");sessionStorage.setItem("mopid_seen","1")}catch(e){}setTimeout(go,still||seen?0:700);
-const c=q("#net"),x=c.getContext("2d"),stage=q("#stage"),N=60;let mx=0,my=0,a=0,vis=true,last=0,on=true;
+
+const c=q("#net"),x=c.getContext("2d"),stage=q("#stage"),N=42;let mx=0,my=0,a=0,vis=true,last=0,on=true;
 const P=Array.from({length:N},(_,i)=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),t=i*2.39996;return[r*Math.cos(t),y,r*Math.sin(t)]});
-stage.onpointermove=e=>{const b=stage.getBoundingClientRect();mx=(e.clientX-b.left)/b.width-.5;my=(e.clientY-b.top)/b.height-.5;q("#core").style.transform=`rotateY(${mx*50}deg) rotateX(${-my*50}deg)`};
+
 const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!on&&!still){on=true;requestAnimationFrame(draw)}},{threshold:0});io.observe(stage);
 function draw(){
 if(performance.now()-last<33){if(!still&&vis)requestAnimationFrame(draw);else on=false;return}last=performance.now();
 const w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1,R=Math.min(w,h)*.42;if(c.width!==w*d||c.height!==h*d){c.width=w*d;c.height=h*d}
-x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);a+=.004+mx*.02;
+x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);a+=.0018;
 const p=P.map(([X,Y,Z])=>{const x1=X*Math.cos(a)-Z*Math.sin(a),z1=X*Math.sin(a)+Z*Math.cos(a),t=my*.8,y1=Y*Math.cos(t)-z1*Math.sin(t),z=Y*Math.sin(t)+z1*Math.cos(t),k=2.6/(2.6-z);return[w/2+x1*R*k,h/2+y1*R*k,z]});
 const th=R*.39;
 p.forEach((m,i)=>{p.slice(i+1).forEach(n=>{const l=Math.hypot(m[0]-n[0],m[1]-n[1]);if(l<th){x.strokeStyle=`rgba(231,112,76,${(1-l/th)*.5})`;x.beginPath();x.moveTo(m[0],m[1]);x.lineTo(n[0],n[1]);x.stroke()}});x.fillStyle=`rgba(255,255,255,${.35+(m[2]+1)*.3})`;x.beginPath();x.arc(m[0],m[1],1.5+m[2]+1,0,7);x.fill()});
@@ -832,7 +837,7 @@ document.getElementById("f").addEventListener("input",()=>setTimeout(okMarks,0))
 const SHOW_COUNT=false,COUNT_MIN=10;if(SHOW_COUNT&&ENDPOINT){fetch(ENDPOINT).then(r=>r.json()).then(d=>{if(d&&d.count>=COUNT_MIN){$("#stn").textContent=d.count;$("#stats").hidden=false}}).catch(()=>{})}
 const TESTIMONIALS=[];const vb=$("#voices");if(TESTIMONIALS.length&&vb){vb.hidden=false;const g=vb.querySelector(".vgrid");TESTIMONIALS.forEach(t=>g.append(E("figure",{class:"q"},E("blockquote",{},t.quote),E("figcaption",{},t.name+(t.role?", "+t.role:"")))))}
 const tls=document.querySelectorAll(".tl li");if(matchMedia("(prefers-reduced-motion:reduce)").matches){tls.forEach(l=>l.classList.add("in"))}else{const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io2.unobserve(e.target)}}),{threshold:.4});tls.forEach((l,i)=>{l.style.transitionDelay=(i*120)+"ms";io2.observe(l)})}
-document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card");if(!c)return;const b=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-b.left)+"px");c.style.setProperty("--my",(e.clientY-b.top)+"px")},{passive:true});
+
 function icsFor(snap){const[y,m,d]=snap.date.split("-");const[h,mi]=snap.time.split(":");const p=n=>String(n).padStart(2,"0");const st=y+m+d+"T"+p(h)+p(mi)+"00",z=new Date(y,m-1,d,h,mi+10),en=z.getFullYear()+p(z.getMonth()+1)+p(z.getDate())+"T"+p(z.getHours())+p(z.getMinutes())+"00";const loc=snap.format==="online"?"Online meeting. Meeting link shared by Mopid":OFFICE;const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");return["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Mopid//HR Freelancer//EN","BEGIN:VEVENT","UID:"+snap.id+"@mopid","DTSTAMP:"+stamp,"DTSTART;TZID=Asia/Kolkata:"+st,"DTEND;TZID=Asia/Kolkata:"+en,"SUMMARY:Mopid HR Freelancer Introductory Meeting","LOCATION:"+loc,"DESCRIPTION:Requested meeting time. Our team will contact you to confirm.","END:VEVENT","END:VCALENDAR"].join("\r\n")}
 function rcBody(o){const sp=document.createElement("span");sp.className="rcb";sp.innerHTML=(o.i?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#'+o.i+'"/></svg>':"")+"<b>"+o.name+"</b>"+(o.d?"<small>"+o.d+"</small>":"");return sp}
 const TKEY="mopid_track_v1",STAGE_MSG=["Your application is under review. Our team contacts suitable applicants.","We have received your application. Our team reviews it and contacts suitable applicants.","Your introductory meeting is being arranged. Your requested time stays provisional until our team confirms it.","Congratulations. You have been selected as an HR freelancer. Next steps will follow.","Your offer details are being shared with you privately on WhatsApp or email.","Your portal login details are sent privately on WhatsApp or email. We never ask for your password on this page."];
@@ -925,8 +930,7 @@ $("#x").onclick=()=>{$("#done").hidden=true;scrollTo({top:0})};addEventListener(
 // shared page features
 const q=s=>$(s);$("#yr").textContent=new Date().getFullYear();
 if("IntersectionObserver"in window){document.documentElement.classList.add("js");const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.1});$$(".rv").forEach(e=>o.observe(e));{let hv=true,fv=false;const u=()=>q("#dock").hidden=hv||fv;new IntersectionObserver(([e])=>{hv=e.isIntersecting;u()}).observe(q(".hero"));new IntersectionObserver(([e])=>{fv=e.isIntersecting;u()}).observe(f)}}
-$$(".card").forEach(c=>{c.onpointermove=e=>{if(e.pointerType==="touch")return;const b=c.getBoundingClientRect();c.style.transform=`perspective(600px) rotateY(${((e.clientX-b.left)/b.width-.5)*10}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*10}deg)`};c.onpointerleave=c.onpointercancel=()=>c.style.transform=""});
-$$(".pick button").forEach(b=>{b.setAttribute("aria-pressed","false");b.onclick=()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");q("#fit").textContent=$$(".pick [aria-pressed=true]").length?"You’re in the right place. Apply and our team will walk you through how it works.":""}});
+
 locP.then(()=>refresh());
 go(0,true);
 })();
@@ -937,8 +941,8 @@ const vv=window.visualViewport;if(vv){const u=()=>{const r=document.documentElem
 
 {const pg=document.getElementById("pg"),on=()=>{const m=document.documentElement.scrollHeight-innerHeight;pg.style.setProperty("--p",m>0?Math.min(1,scrollY/m):0)};addEventListener("scroll",on,{passive:true});on();
 document.querySelectorAll(".grid,.steps").forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty("--i",i)));
-document.querySelectorAll(".card").forEach(c=>c.addEventListener("pointermove",e=>{const b=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-b.left+"px");c.style.setProperty("--my",e.clientY-b.top+"px")}));
-if(matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.querySelectorAll(".cta").forEach(b=>{b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.12}px,${(e.clientY-r.top-r.height/2)*.2}px)`});b.addEventListener("pointerleave",()=>b.style.transform="")});
+
+
 if("IntersectionObserver"in window){const L=[...document.querySelectorAll("nav a.l")],m={};L.forEach(a=>{const s=document.querySelector(a.getAttribute("href"));s&&(m[a.getAttribute("href")]=s)});const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)L.forEach(a=>a.classList.toggle("on",m[a.getAttribute("href")]===e.target))}),{rootMargin:"-40% 0px -55% 0px"});Object.values(m).forEach(s=>io.observe(s))}
 const sh=document.getElementById("shr");sh&&(sh.onclick=async()=>{const d={title:"Mopid HR Freelancer",text:"Work independently as an HR freelancer with Mopid. No fee to apply.",url:location.href.split("#")[0]};try{navigator.share?await navigator.share(d):(await navigator.clipboard.writeText(d.url),sh.textContent="Link copied")}catch(x){}})}
 </script>
