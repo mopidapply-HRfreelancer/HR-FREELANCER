@@ -526,19 +526,21 @@ nav .l.on{color:#f2b38f;background-size:100% 1px}
 .audience-card .ic{color:var(--o);margin-bottom:12px}
 .audience-card h3{font-size:16px;margin-bottom:6px}
 .audience-card p{font-size:14px;line-height:1.55;color:var(--mut);margin:0}
-.fld[data-group-title]{margin-top:23px;padding-top:16px;border-top:1px solid #ece8e5}
+.fld[data-group-title]{grid-column:1/-1!important;margin-top:23px;padding-top:16px;border-top:1px solid #ece8e5}
 .fld[data-group-title]:before{content:attr(data-group-title);display:block;color:#6d3524;font:600 13px/1.3 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
-.meeting-note{margin:14px 0 4px!important;padding:12px 14px 12px 42px;border:1px solid #e8b7a5;border-radius:12px;background:#fff7f3;color:#593626!important;line-height:1.5;position:relative}
-.meeting-note:before{content:"10 min";position:absolute;left:11px;top:12px;color:#b8481f;font-weight:700;font-size:12px;white-space:nowrap}
-#f .ph{grid-template-columns:minmax(110px,.72fr) minmax(0,1.28fr)!important;gap:10px}
+.meeting-note{margin:14px 0 4px!important;padding:12px 14px;border:1px solid #e8b7a5;border-radius:12px;background:#fff7f3;color:#593626!important;line-height:1.5;position:relative}
+.meeting-note:before{content:none}
+#f .ph{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
 #f input[type=date],#f select{min-width:0;min-height:50px;padding:11px 12px;font-size:16px}
 #f .rcs{gap:10px}
 #f .rc span{min-height:50px;padding:12px 15px}
 #f .fld>label,#f legend{line-height:1.45}
+#f label.ck{display:flex;align-items:flex-start;gap:10px;line-height:1.5}
+#f label.ck input[type=checkbox]{flex:0 0 20px;width:20px;height:20px;margin:4px 0 0;accent-color:#b8481f}
 #f .help{line-height:1.5}
 #f input,#f select,#f textarea{scroll-margin-bottom:calc(90px + env(safe-area-inset-bottom))}
 @media(max-width:760px){.audience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.audience-card{padding:16px}}
-@media(max-width:480px){.audience-grid{grid-template-columns:1fr;gap:9px}.audience-card{display:grid;grid-template-columns:30px 1fr;column-gap:10px;align-items:start;padding:14px}.audience-card .ic{grid-row:1/3;width:24px;height:24px;margin:1px 0 0}.audience-card h3{margin:0 0 4px}.audience-card p{grid-column:2}.fld[data-group-title]{margin-top:19px;padding-top:13px}#f .ph{grid-template-columns:1fr!important;gap:7px}.meeting-note{padding-right:10px}.hero .row>a{width:100%}}
+@media(max-width:480px){.fld[data-group-title]{grid-column:1/-1!important}.audience-grid{grid-template-columns:1fr;gap:9px}.audience-card{display:grid;grid-template-columns:30px 1fr;column-gap:10px;align-items:start;padding:14px}.audience-card .ic{grid-row:1/3;width:24px;height:24px;margin:1px 0 0}.audience-card h3{margin:0 0 4px}.audience-card p{grid-column:2}.fld[data-group-title]{margin-top:19px;padding-top:13px}#f .ph{grid-template-columns:1fr!important;gap:7px}.meeting-note{padding-right:10px}.hero .row>a{width:100%}}
 @media(hover:none){.audience-card:hover{transform:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -892,7 +894,7 @@ x.fillStyle="#f3e4c8";x.font="600 40px "+SANS;x.fillText("Mopid",222,150);
 x.fillStyle="#b9b1ac";x.font="500 22px "+SANS;x.fillText("Tapmark Private Limited · Bengaluru",222,186);
 rrect(x,W-400,112,300,56,28);x.fillStyle="#e9d7b8";x.fill();x.fillStyle="#1e1812";x.font="600 19px "+SANS;x.textAlign="center";x.fillText("REQUESTED MEETING TIME",W-250,147);x.textAlign="left";
 x.fillStyle="#ffffff";x.font="400 150px "+SERIF;x.fillText("HR Freelancer",100,410);
-x.fillStyle="#E7704C";x.font="italic 400 150px "+SERIF;x.fillText("Introductory Meeting.",100,570);
+x.fillStyle="#E7704C";let titleSize=150;x.font="italic 400 "+titleSize+"px "+SERIF;while(x.measureText("Introductory Meeting.").width>W-200&&titleSize>60){titleSize-=5;x.font="italic 400 "+titleSize+"px "+SERIF}x.fillText("Introductory Meeting.",100,570);
 x.strokeStyle="rgba(233,215,184,0.35)";x.lineWidth=2;x.beginPath();x.moveTo(100,626);x.lineTo(W-100,626);x.stroke();
 let y=690;
 const blk=(label,lines,font,lh)=>{x.fillStyle="#e9d7b8";x.font="600 22px "+SANS;x.fillText(label.toUpperCase(),100,y);y+=48;x.fillStyle="#ffffff";x.font=font;lines.forEach(l=>{x.fillText(l,100,y);y+=lh});y+=28};
