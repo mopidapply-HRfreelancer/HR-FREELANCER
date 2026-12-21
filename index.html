@@ -653,6 +653,42 @@ footer .ft{gap:28px}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(260px,.85fr);gap:24px}.hero h1{font-size:clamp(42px,6vw,60px)}#faq{grid-template-columns:minmax(160px,.65fr) minmax(0,1.35fr);column-gap:28px}#portal .facts{grid-template-columns:1fr}}
 @media(max-width:700px){section{padding-top:50px}.hero{grid-template-columns:1fr;padding-top:28px;gap:10px}.hero #stage{height:280px;order:-1}.hero h1{font-size:clamp(40px,10vw,54px);line-height:1.02}.hero h1 .hero-line{white-space:normal}.hero .row{max-width:100%}#faq{display:block}#faq>.faq-title{position:static}#faq .fq{margin:8px 0 14px}#faq .how{margin:0}#portal .split{grid-template-columns:1fr;gap:22px}#portal .facts{grid-template-columns:1fr}#portal .facts>div:last-child{grid-column:auto}#do .grid,#who .audience-grid{gap:12px}#do .grid>.card,#who .audience-card{padding:18px}#how .journey-steps>.st{min-height:0;padding:20px}#privacy .how{max-width:none}.ft{padding-top:32px}}
 @media(max-width:420px){.hero h1{font-size:clamp(38px,10vw,44px)}.hero .row>a{min-height:52px;padding-inline:14px}.portal-preview-head{gap:9px}.portal-state-pill{font-size:8px}.cp{padding-bottom:100px}}
+/* Simple application form */
+#f{background:#fff;color:#292725;color-scheme:light;border:1px solid #e7e3df;border-radius:12px;padding:20px;box-shadow:0 12px 32px #0002!important}
+#f label,#f legend{color:#292725}
+#f .stp{gap:10px;margin:0 0 16px}
+#f .stp button{border-top-width:3px;padding-top:7px;font-size:12px}
+#f .stp li:not(.on):not(.dn) button{color:#777}
+#f #sl{color:#292725;font:600 20px/1.3 Inter,system-ui,sans-serif}
+#f .fh{margin:0 0 10px;color:#555}
+#f .fh button,#f .lnk{color:#8a3f25}
+#f .fld[data-group-title]{margin-top:18px;padding-top:13px;border-color:#e8e5e2}
+#f .fld[data-group-title]:before{color:#5d514b;font-size:12px;letter-spacing:.03em}
+#f input,#f select,#f textarea{min-height:46px;padding:10px 12px;border:1px solid #cfcac5;border-radius:8px;background:#fff;color:#292725;box-shadow:none}
+#f input:focus,#f select:focus,#f textarea:focus{outline:2px solid #a94e30;outline-offset:1px;border-color:#a94e30;box-shadow:none}
+#f input::placeholder,#f textarea::placeholder{color:#777}
+#f .ctl,#f .cb{background:#fff;border:1px solid #cfcac5;border-radius:8px}
+#f .ctl input,#f .cb input,#f .cb select{background:transparent;color:#292725;border:0}
+#f .ctl:focus-within,#f .cb:focus-within{outline:2px solid #a94e30;outline-offset:1px;border-color:#a94e30}
+#f .help,#f .mut{color:#5f5a56}
+#f .rcs{grid-template-columns:1fr;gap:8px}
+#f .rc>span{min-height:46px;padding:11px 14px;border:1px solid #d6d1cc;border-radius:8px;background:#fff;color:#292725;transition:border-color .15s,background .15s}
+#f .rc:hover>span{transform:none;border-color:#a94e30}
+#f .rc input:checked+span{border-color:#a94e30;background:#fbf2ee}
+#f .rc>span:before{top:14px;right:14px;border-color:#8b8580}
+#f .rc input:checked+span:before{border-color:#a94e30;background:radial-gradient(circle,#a94e30 45%,transparent 50%)}
+#f .rc:focus-within>span{outline:2px solid #a94e30;outline-offset:1px}
+#f .rcb{gap:3px;padding-right:24px}
+#f .rcb .ic{display:none}
+#f .rcb b{font-size:15px;color:#292725}
+#f .rcb small{color:#5f5a56}
+#f .meeting-note{background:#f7f5f3;border-color:#e1dcd7;border-radius:8px;color:#514b46!important}
+#f .nav2{gap:8px}
+#f .nav2 button{min-height:46px;padding:11px 16px;border-radius:8px;box-shadow:none;font-size:15px}
+#f #back{border:1px solid #d5d0cb;background:#f5f3f1;color:#292725}
+#f #next{background:#a94e30;color:#fff}
+#f .err{font-weight:500}
+@media(max-width:640px){#f{padding:16px;border-radius:10px}.stepbox{animation:none}#f .fld{margin-top:14px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="logo" viewBox="0 0 301 301"><rect x=".3" y=".6" width="300" height="300" rx="68" fill="#E7704C"/><path fill="#1E1E1E" d="M47.3 68c-.6-10.3 8.8-10.5 15.1-4.6 14.6 11 29.1 22.1 43.6 33.1 1 .8 1.4 1.6 1.4 2.9-.1 45.9.4 91.9 0 137.8-.7 8.4-10.4 7.3-15.1 2.6-12.8-9.8-25.5-19.7-38.3-29.5-7.6-5.7-6.6-4-6.7-13.4V68z"/><path fill="#1E1E1E" d="M255 68c.6-10.3-8.8-10.5-15.1-4.6-14.6 11-29.1 22.1-43.6 33.1-1 .8-1.4 1.6-1.4 2.9.1 45.9-.3 91.9 0 137.8.7 8.4 10.4 7.3 15.1 2.6 12.8-9.8 25.5-19.7 38.3-29.5 7.6-5.7 6.6-4 6.7-13.4V68z"/><path fill="#1E1E1E" d="M181.8 193.8c.1 4.2-1.6 7.1-4.9 9.5-7 5-13.9 10.2-20.9 15.3-3.2 2.3-5.8 2.2-8.9-.2-6.8-5.2-13.6-10.4-20.6-15.4-3.3-2.4-6.1-4.9-6-9.1v-86.4c38.4 25.1 22.9 25.1 61.3 0v86.3z"/></symbol>
