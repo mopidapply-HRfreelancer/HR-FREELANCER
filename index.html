@@ -558,6 +558,20 @@ main>section{border-top:1px solid #ffffff12}
 .btn,.cta,.pill,.phase a{box-shadow:none!important}
 .trust,.contact,.how details,#dock{box-shadow:none}
 form{box-shadow:0 18px 48px #0003}
+
+/* Brighten the application journey without affecting the separate status tracker. */
+#how .journey-steps{position:relative;isolation:isolate;margin-top:30px;gap:16px}
+#how .journey-steps:before,#how .journey-steps:after{display:none!important}
+#how .journey-steps>li{opacity:1!important;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:290px;padding:25px 22px 27px;overflow:hidden;border:1px solid #e9d7b84a;border-top:2px solid #e7704c;background:radial-gradient(280px 190px at 100% 0,#e7704c1d,transparent 72%),linear-gradient(145deg,#211d1b,#161516 66%,#1b1514);box-shadow:inset 0 1px #ffffff16,0 18px 34px -26px #000,0 3px 0 #050505;transition:transform .28s ease,border-color .25s,box-shadow .28s,background .25s}
+#how .journey-steps>li .sn{top:14px;right:14px;font-size:72px;line-height:1;background:linear-gradient(180deg,#f2b38fe0,#e7704c70 70%,#e7704c2e);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 12px #0008}
+#how .journey-steps>li>.ic{width:44px;height:44px;padding:10px;margin:0 0 28px;border-radius:13px;color:#ff9878;background:linear-gradient(145deg,#e7704c35,#e7704c12);border:1px solid #e7704c66;box-shadow:inset 0 1px #ffffff18,0 8px 18px -12px #e7704caa}
+#how .journey-steps>li h3{position:relative;max-width:18ch;margin:0 0 10px;color:#fff8f4;font-size:clamp(17px,1.5vw,20px);line-height:1.32;letter-spacing:-.015em}
+#how .journey-steps>li p{position:relative;max-width:34ch;margin:0;color:#d5cbc5;font-size:14px;line-height:1.7}
+#how .journey-steps>li:hover{transform:translateY(-4px)!important;border-color:#f2b38f9c;background:radial-gradient(300px 210px at 100% 0,#e7704c2d,transparent 72%),linear-gradient(145deg,#29211e,#191617 66%,#211715);box-shadow:inset 0 1px #ffffff20,0 26px 44px -26px #000,0 4px 0 #050505,0 0 28px -18px #e7704caa}
+#how .journey-steps+.note{border-color:#e9d7b844;background:linear-gradient(105deg,#e7704c18,#ffffff07);color:#e2d8d2}
+@media(max-width:960px){#how .journey-steps>li{min-height:245px}}
+@media(max-width:640px){#how .journey-steps{grid-template-columns:1fr;gap:12px}#how .journey-steps>li{min-height:0;padding:22px 20px}#how .journey-steps>li>.ic{margin-bottom:22px}}
+@media(prefers-reduced-motion:reduce){#how .journey-steps>li{transition:none}#how .journey-steps>li:hover{transform:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="logo" viewBox="0 0 301 301"><rect x=".3" y=".6" width="300" height="300" rx="68" fill="#E7704C"/><path fill="#1E1E1E" d="M47.3 68c-.6-10.3 8.8-10.5 15.1-4.6 14.6 11 29.1 22.1 43.6 33.1 1 .8 1.4 1.6 1.4 2.9-.1 45.9.4 91.9 0 137.8-.7 8.4-10.4 7.3-15.1 2.6-12.8-9.8-25.5-19.7-38.3-29.5-7.6-5.7-6.6-4-6.7-13.4V68z"/><path fill="#1E1E1E" d="M255 68c.6-10.3-8.8-10.5-15.1-4.6-14.6 11-29.1 22.1-43.6 33.1-1 .8-1.4 1.6-1.4 2.9.1 45.9-.3 91.9 0 137.8.7 8.4 10.4 7.3 15.1 2.6 12.8-9.8 25.5-19.7 38.3-29.5 7.6-5.7 6.6-4 6.7-13.4V68z"/><path fill="#1E1E1E" d="M181.8 193.8c.1 4.2-1.6 7.1-4.9 9.5-7 5-13.9 10.2-20.9 15.3-3.2 2.3-5.8 2.2-8.9-.2-6.8-5.2-13.6-10.4-20.6-15.4-3.3-2.4-6.1-4.9-6-9.1v-86.4c38.4 25.1 22.9 25.1 61.3 0v86.3z"/></symbol>
