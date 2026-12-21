@@ -754,6 +754,228 @@ footer .ft{gap:28px}
 <details><summary>How long we keep it</summary><p>We keep your application only for as long as it is needed to review it and follow up. You can ask us at any time to correct or delete it.</p></details>
 <details><summary>Your consent</summary><p>You give consent by ticking the box on the form. It covers this application only. Applying is free, and Mopid will never ask you to pay to be considered.</p></details>
 <details><summary>Contact us about your information</summary><p>Write to <a href="mailto:support@mopid.me">support@mopid.me</a> or call +91 81236 76464 to see, correct or delete the details you submitted. Tapmark Private Limited, Second Floor, No. 11, 1st Cross Rd, Chandra Reddy Layout, Ejipura, Bengaluru, Karnataka 560047.</p></details></div></section>
+<section id="city" class="rv" aria-labelledby="city-h">
+  <span class="tag">Illustrative skyline</span>
+  <h2 id="city-h">A skyline built for <em>frontline</em> hiring.</h2>
+  <p class="mut">Drag to orbit, scroll to zoom, hover a tower to light it up. The skyline is decorative and does not show real hiring data.</p>
+  <div id="cityWrap" style="position:relative;height:520px;border:1px solid #ffffff1a;border-radius:20px;overflow:hidden;background:#06060a;touch-action:none;cursor:grab">
+    <div id="cityTip" style="position:absolute;left:12px;top:12px;padding:6px 10px;border-radius:10px;background:#0b0b0ecc;border:1px solid #e9d7b866;font:500 13px Inter,system-ui,sans-serif;color:#f3e4c8;pointer-events:none;opacity:0;transition:opacity .15s">Tower</div>
+    <div id="cityMsg" class="mut" style="position:absolute;inset:0;display:grid;place-items:center;font-size:14px" hidden>3D view needs WebGL, which this browser does not support.</div>
+  </div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  var wrap = document.getElementById('cityWrap');
+  if (!wrap) return;
+  var msg = document.getElementById('cityMsg');
+  var tip = document.getElementById('cityTip');
+  if (!window.THREE) { msg.hidden = false; return; }
+  var renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
+  catch (e) { msg.hidden = false; return; }
+  var W = function () { return wrap.clientWidth; }, H = function () { return wrap.clientHeight; };
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(W(), H());
+  wrap.insertBefore(renderer.domElement, msg);
+
+  var scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x06060a, 0.0105);
+  var cam = new THREE.PerspectiveCamera(40, W() / H(), 1, 600);
+  scene.add(new THREE.HemisphereLight(0xffe9d0, 0x0a0a12, 0.55));
+  var sun = new THREE.DirectionalLight(0xffc9a8, 0.9);
+  sun.position.set(60, 120, 40);
+  scene.add(sun);
+
+  // Ground and streets
+  var ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400),
+    new THREE.MeshStandardMaterial({ color: 0x0b0b10, roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2;
+  scene.add(ground);
+  var grid = new THREE.GridHelper(400, 80, 0xe7704c, 0x1d1d24);
+  grid.material.transparent = true;
+  grid.material.opacity = 0.35;
+  scene.add(grid);
+
+  // Procedural window texture (lit and unlit windows)
+  function windowTexture(seedN) {
+    var c = document.createElement('canvas');
+    c.width = 128; c.height = 256;
+    var g = c.getContext('2d');
+    var s = seedN;
+    function r() { s = (s * 16807) % 2147483647; return s / 2147483647; }
+    g.fillStyle = '#15151b';
+    g.fillRect(0, 0, 128, 256);
+    for (var y = 6; y < 256; y += 12) {
+      for (var x = 6; x < 128; x += 12) {
+        var lit = r();
+        g.fillStyle = lit < 0.42 ? (lit < 0.1 ? '#ffd9a0' : '#f3c58a') : '#24242c';
+        g.fillRect(x, y, 6, 7);
+      }
+    }
+    var t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    return t;
+  }
+  var texCache = [];
+  for (var k = 0; k < 4; k++) texCache.push(windowTexture(9001 + k * 77));
+
+  var seed = 20261221;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var palette = [0x2a2a33, 0x34302c, 0x1f2430, 0x3b2a24, 0x2b2b30];
+  var accents = [0xe7704c, 0xf3c58a, 0x7a9cff, 0xe9d7b8];
+  var CITIES = ['Bengaluru', 'Noida', 'Mumbai', 'Hyderabad', 'Pune', 'Chennai'];
+  var N = 20, STEP = 11, OFF = (N - 1) * STEP / 2;
+  var towers = [];
+  var beacons = [];
+  for (var i = 0; i < N; i++) {
+    for (var j = 0; j < N; j++) {
+      if (rnd() < 0.14) continue;
+      var dist = Math.hypot(i - N / 2, j - N / 2) / (N / 2);
+      var h = 4 + Math.pow(rnd(), 2.2) * 70 * (1.2 - dist * 0.7);
+      var w = 5 + rnd() * 3;
+      var geo = new THREE.BoxGeometry(w, h, w);
+      var tex = texCache[Math.floor(rnd() * texCache.length)].clone();
+      tex.needsUpdate = true;
+      tex.repeat.set(Math.max(1, Math.round(w / 2.5)), Math.max(1, Math.round(h / 8)));
+      var mat = new THREE.MeshStandardMaterial({
+        color: palette[Math.floor(rnd() * palette.length)],
+        map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.55,
+        roughness: 0.7, metalness: 0.2
+      });
+      var b = new THREE.Mesh(geo, mat);
+      b.position.set(i * STEP - OFF, h / 2, j * STEP - OFF);
+      b.userData = { label: CITIES[(i * 7 + j * 3) % CITIES.length] + ' · tower ' + (i + 1) + '-' + (j + 1) + ' (illustrative)' };
+      scene.add(b);
+      towers.push(b);
+      if (rnd() < 0.45) {
+        var ac = accents[Math.floor(rnd() * accents.length)];
+        var glow = new THREE.Mesh(new THREE.BoxGeometry(w + 0.6, 0.5, w + 0.6),
+          new THREE.MeshBasicMaterial({ color: ac }));
+        glow.position.set(b.position.x, h + 0.25, b.position.z);
+        scene.add(glow);
+        var halo = new THREE.Sprite(new THREE.SpriteMaterial({ color: ac, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
+        halo.scale.set(9, 9, 1);
+        halo.position.set(b.position.x, h + 2.5, b.position.z);
+        scene.add(halo);
+        beacons.push({ halo: halo, phase: rnd() * 6.28 });
+      }
+    }
+  }
+
+  // Traffic: light trails moving along the streets
+  var cars = [];
+  for (var c2 = 0; c2 < 26; c2++) {
+    var horiz = rnd() < 0.5;
+    var lane = (Math.floor(rnd() * N) - N / 2 + 0.5) * STEP;
+    var col2 = rnd() < 0.5 ? 0xffd9a0 : 0xff4d3d;
+    var dot = new THREE.Mesh(new THREE.SphereGeometry(0.45, 8, 8), new THREE.MeshBasicMaterial({ color: col2 }));
+    scene.add(dot);
+    cars.push({ m: dot, horiz: horiz, lane: lane, t: rnd() * 400, speed: 12 + rnd() * 14, dir: rnd() < 0.5 ? 1 : -1 });
+  }
+
+  // Stars
+  var starGeo = new THREE.BufferGeometry();
+  var sp = new Float32Array(900 * 3);
+  for (var s2 = 0; s2 < 900; s2++) {
+    sp[s2 * 3] = (rnd() - 0.5) * 500;
+    sp[s2 * 3 + 1] = 40 + rnd() * 200;
+    sp[s2 * 3 + 2] = (rnd() - 0.5) * 500;
+  }
+  starGeo.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+  scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xf3e4c8, size: 0.9, transparent: true, opacity: 0.7 })));
+
+  // Camera orbit + zoom
+  var theta = 0.7, radius = 150, height = 70, dragging = false, moved = false, lastX = 0, lastY = 0, auto = true;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) auto = false;
+  function place() {
+    cam.position.set(Math.cos(theta) * radius, height, Math.sin(theta) * radius);
+    cam.lookAt(0, 14, 0);
+  }
+  wrap.addEventListener('pointerdown', function (e) {
+    dragging = true; moved = false; auto = false; lastX = e.clientX; lastY = e.clientY;
+    wrap.setPointerCapture(e.pointerId); wrap.style.cursor = 'grabbing';
+  });
+  wrap.addEventListener('pointermove', function (e) {
+    var rect = renderer.domElement.getBoundingClientRect();
+    if (dragging) {
+      theta += (e.clientX - lastX) * 0.006;
+      height = Math.max(20, Math.min(160, height - (e.clientY - lastY) * 0.4));
+      moved = true;
+      lastX = e.clientX; lastY = e.clientY;
+    }
+    hoverAt(e.clientX - rect.left, e.clientY - rect.top);
+  });
+  function endDrag() { dragging = false; wrap.style.cursor = 'grab'; }
+  wrap.addEventListener('pointerup', endDrag);
+  wrap.addEventListener('pointercancel', endDrag);
+  wrap.addEventListener('pointerleave', function () { hovered = null; tip.style.opacity = 0; });
+  wrap.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    radius = Math.max(70, Math.min(260, radius + e.deltaY * 0.12));
+    auto = false;
+  }, { passive: false });
+
+  // Hover highlight
+  var ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), hovered = null;
+  function hoverAt(x, y) {
+    mouse.x = (x / W()) * 2 - 1;
+    mouse.y = -(y / H()) * 2 + 1;
+    ray.setFromCamera(mouse, cam);
+    var hit = ray.intersectObjects(towers, false)[0];
+    var obj = hit ? hit.object : null;
+    if (obj !== hovered) {
+      if (hovered) hovered.material.emissiveIntensity = 0.55;
+      hovered = obj;
+      if (obj) obj.material.emissiveIntensity = 1.4;
+    }
+    if (obj) {
+      tip.textContent = obj.userData.label;
+      tip.style.left = Math.min(x + 14, W() - 240) + 'px';
+      tip.style.top = Math.max(y - 30, 8) + 'px';
+      tip.style.opacity = 1;
+      wrap.style.cursor = 'pointer';
+    } else {
+      tip.style.opacity = 0;
+      if (!dragging) wrap.style.cursor = 'grab';
+    }
+  }
+
+  function resize() {
+    renderer.setSize(W(), H());
+    cam.aspect = W() / H();
+    cam.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize);
+
+  var visible = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }).observe(wrap);
+  }
+  var clock = 0;
+  function loop() {
+    requestAnimationFrame(loop);
+    if (!visible) return;
+    clock += 0.016;
+    if (auto) theta += 0.0014;
+    place();
+    for (var q = 0; q < cars.length; q++) {
+      var cr = cars[q];
+      cr.t = (cr.t + cr.speed * 0.016 * cr.dir + 400) % 400;
+      var p = cr.t - 200;
+      cr.m.position.set(cr.horiz ? p : cr.lane, 0.6, cr.horiz ? cr.lane : p);
+    }
+    for (var bI = 0; bI < beacons.length; bI++) {
+      beacons[bI].halo.material.opacity = 0.35 + 0.25 * Math.sin(clock * 2 + beacons[bI].phase);
+    }
+    renderer.render(scene, cam);
+  }
+  place();
+  loop();
+})();
+</script>
+
 </main>
 <footer><div class="ft"><div><a class="brand" href="#top" style="margin:0 0 12px"><svg aria-hidden="true"><use href="#logo"/></svg>Mopid</a><p class="mut" style="font-size:14px;max-width:38ch">A frontline hiring partner helping businesses hire teams across India. Operated by Tapmark Private Limited.</p></div>
 <div><h3>Contact</h3><a class="it" href="tel:+918123676464"><svg class="ic" aria-hidden="true"><use href="#phone"/></svg>+91 81236 76464</a><a class="it" href="https://wa.me/918123676464?text=Hi%2C%20I%20came%20across%20the%20MOPID%20HR%20Freelancer%20opportunity.%20I%20would%20like%20to%20know%20more%20about%20how%20it%20works." target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a><a class="it" href="mailto:support@mopid.me"><svg class="ic" aria-hidden="true"><use href="#mail"/></svg>support@mopid.me</a><a class="it" href="https://mopid.me/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#globe"/></svg>mopid.me</a></div>
@@ -1057,4 +1279,155 @@ if(fq)fq.addEventListener("input",()=>{const q=fq.value.trim().toLowerCase();let
 const KZ="mopid_zoom";const setZ=z=>{document.documentElement.style.zoom=z;document.querySelectorAll(".tsz button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.z===String(z))))};
 document.querySelectorAll(".tsz button").forEach(b=>b.addEventListener("click",()=>{setZ(b.dataset.z);try{localStorage.setItem(KZ,b.dataset.z)}catch(e){}}));
 try{const z=localStorage.getItem(KZ);if(z)setZ(z)}catch(e){}
-})();</script></body></html>
+})();</script><script>
+window.addEventListener('load', function () {
+  var stage = document.getElementById('stage');
+  if (!stage || !window.THREE) return;
+  var net = document.getElementById('net');
+  if (net) net.style.display = 'none';
+  var core2d = document.getElementById('core');
+  if (core2d) core2d.style.display = 'none';
+  var W = function () { return stage.clientWidth; }, H = function () { return stage.clientHeight; };
+  var r;
+  try { r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { if (net) net.style.display = ''; return; }
+  r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  r.setSize(W(), H());
+  r.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
+  stage.insertBefore(r.domElement, stage.firstChild);
+
+  var sc = new THREE.Scene();
+  var cam = new THREE.PerspectiveCamera(38, W() / H(), 0.1, 100);
+  cam.position.z = 7.4;
+  sc.add(new THREE.AmbientLight(0xffe7d6, 0.9));
+  var key = new THREE.PointLight(0xffb08a, 4.5, 40);
+  key.position.set(4, 4, 6);
+  sc.add(key);
+  var rim = new THREE.PointLight(0x7a9cff, 1.2, 30);
+  rim.position.set(-5, -3, -4);
+  sc.add(rim);
+
+  var group = new THREE.Group();
+  sc.add(group);
+  var core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7, 3), new THREE.MeshStandardMaterial({
+    color: 0xff8a5c, roughness: 0.3, metalness: 0.1, emissive: 0xff5a1a, emissiveIntensity: 1.1, flatShading: true
+  }));
+  group.add(core);
+  var shell = new THREE.Mesh(new THREE.IcosahedronGeometry(2.6, 2), new THREE.MeshBasicMaterial({
+    color: 0xffd08a, wireframe: true, transparent: true, opacity: 0.5
+  }));
+  group.add(shell);
+  var rings = [];
+  for (var i = 0; i < 3; i++) {
+    var t = new THREE.Mesh(new THREE.TorusGeometry(3.2 + i * 0.45, 0.02, 8, 160), new THREE.MeshBasicMaterial({
+      color: i === 1 ? 0xffffff : 0xff8a5c, transparent: true, opacity: 0.95
+    }));
+    t.rotation.set(0.9 + i * 0.5, i * 0.9, i * 0.4);
+    group.add(t);
+    rings.push(t);
+  }
+  var n = 280, pos = new Float32Array(n * 3);
+  for (var p = 0; p < n; p++) {
+    var u = Math.random() * 2 - 1, th = Math.random() * 6.283, rr = 3.6 + Math.random() * 1.8, s = Math.sqrt(1 - u * u);
+    pos[p * 3] = rr * s * Math.cos(th); pos[p * 3 + 1] = rr * u; pos[p * 3 + 2] = rr * s * Math.sin(th);
+  }
+  var pg = new THREE.BufferGeometry();
+  pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  var pts = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffe6d4, size: 0.085, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false }));
+  group.add(pts);
+
+  // Mopid logo drawn to a texture and shown as a front plane (same paths as the site's SVG logo)
+  var lc = document.createElement('canvas');
+  lc.width = 512; lc.height = 512;
+  var g = lc.getContext('2d');
+  g.setTransform(512 / 301, 0, 0, 512 / 301, 0, 0);
+  g.fillStyle = '#E7704C';
+  g.beginPath();
+  if (g.roundRect) g.roundRect(0, 0, 301, 301, 68); else g.rect(0, 0, 301, 301);
+  g.fill();
+  g.fillStyle = '#1E1E1E';
+  document.querySelectorAll('#logo path').forEach(function (el) {
+    g.fill(new Path2D(el.getAttribute('d')));
+  });
+  var logoTex = new THREE.CanvasTexture(lc);
+  var logo = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 2.1), new THREE.MeshBasicMaterial({ map: logoTex, transparent: true }));
+  logo.position.z = 1.9;
+  sc.add(logo);
+
+  // Soft additive glow behind the core
+  var gc = document.createElement('canvas');
+  gc.width = gc.height = 256;
+  var gg = gc.getContext('2d');
+  var gr = gg.createRadialGradient(128, 128, 0, 128, 128, 128);
+  gr.addColorStop(0, 'rgba(255,190,140,1)');
+  gr.addColorStop(0.3, 'rgba(255,120,70,0.6)');
+  gr.addColorStop(1, 'rgba(231,112,76,0)');
+  gg.fillStyle = gr;
+  gg.fillRect(0, 0, 256, 256);
+  var glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(gc), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+  glow.scale.set(9, 9, 1);
+  sc.add(glow);
+
+  // Bright sparks orbiting the core
+  var sparks = [];
+  for (var sp = 0; sp < 6; sp++) {
+    var sm = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffd08a }));
+    group.add(sm);
+    sparks.push({ m: sm, a: sp * 1.05, r: 3.3 + (sp % 3) * 0.4, s: 0.5 + sp * 0.12 });
+  }
+
+  var mx = 0, my = 0;
+  stage.addEventListener('pointermove', function (e) {
+    var b = stage.getBoundingClientRect();
+    mx = (e.clientX - b.left) / b.width - 0.5;
+    my = (e.clientY - b.top) / b.height - 0.5;
+  });
+  stage.addEventListener('pointerleave', function () { mx = 0; my = 0; });
+  window.addEventListener('resize', function () {
+    r.setSize(W(), H());
+    cam.aspect = W() / H();
+    cam.updateProjectionMatrix();
+  });
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vis = true, t0 = performance.now();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(stage);
+  }
+  function loop(now) {
+    requestAnimationFrame(loop);
+    if (!vis) return;
+    var tt = (now - t0) / 1000, k = reduce ? 0 : 1;
+    group.rotation.y = tt * 0.2 * k + mx * 0.9;
+    group.rotation.x = my * 0.5;
+    core.rotation.y = tt * 0.3 * k;
+    shell.rotation.y = -tt * 0.15 * k;
+    shell.rotation.x = tt * 0.1 * k;
+    for (var q = 0; q < rings.length; q++) rings[q].rotation.z += (0.006 + q * 0.003) * k;
+    pts.rotation.y = tt * 0.05 * k;
+    for (var sI = 0; sI < sparks.length; sI++) {
+      var sk = sparks[sI], ang = sk.a + tt * sk.s * k;
+      sk.m.position.set(Math.cos(ang) * sk.r, Math.sin(ang * 0.7) * 0.8, Math.sin(ang) * sk.r);
+    }
+    core.scale.setScalar(1 + 0.04 * Math.sin(tt * 2) * k);
+    r.render(sc, cam);
+  }
+  requestAnimationFrame(loop);
+});
+
+// 3D tilt on cards (mouse only)
+(function () {
+  if (!window.matchMedia || !matchMedia('(hover:hover)').matches) return;
+  document.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var b = c.getBoundingClientRect();
+      var x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
+      c.style.transform = 'perspective(700px) rotateX(' + (-y * 8) + 'deg) rotateY(' + (x * 10) + 'deg)';
+      c.style.setProperty('--mx', ((x + 0.5) * 100) + '%');
+      c.style.setProperty('--my', ((y + 0.5) * 100) + '%');
+    });
+    c.addEventListener('pointerleave', function () { c.style.transform = ''; });
+  });
+})();
+</script>
+
+</body></html>
