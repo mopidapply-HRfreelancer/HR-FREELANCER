@@ -1430,4 +1430,77 @@ window.addEventListener('load', function () {
 })();
 </script>
 
+<style>
+@media (prefers-reduced-motion: no-preference){
+  /* 1. Section headings rise toward the viewer */
+  section{perspective:1200px}
+  .rv.in h2{animation:zin .9s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes zin{from{opacity:0;transform:translateZ(-80px) rotateX(12deg)}to{opacity:1;transform:none}}
+  /* 2. Step cards flip in one after another */
+  .rv.in .st{animation:flipin .75s cubic-bezier(.2,.7,.2,1) both}
+  .st:nth-child(2){animation-delay:.1s}.st:nth-child(3){animation-delay:.2s}.st:nth-child(4){animation-delay:.3s}.st:nth-child(5){animation-delay:.4s}
+  @keyframes flipin{from{opacity:0;transform:perspective(900px) rotateY(-70deg) translateX(-24px)}to{opacity:1;transform:none}}
+  /* 3. Timeline steps tilt in */
+  .rv.in .line li{animation:tilt .7s cubic-bezier(.2,.7,.2,1) both}
+  .line li:nth-child(2){animation-delay:.12s}.line li:nth-child(3){animation-delay:.24s}.line li:nth-child(4){animation-delay:.36s}
+  @keyframes tilt{from{opacity:0;transform:perspective(700px) rotateX(-40deg) translateY(16px)}to{opacity:1;transform:none}}
+  /* 6. Contact rows lift toward you */
+  .cl a{transition:transform .25s,background .15s,box-shadow .25s}
+  .cl a:hover{transform:perspective(600px) translateZ(14px);box-shadow:0 18px 30px -18px #000}
+  /* 7. Phase links and pills lift */
+  .phase a,.pill{transition:transform .25s,border-color .2s,box-shadow .25s}
+  .phase a:hover,.pill:hover{transform:perspective(600px) translateZ(10px);box-shadow:0 14px 24px -14px #000}
+  /* 8. FAQ answers unfold in 3D */
+  .how details[open] p{animation:fold .55s cubic-bezier(.2,.7,.2,1) both;transform-origin:top}
+  @keyframes fold{from{opacity:0;transform:perspective(600px) rotateX(-35deg)}to{opacity:1;transform:none}}
+  /* 5. Depth orbs behind the page */
+  #depth{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  #depth i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;background:radial-gradient(circle,#E7704C,transparent 70%);will-change:transform}
+}
+</style>
+<script>
+(function () {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // 4. Magnetic buttons follow the cursor in 3D
+  if (window.matchMedia && matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('.btn,.cta').forEach(function (b) {
+      b.addEventListener('pointermove', function (e) {
+        var r = b.getBoundingClientRect();
+        var x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+        b.style.transform = 'translate3d(' + (x * 0.12) + 'px,' + (y * 0.16) + 'px,0)';
+      });
+      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+    });
+  }
+  // 5. Depth orbs drift at different speeds as you scroll
+  var depth = document.createElement('div');
+  depth.id = 'depth';
+  depth.setAttribute('aria-hidden', 'true');
+  [[12, 8, 380, 0.5], [70, 30, 460, 0.35], [30, 70, 300, 0.3]].forEach(function (o) {
+    var i = document.createElement('i');
+    i.style.cssText = 'left:' + o[0] + '%;top:' + o[1] + '%;width:' + o[2] + 'px;height:' + o[2] + 'px';
+    i.dataset.k = o[3];
+    depth.appendChild(i);
+  });
+  document.body.prepend(depth);
+  var stage = document.getElementById('stage');
+  var cityWrap = document.getElementById('cityWrap');
+  // 9. Hero ball tilts back as you scroll; 10. Skyline tilts into place
+  function onScroll() {
+    var y = window.scrollY || 0, vh = window.innerHeight;
+    depth.querySelectorAll('i').forEach(function (i) {
+      i.style.transform = 'translate3d(0,' + (y * (+i.dataset.k) * 0.15) + 'px,0)';
+    });
+    if (stage) stage.style.transform = 'translate3d(0,' + Math.min(y * 0.06, 30) + 'px,0) rotateX(' + Math.min(y * 0.02, 8) + 'deg)';
+    if (cityWrap) {
+      var r = cityWrap.getBoundingClientRect();
+      var p = Math.max(-1, Math.min(1, (r.top - vh * 0.5) / vh));
+      cityWrap.style.transform = 'perspective(1200px) rotateX(' + (p * 10) + 'deg)';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+
 </body></html>
