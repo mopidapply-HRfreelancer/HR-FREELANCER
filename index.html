@@ -952,8 +952,7 @@ function bootCity() {
       var mat = matCache[mk];
       var b = new THREE.Mesh(geo, mat);
       b.position.set(i * STEP - OFF, h / 2, j * STEP - OFF);
-      b.userData.base = mat; b.userData.hot = matCache[mk + 'h'];
-      b.userData = { label: CITIES[(i * 7 + j * 3) % CITIES.length] + ' · tower ' + (i + 1) + '-' + (j + 1) + ' (illustrative)' };
+      b.userData = { label: CITIES[(i * 7 + j * 3) % CITIES.length] + ' · tower ' + (i + 1) + '-' + (j + 1) + ' (illustrative)', base: mat, hot: matCache[mk + 'h'] };
       scene.add(b);
       towers.push(b);
       if (rnd() < 0.45) {
@@ -1034,9 +1033,9 @@ function bootCity() {
     var hit = ray.intersectObjects(towers, false)[0];
     var obj = hit ? hit.object : null;
     if (obj !== hovered) {
-      if (hovered) hovered.material = hovered.userData.base;
+      if (hovered && hovered.userData.base) hovered.material = hovered.userData.base;
       hovered = obj;
-      if (obj) obj.material = obj.userData.hot;
+      if (obj && obj.userData.hot) obj.material = obj.userData.hot;
     }
     if (obj) {
       tip.textContent = obj.userData.label;
