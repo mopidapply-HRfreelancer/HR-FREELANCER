@@ -751,6 +751,16 @@ h2 em{background:linear-gradient(100deg,#E7704C 30%,#ffe2c4 50%,#E7704C 70%);bac
 @media (prefers-reduced-motion:reduce){.hw,.rv .lead,.rv.in .facts>div,.rv.in .tr li,.rv.in .how details,h2 em,.brand svg{animation:none!important;transition:none!important;filter:none!important;opacity:1!important;transform:none!important}#aurora{display:none}}
 @media (hover:none){#aurora{display:none}}
 </style>
+<style>
+
+.cityhud{position:absolute;left:14px;bottom:14px;display:flex;gap:8px;z-index:3}
+.cityhud button{font:500 12px Inter,system-ui,sans-serif;color:#f3e4c8;background:#0b0b0ecc;border:1px solid #ffffff26;border-radius:999px;padding:7px 12px;cursor:pointer;backdrop-filter:blur(6px)}
+.cityhud button:hover{border-color:#E7704C;color:#fff}
+.shock{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border:2px solid #E7704C;border-radius:50%;pointer-events:none;animation:shock .9s ease-out forwards}
+@keyframes shock{to{transform:scale(14);opacity:0}}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:95;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+</style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="logo" viewBox="0 0 301 301"><rect x=".3" y=".6" width="300" height="300" rx="68" fill="#E7704C"/><path fill="#1E1E1E" d="M47.3 68c-.6-10.3 8.8-10.5 15.1-4.6 14.6 11 29.1 22.1 43.6 33.1 1 .8 1.4 1.6 1.4 2.9-.1 45.9.4 91.9 0 137.8-.7 8.4-10.4 7.3-15.1 2.6-12.8-9.8-25.5-19.7-38.3-29.5-7.6-5.7-6.6-4-6.7-13.4V68z"/><path fill="#1E1E1E" d="M255 68c.6-10.3-8.8-10.5-15.1-4.6-14.6 11-29.1 22.1-43.6 33.1-1 .8-1.4 1.6-1.4 2.9.1 45.9-.3 91.9 0 137.8.7 8.4 10.4 7.3 15.1 2.6 12.8-9.8 25.5-19.7 38.3-29.5 7.6-5.7 6.6-4 6.7-13.4V68z"/><path fill="#1E1E1E" d="M181.8 193.8c.1 4.2-1.6 7.1-4.9 9.5-7 5-13.9 10.2-20.9 15.3-3.2 2.3-5.8 2.2-8.9-.2-6.8-5.2-13.6-10.4-20.6-15.4-3.3-2.4-6.1-4.9-6-9.1v-86.4c38.4 25.1 22.9 25.1 61.3 0v86.3z"/></symbol>
@@ -875,25 +885,32 @@ function bootCity() {
   catch (e) { msg.hidden = false; return; }
   var W = function () { return wrap.clientWidth; }, H = function () { return wrap.clientHeight; };
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.25;
   renderer.setSize(W(), H());
   wrap.insertBefore(renderer.domElement, msg);
 
   var scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x06060a, 0.0105);
+  var skyC = document.createElement('canvas'); skyC.width = 4; skyC.height = 256;
+  var skyG = skyC.getContext('2d'), skyGr = skyG.createLinearGradient(0, 0, 0, 256);
+  skyGr.addColorStop(0, '#1b2b55'); skyGr.addColorStop(0.55, '#3b3f6e'); skyGr.addColorStop(1, '#7a5a7e');
+  skyG.fillStyle = skyGr; skyG.fillRect(0, 0, 4, 256);
+  scene.background = new THREE.CanvasTexture(skyC);
+  scene.fog = new THREE.FogExp2(0x4a4a72, 0.0075);
   var cam = new THREE.PerspectiveCamera(40, W() / H(), 1, 600);
-  scene.add(new THREE.HemisphereLight(0xffe9d0, 0x0a0a12, 0.55));
-  var sun = new THREE.DirectionalLight(0xffc9a8, 0.9);
+  scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x2a2238, 1.25));
+  var sun = new THREE.DirectionalLight(0xffd7b0, 1.7);
   sun.position.set(60, 120, 40);
   scene.add(sun);
 
   // Ground and streets
   var ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400),
-    new THREE.MeshStandardMaterial({ color: 0x0b0b10, roughness: 1 }));
+    new THREE.MeshStandardMaterial({ color: 0x2b2a3a, roughness: 0.95 }));
   ground.rotation.x = -Math.PI / 2;
   scene.add(ground);
-  var grid = new THREE.GridHelper(400, 80, 0xe7704c, 0x1d1d24);
+  var grid = new THREE.GridHelper(400, 80, 0xff8a5c, 0x4a4868);
   grid.material.transparent = true;
-  grid.material.opacity = 0.35;
+  grid.material.opacity = 0.6;
   scene.add(grid);
 
   // Procedural window texture (lit and unlit windows)
@@ -921,7 +938,7 @@ function bootCity() {
 
   var seed = 20261221;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-  var palette = [0x2a2a33, 0x34302c, 0x1f2430, 0x3b2a24, 0x2b2b30];
+  var palette = [0x59607e, 0x7d6d80, 0x3f4f78, 0x8a6c66, 0x6d7896];
   var accents = [0xe7704c, 0xf3c58a, 0x7a9cff, 0xe9d7b8];
   var CITIES = ['Bengaluru', 'Noida', 'Mumbai', 'Hyderabad', 'Pune', 'Chennai'];
   var N = 20, STEP = 11, OFF = (N - 1) * STEP / 2;
@@ -943,11 +960,11 @@ function bootCity() {
       var mk = ti + ':' + ci;
       if (!matCache[mk]) {
         matCache[mk] = new THREE.MeshStandardMaterial({
-          color: palette[ci], map: texCache[ti], emissive: 0xffffff, emissiveMap: texCache[ti], emissiveIntensity: 0.55,
+          color: palette[ci], map: texCache[ti], emissive: 0xffffff, emissiveMap: texCache[ti], emissiveIntensity: 1.0,
           roughness: 0.7, metalness: 0.2
         });
         matCache[mk + 'h'] = matCache[mk].clone();
-        matCache[mk + 'h'].emissiveIntensity = 1.4;
+        matCache[mk + 'h'].emissiveIntensity = 1.8;
       }
       var mat = matCache[mk];
       var b = new THREE.Mesh(geo, mat);
@@ -970,6 +987,40 @@ function bootCity() {
     }
   }
 
+  // Searchlights, aircraft, shooting star, rain, window flicker, day-night sky helpers
+  var beams = [];
+  [[-150, -150], [150, 150]].forEach(function (p, bi) {
+    var cone = new THREE.Mesh(new THREE.ConeGeometry(18, 170, 24, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0xbfd8ff, transparent: true, opacity: 0.07, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+    cone.position.set(p[0], 85, p[1]);
+    scene.add(cone);
+    beams.push({ m: cone, a: bi * 2.2 });
+  });
+  var plane = new THREE.Group();
+  plane.add(new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.8, 0.8), new THREE.MeshBasicMaterial({ color: 0xdfe6f5 })));
+  var beacon2 = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 8), new THREE.MeshBasicMaterial({ color: 0xff3b3b }));
+  beacon2.position.set(0, 0.7, 0);
+  plane.add(beacon2);
+  scene.add(plane);
+  var RN = 1400, rainPos = new Float32Array(RN * 3);
+  for (var ri = 0; ri < RN; ri++) { rainPos[ri * 3] = (rnd() - 0.5) * 300; rainPos[ri * 3 + 1] = rnd() * 120; rainPos[ri * 3 + 2] = (rnd() - 0.5) * 300; }
+  var rainGeo = new THREE.BufferGeometry();
+  rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+  var rain = new THREE.Points(rainGeo, new THREE.PointsMaterial({ color: 0x9fb6ff, size: 0.35, transparent: true, opacity: 0.35, depthWrite: false }));
+  rain.visible = false;
+  scene.add(rain);
+  var starM = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.15, 14), new THREE.MeshBasicMaterial({ color: 0xffe2c4, transparent: true, opacity: 0.9 }));
+  starM.visible = false;
+  scene.add(starM);
+  var starT = 0, nextStar = 6;
+  var flick = [];
+  Object.keys(matCache).forEach(function (k) { if (!/h$/.test(k) && flick.length < 6) flick.push(matCache[k]); });
+  var skyTick = 0;
+  function mixHex(a, b, t) {
+    var A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16), out = 0;
+    for (var sh = 16; sh >= 0; sh -= 8) { var ca = (A >> sh) & 255, cb = (B >> sh) & 255; out = (out << 8) | Math.round(ca + (cb - ca) * t); }
+    return '#' + ('000000' + out.toString(16)).slice(-6);
+  }
   // Traffic: light trails moving along the streets
   var cars = [];
   for (var c2 = 0; c2 < 26; c2++) {
@@ -996,9 +1047,10 @@ function bootCity() {
   var theta = 0.7, radius = 240, height = 70, dragging = false, moved = false, lastX = 0, lastY = 0, auto = true, flyT = 0;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) auto = false;
+  var look = new THREE.Vector3(0, 14, 0), lookGoal = new THREE.Vector3(0, 14, 0);
   function place() {
-    cam.position.set(Math.cos(theta) * radius, height, Math.sin(theta) * radius);
-    cam.lookAt(0, 14, 0);
+    cam.position.set(look.x + Math.cos(theta) * radius, height, look.z + Math.sin(theta) * radius);
+    cam.lookAt(look.x, look.y, look.z);
   }
   wrap.addEventListener('pointerdown', function (e) {
     dragging = true; moved = false; auto = false; lastX = e.clientX; lastY = e.clientY;
@@ -1017,6 +1069,16 @@ function bootCity() {
   function endDrag() { dragging = false; wrap.style.cursor = 'grab'; }
   wrap.addEventListener('pointerup', endDrag);
   wrap.addEventListener('pointercancel', endDrag);
+  wrap.addEventListener('pointerup', function (e) {
+    if (moved) return;
+    var rc = renderer.domElement.getBoundingClientRect();
+    mouse.x = ((e.clientX - rc.left) / W()) * 2 - 1;
+    mouse.y = -((e.clientY - rc.top) / H()) * 2 + 1;
+    ray.setFromCamera(mouse, cam);
+    var pick = ray.intersectObjects(towers, false)[0];
+    if (pick) { lookGoal.set(pick.object.position.x, pick.object.position.y * 0.7, pick.object.position.z); radius = 70; auto = false; }
+    else { lookGoal.set(0, 14, 0); radius = 150; }
+  });
   wrap.addEventListener('pointerleave', function () { hovered = null; tip.style.opacity = 0; });
   wrap.addEventListener('wheel', function (e) {
     e.preventDefault();
@@ -1077,8 +1139,42 @@ function bootCity() {
     for (var bI = 0; bI < beacons.length; bI++) {
       beacons[bI].halo.material.opacity = 0.35 + 0.25 * Math.sin(clock * 2 + beacons[bI].phase);
     }
+    look.lerp(lookGoal, 0.06);
+    for (var bm = 0; bm < beams.length; bm++) beams[bm].m.rotation.y = clock * 0.35 + beams[bm].a;
+    var pa = clock * 0.12;
+    plane.position.set(Math.cos(pa) * 120, 95, Math.sin(pa) * 120);
+    plane.rotation.y = -pa + Math.PI / 2;
+    beacon2.visible = (Math.floor(clock * 2) % 2) === 0;
+    for (var fi = 0; fi < flick.length; fi++) flick[fi].emissiveIntensity = 0.9 + 0.45 * Math.sin(clock * (2.5 + fi * 0.7) + fi);
+    rain.visible = (clock % 90) > 60;
+    if (rain.visible) {
+      var rp = rainGeo.attributes.position.array;
+      for (var rq = 1; rq < rp.length; rq += 3) { rp[rq] -= 0.9; if (rp[rq] < 0) rp[rq] = 120; }
+      rainGeo.attributes.position.needsUpdate = true;
+    }
+    if (starM.visible) {
+      starM.position.x += 1.6; starM.position.y -= 0.7; starT++;
+      if (starT > 80) { starM.visible = false; nextStar = clock + 8 + Math.random() * 12; }
+    } else if (clock > nextStar) {
+      starM.visible = true; starT = 0;
+      starM.position.set(-130, 140, -60 + Math.random() * 120);
+      starM.rotation.set(0, Math.PI / 2, 0);
+    }
+    if (++skyTick % 30 === 0) {
+      var ph = (Math.sin(clock * 0.03) + 1) / 2;
+      skyGr = skyG.createLinearGradient(0, 0, 0, 256);
+      skyGr.addColorStop(0, mixHex('#1b2b55', '#2a1a4a', ph));
+      skyGr.addColorStop(0.55, mixHex('#3b3f6e', '#6a3f6e', ph));
+      skyGr.addColorStop(1, mixHex('#7a5a7e', '#d07a6a', ph));
+      skyG.fillStyle = skyGr; skyG.fillRect(0, 0, 4, 256);
+      scene.background.needsUpdate = true;
+    }
     renderer.render(scene, cam);
   }
+  window.cityCtl = {
+    reset: function () { lookGoal.set(0, 14, 0); radius = 150; auto = true; },
+    toggle: function () { auto = !auto; return auto; }
+  };
   place();
   loop();
 }
@@ -1770,6 +1866,60 @@ window.addEventListener('load', function () {
       pendP = false;
     });
   }, { passive: true });
+})();
+</script>
+<script>
+
+(function () {
+  // Skyline HUD buttons
+  var cw = document.getElementById('cityWrap');
+  if (cw) {
+    var hud = document.createElement('div');
+    hud.className = 'cityhud';
+    hud.innerHTML = '<button type="button" data-a="auto">Auto-rotate: on</button><button type="button" data-a="reset">Reset view</button>';
+    ['pointerdown', 'pointerup'].forEach(function (ev) { hud.addEventListener(ev, function (e) { e.stopPropagation(); }); });
+    hud.addEventListener('click', function (e) {
+      var a = e.target.getAttribute && e.target.getAttribute('data-a');
+      if (!a || !window.cityCtl) return;
+      if (a === 'reset') cityCtl.reset();
+      if (a === 'auto') e.target.textContent = 'Auto-rotate: ' + (cityCtl.toggle() ? 'on' : 'off');
+    });
+    cw.appendChild(hud);
+  }
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Hero shockwave on click
+  var stage = document.getElementById('stage');
+  if (stage && !reduce) {
+    stage.addEventListener('click', function (e) {
+      var r = stage.getBoundingClientRect(), d = document.createElement('span');
+      d.className = 'shock';
+      d.style.left = (e.clientX - r.left) + 'px';
+      d.style.top = (e.clientY - r.top) + 'px';
+      stage.appendChild(d);
+      setTimeout(function () { d.remove(); }, 900);
+    });
+  }
+  // Typing "git" bursts confetti (ignored while typing in any form field)
+  var buf = '';
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+    buf = (buf + e.key.toLowerCase()).slice(-3);
+    if (buf !== 'git' || reduce) return;
+    buf = '';
+    var cols = ['#E7704C', '#f3c58a', '#7a9cff', '#ffffff', '#ffd9a0'];
+    for (var i = 0; i < 90; i++) {
+      var c = document.createElement('i');
+      c.className = 'confetti';
+      c.style.left = (Math.random() * 100) + 'vw';
+      c.style.background = cols[i % cols.length];
+      c.style.animationDelay = (Math.random() * 0.4) + 's';
+      c.style.animationDuration = (1.8 + Math.random() * 1.4) + 's';
+      c.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+      document.body.appendChild(c);
+      setTimeout(function (el) { return function () { el.remove(); }; }(c), 3600);
+    }
+  });
 })();
 </script>
 </body></html>
