@@ -391,7 +391,7 @@ a:not(.btn):not(.cta):not(.pill):not(.ann):not(.brand):hover{background-size:100
 ::selection{background:#e7704c55;color:#fff}
 html{scrollbar-width:thin;scrollbar-color:#e7704c66 #101010}
 :focus-visible{outline:2px solid #f2b38f;outline-offset:3px;border-radius:6px}
-section{content-visibility:auto;contain-intrinsic-size:auto 900px}
+
 .chips span:hover{border-color:#e7704c;color:#fff}
 .phase a:hover b{color:#e7704c}
 @media(max-width:560px){.ann{font-size:10.5px;letter-spacing:.08em;gap:8px}.ann span[aria-hidden]{display:none}}
@@ -689,7 +689,69 @@ footer .ft{gap:28px}
 #f #next{background:#a94e30;color:#fff}
 #f .err{font-weight:500}
 @media(max-width:640px){#f{padding:16px;border-radius:10px}.stepbox{animation:none}#f .fld{margin-top:14px}}
-</style></head><body>
+</style><style>
+/* ===== v4: fixes + upgrades (application form untouched) ===== */
+/* FIX: offscreen sections were skipped by content-visibility, leaving blank areas and 0px 3D canvases */
+.tsz{padding:0 20px 28px;max-width:1080px;margin-inline:auto;justify-content:flex-start}
+/* intro: logo mark fades in then the curtain lifts (CSS only, so it never blocks if JS fails) */
+#intro{position:fixed;inset:0;z-index:100;background:#0a0a0b;display:grid;place-items:center;pointer-events:none;animation:introOut .7s ease 1.3s forwards}
+#intro svg{width:84px;height:84px;color:#E7704C;animation:introIn 1s cubic-bezier(.2,.7,.2,1) both,introPulse 1.6s ease-in-out .9s infinite alternate}
+@keyframes introIn{from{opacity:0;transform:perspective(600px) rotateY(-90deg) scale(.6)}to{opacity:1;transform:none}}
+@keyframes introPulse{to{filter:drop-shadow(0 0 22px #E7704C)}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
+/* nav gains glass blur once scrolled */
+nav.scrolled{background:#0a0a0ce6;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 12px 30px -16px #000;border-bottom-color:#ffffff1f}
+/* button light sweep */
+.cta,.btn{position:relative;overflow:hidden}
+.cta::after,.btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent);transform:skewX(-20deg);pointer-events:none;transition:left .75s cubic-bezier(.2,.7,.2,1)}
+.cta:hover::after,.btn:hover::after{left:130%}
+/* headings: each word rises out of a 3D fold */
+.wv{display:inline-block;transform-origin:50% 100%;opacity:0;transform:perspective(700px) translateY(.45em) rotateX(-70deg);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.rv.in .wv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.wv{opacity:1;transform:none;transition:none}}
+/* custom glowing cursor (fine pointers only) */
+.vcur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1px solid #E7704C88;background:radial-gradient(circle,#E7704C33,transparent 70%);pointer-events:none;z-index:90;mix-blend-mode:screen;transition:width .25s,height .25s,margin .25s,border-color .25s;will-change:transform}
+.vcur.hot{width:60px;height:60px;margin:-30px 0 0 -30px;border-color:#f3c58a}
+@media (hover:none){.vcur{display:none}}
+#cityMsg[hidden]{display:none!important}
+.steps+.note,.steps+.box,.steps~.note{margin-top:18px}
+</style>
+<style>
+/* ===== v5: ten more effects (form untouched) ===== */
+/* 1. Hero headline words flip in on load */
+.hw{display:inline-block;transform-origin:50% 100%;animation:hwIn .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+@keyframes hwIn{from{opacity:0;transform:perspective(700px) rotateX(-85deg) translateY(.35em)}to{opacity:1;transform:none}}
+/* 2. Aurora spotlight that follows the cursor across the page */
+#aurora{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(420px 320px at var(--ax,50%) var(--ay,30%),#e7704c1c,transparent 70%)}
+#aurora.on{opacity:1}
+/* 3. Glass blur-to-sharp reveal for lead paragraphs */
+.rv .lead{filter:blur(8px);opacity:.2;transition:filter .9s ease,opacity .9s ease}
+.rv.in .lead{filter:none;opacity:1}
+/* 4. 3D slide-in for fact rows and trust items */
+.rv.in .facts>div,.rv.in .tr li{animation:slide3d .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--k,0)*90ms)}
+@keyframes slide3d{from{opacity:0;transform:perspective(700px) rotateY(-35deg) translateX(-18px)}to{opacity:1;transform:none}}
+/* 5. FAQ rows unfold in 3D as they enter */
+.rv.in .how details{animation:unfold .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--k,0)*70ms)}
+@keyframes unfold{from{opacity:0;transform:perspective(800px) rotateX(-28deg) translateY(10px)}to{opacity:1;transform:none}}
+/* 6. Button ripple and 3D press */
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(3);opacity:0}}
+.cta:active,.btn:active{transform:perspective(500px) translateZ(-6px) scale(.98)}
+/* 7. Brand mark spins in 3D on hover */
+.brand svg{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.brand:hover svg{transform:perspective(300px) rotateY(360deg)}
+/* 8. Animated shine on emphasised heading words */
+h2 em{background:linear-gradient(100deg,#E7704C 30%,#ffe2c4 50%,#E7704C 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:emShine 5s linear infinite}
+@keyframes emShine{to{background-position:-250% 0}}
+/* 9. Hero copy drifts slower than the page for depth (set from JS) */
+.hero>div:first-child{will-change:transform}
+/* 10. Scrambled kickers settle into place */
+.tag{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){.hw,.rv .lead,.rv.in .facts>div,.rv.in .tr li,.rv.in .how details,h2 em,.brand svg{animation:none!important;transition:none!important;filter:none!important;opacity:1!important;transform:none!important}#aurora{display:none}}
+@media (hover:none){#aurora{display:none}}
+</style>
+</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="logo" viewBox="0 0 301 301"><rect x=".3" y=".6" width="300" height="300" rx="68" fill="#E7704C"/><path fill="#1E1E1E" d="M47.3 68c-.6-10.3 8.8-10.5 15.1-4.6 14.6 11 29.1 22.1 43.6 33.1 1 .8 1.4 1.6 1.4 2.9-.1 45.9.4 91.9 0 137.8-.7 8.4-10.4 7.3-15.1 2.6-12.8-9.8-25.5-19.7-38.3-29.5-7.6-5.7-6.6-4-6.7-13.4V68z"/><path fill="#1E1E1E" d="M255 68c.6-10.3-8.8-10.5-15.1-4.6-14.6 11-29.1 22.1-43.6 33.1-1 .8-1.4 1.6-1.4 2.9.1 45.9-.3 91.9 0 137.8.7 8.4 10.4 7.3 15.1 2.6 12.8-9.8 25.5-19.7 38.3-29.5 7.6-5.7 6.6-4 6.7-13.4V68z"/><path fill="#1E1E1E" d="M181.8 193.8c.1 4.2-1.6 7.1-4.9 9.5-7 5-13.9 10.2-20.9 15.3-3.2 2.3-5.8 2.2-8.9-.2-6.8-5.2-13.6-10.4-20.6-15.4-3.3-2.4-6.1-4.9-6-9.1v-86.4c38.4 25.1 22.9 25.1 61.3 0v86.3z"/></symbol>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
@@ -712,6 +774,7 @@ footer .ft{gap:28px}
 <a class="ann" href="#f"><b>GET STARTED</b><span>Book a quick 10-minute introductory meeting</span><span aria-hidden="true">→</span></a>
 <nav aria-label="Main"><div><a class="brand" href="#top" aria-label="Mopid home"><svg aria-hidden="true"><use href="#logo"/></svg>Mopid</a><a class="l" href="#about">About Mopid</a><a class="l" href="#do">Responsibilities</a><a class="l" href="#how">How It Works</a><a class="l" href="#faq">FAQ</a><a class="pill" href="#portal">Freelancer Portal</a><a class="cta" href="#f">Apply Now</a><details class="mm"><summary>Menu</summary><div><a href="#about">About Mopid</a><a href="#earn">Earnings</a><a href="#do">Responsibilities</a><a href="#how">How It Works</a><a href="#portal">Freelancer Portal</a><a href="#faq">FAQ</a></div></details></div></nav>
 <noscript><p style="padding:20px;text-align:center;background:#1a1a1a">The application form needs JavaScript. You can apply on WhatsApp at +91 81236 76464 or email support@mopid.me.</p></noscript>
+<div id="intro" aria-hidden="true"><svg viewBox="0 0 301 301"><use href="#logo"/></svg></div>
 <main id="top"><noscript><p class="mut" style="padding:16px;text-align:center">Our application form needs JavaScript. Please turn it on, or message us on WhatsApp.</p></noscript>
 <div class="hero">
 <div><h1><span class="hero-line">Start with a <span class="no-break">10-minute</span></span><span class="hero-line">conversation.</span></h1>
@@ -801,7 +864,7 @@ footer .ft{gap:28px}
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-(function () {
+function bootCity() {
   var wrap = document.getElementById('cityWrap');
   if (!wrap) return;
   var msg = document.getElementById('cityMsg');
@@ -863,6 +926,7 @@ footer .ft{gap:28px}
   var CITIES = ['Bengaluru', 'Noida', 'Mumbai', 'Hyderabad', 'Pune', 'Chennai'];
   var N = 20, STEP = 11, OFF = (N - 1) * STEP / 2;
   var towers = [];
+  var matCache = {};
   var beacons = [];
   for (var i = 0; i < N; i++) {
     for (var j = 0; j < N; j++) {
@@ -871,16 +935,24 @@ footer .ft{gap:28px}
       var h = 4 + Math.pow(rnd(), 2.2) * 70 * (1.2 - dist * 0.7);
       var w = 5 + rnd() * 3;
       var geo = new THREE.BoxGeometry(w, h, w);
-      var tex = texCache[Math.floor(rnd() * texCache.length)].clone();
-      tex.needsUpdate = true;
-      tex.repeat.set(Math.max(1, Math.round(w / 2.5)), Math.max(1, Math.round(h / 8)));
-      var mat = new THREE.MeshStandardMaterial({
-        color: palette[Math.floor(rnd() * palette.length)],
-        map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.55,
-        roughness: 0.7, metalness: 0.2
-      });
+      var ti = Math.floor(rnd() * texCache.length);
+      var rx = Math.max(1, Math.round(w / 2.5)), ry = Math.max(1, Math.round(h / 8));
+      var uvA = geo.attributes.uv;
+      for (var uu = 0; uu < uvA.count; uu++) { uvA.setXY(uu, uvA.getX(uu) * rx, uvA.getY(uu) * ry); }
+      var ci = Math.floor(rnd() * palette.length);
+      var mk = ti + ':' + ci;
+      if (!matCache[mk]) {
+        matCache[mk] = new THREE.MeshStandardMaterial({
+          color: palette[ci], map: texCache[ti], emissive: 0xffffff, emissiveMap: texCache[ti], emissiveIntensity: 0.55,
+          roughness: 0.7, metalness: 0.2
+        });
+        matCache[mk + 'h'] = matCache[mk].clone();
+        matCache[mk + 'h'].emissiveIntensity = 1.4;
+      }
+      var mat = matCache[mk];
       var b = new THREE.Mesh(geo, mat);
       b.position.set(i * STEP - OFF, h / 2, j * STEP - OFF);
+      b.userData.base = mat; b.userData.hot = matCache[mk + 'h'];
       b.userData = { label: CITIES[(i * 7 + j * 3) % CITIES.length] + ' · tower ' + (i + 1) + '-' + (j + 1) + ' (illustrative)' };
       scene.add(b);
       towers.push(b);
@@ -922,7 +994,7 @@ footer .ft{gap:28px}
   scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xf3e4c8, size: 0.9, transparent: true, opacity: 0.7 })));
 
   // Camera orbit + zoom
-  var theta = 0.7, radius = 150, height = 70, dragging = false, moved = false, lastX = 0, lastY = 0, auto = true;
+  var theta = 0.7, radius = 240, height = 70, dragging = false, moved = false, lastX = 0, lastY = 0, auto = true, flyT = 0;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) auto = false;
   function place() {
@@ -962,9 +1034,9 @@ footer .ft{gap:28px}
     var hit = ray.intersectObjects(towers, false)[0];
     var obj = hit ? hit.object : null;
     if (obj !== hovered) {
-      if (hovered) hovered.material.emissiveIntensity = 0.55;
+      if (hovered) hovered.material = hovered.userData.base;
       hovered = obj;
-      if (obj) obj.material.emissiveIntensity = 1.4;
+      if (obj) obj.material = obj.userData.hot;
     }
     if (obj) {
       tip.textContent = obj.userData.label;
@@ -995,6 +1067,7 @@ footer .ft{gap:28px}
     if (!visible) return;
     clock += 0.016;
     if (auto) theta += 0.0014;
+    if (flyT < 1) { flyT = Math.min(1, flyT + 0.006); radius = 240 - 90 * (1 - Math.pow(1 - flyT, 3)); }
     place();
     for (var q = 0; q < cars.length; q++) {
       var cr = cars[q];
@@ -1009,6 +1082,14 @@ footer .ft{gap:28px}
   }
   place();
   loop();
+}
+(function () {
+  var cw = document.getElementById('cityWrap');
+  if (!cw || !('IntersectionObserver' in window)) { bootCity(); return; }
+  var io = new IntersectionObserver(function (en) {
+    if (en[0].isIntersecting) { io.disconnect(); bootCity(); }
+  }, { rootMargin: '400px' });
+  io.observe(cw);
 })();
 </script>
 
@@ -1531,12 +1612,165 @@ window.addEventListener('load', function () {
     if (cityWrap) {
       var r = cityWrap.getBoundingClientRect();
       var p = Math.max(-1, Math.min(1, (r.top - vh * 0.5) / vh));
-      cityWrap.style.transform = 'perspective(1200px) rotateX(' + (p * 10) + 'deg)';
+      cityWrap.style.transform = 'perspective(1400px) rotateX(' + (p * 3) + 'deg)';
     }
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
+  var scrollQueued = false;
+  window.addEventListener('scroll', function () {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(function () { scrollQueued = false; onScroll(); });
+  }, { passive: true });
   onScroll();
 })();
 </script>
 
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // 1. Split section headings into words for the 3D rise
+  document.querySelectorAll('.rv h2').forEach(function (h) {
+    var walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    var idx = 0;
+    nodes.forEach(function (t) {
+      if (!t.nodeValue.trim()) return;
+      var frag = document.createDocumentFragment();
+      t.nodeValue.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        var s = document.createElement('span');
+        s.className = 'wv';
+        s.style.setProperty('--d', (idx++ * 55) + 'ms');
+        s.textContent = part;
+        frag.appendChild(s);
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+  });
+
+  // 2. Nav gains glass blur on scroll
+  var nav = document.querySelector('nav');
+  function navState() { if (nav) nav.classList.toggle('scrolled', (window.scrollY || 0) > 12); }
+  window.addEventListener('scroll', navState, { passive: true });
+  navState();
+
+  // 3. Glowing cursor follower
+  if (fine && !reduce) {
+    var dot = document.createElement('div');
+    dot.className = 'vcur';
+    dot.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(dot);
+    var mx = -100, my = -100, cx = -100, cy = -100;
+    var running = false;
+    function kick() { if (!running) { running = true; requestAnimationFrame(follow); } }
+    window.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; kick(); }, { passive: true });
+    document.addEventListener('pointerover', function (e) {
+      dot.classList.toggle('hot', !!(e.target.closest && e.target.closest('a,button,.card,summary,.btn,.cta,input,select,textarea,label')));
+    });
+    function follow() {
+      cx += (mx - cx) * 0.2; cy += (my - cy) * 0.2;
+      dot.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
+      if (Math.abs(mx - cx) > 0.1 || Math.abs(my - cy) > 0.1) requestAnimationFrame(follow); else running = false;
+    }
+  }
+
+  // 4. Resize the 3D canvases once their containers actually have size
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(function () { window.dispatchEvent(new Event('resize')); });
+    ['stage', 'cityWrap'].forEach(function (id) { var el = document.getElementById(id); if (el) ro.observe(el); });
+  }
+})();
+</script>
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 1. Split hero headline into words that flip in
+  var h1 = document.querySelector('h1');
+  if (h1 && !reduce) {
+    var walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    var k = 0;
+    nodes.forEach(function (t) {
+      if (!t.nodeValue.trim()) return;
+      var frag = document.createDocumentFragment();
+      t.nodeValue.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        var s = document.createElement('span');
+        s.className = 'hw';
+        s.style.setProperty('--d', (120 + k++ * 90) + 'ms');
+        s.textContent = part;
+        frag.appendChild(s);
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
+  if (reduce) return;
+  // Stagger indices for groups
+  document.querySelectorAll('.facts>div, .tr li, .how details').forEach(function (el, i, all) {
+    var sib = Array.prototype.indexOf.call(el.parentElement.children, el);
+    el.style.setProperty('--k', sib);
+  });
+  // 2. Aurora spotlight
+  if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var au = document.createElement('div');
+    au.id = 'aurora';
+    au.setAttribute('aria-hidden', 'true');
+    document.body.prepend(au);
+    var pend = false, ax = 0, ay = 0;
+    window.addEventListener('pointermove', function (e) {
+      ax = e.clientX; ay = e.clientY + window.scrollY * 0;
+      au.classList.add('on');
+      if (!pend) { pend = true; requestAnimationFrame(function () {
+        au.style.setProperty('--ax', ax + 'px'); au.style.setProperty('--ay', ay + 'px'); pend = false; }); }
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { au.classList.remove('on'); });
+  }
+  // 3 & 10. Scramble kickers and tags into place when visible
+  var chars = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  function scramble(el) {
+    var final = el.textContent, len = final.length, f = 0;
+    var t = setInterval(function () {
+      f++;
+      var out = '';
+      for (var i = 0; i < len; i++) out += (i < f / 2) ? final[i] : chars[(Math.random() * chars.length) | 0];
+      el.textContent = out;
+      if (f / 2 >= len) { el.textContent = final; clearInterval(t); }
+    }, 32);
+  }
+  if ('IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { scramble(e.target); so.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.tag').forEach(function (t) { so.observe(t); });
+  }
+  // 4. Ripple on buttons
+  document.querySelectorAll('.btn,.cta').forEach(function (b) {
+    b.addEventListener('pointerdown', function (e) {
+      var r = b.getBoundingClientRect(), s = document.createElement('span');
+      var d = Math.max(r.width, r.height);
+      s.className = 'ripple';
+      s.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+      b.appendChild(s);
+      setTimeout(function () { s.remove(); }, 650);
+    });
+  });
+  // 9. Hero copy drifts slower than the page
+  var hc = document.querySelector('.hero>div:first-child');
+  var pendP = false;
+  window.addEventListener('scroll', function () {
+    if (pendP || !hc) return;
+    pendP = true;
+    requestAnimationFrame(function () {
+      var y = Math.min(window.scrollY, 600);
+      hc.style.transform = 'translate3d(0,' + (y * 0.12) + 'px,0)';
+      pendP = false;
+    });
+  }, { passive: true });
+})();
+</script>
 </body></html>
