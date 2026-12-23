@@ -164,7 +164,7 @@ h1{background:none;color:#fff;-webkit-text-fill-color:#fff;animation:rise .8s ea
 .mm div{position:absolute;right:0;top:44px;background:#181818;border:1px solid #ffffff22;border-radius:14px;padding:8px;display:grid;min-width:190px;z-index:9}.mm div a{padding:10px 12px;text-decoration:none;color:#fff}
 @media(max-width:760px){.mm{display:block}nav div{gap:10px}}
 @media(min-width:761px){#dock{left:auto;right:28px;bottom:28px;width:auto;margin:0;padding:13px 26px;box-shadow:0 10px 30px #000a,inset 0 1px #ffffff40}}
-#dock{max-width:none;left:14px;right:14px;padding:11px 16px;font-size:15px}
+@media(max-width:760px){#dock{max-width:none;left:14px;right:14px;padding:11px 16px;font-size:15px}}
 @media(max-width:640px){#dock{left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));white-space:normal;min-height:48px}}
 
 /* premium pass */
@@ -761,7 +761,103 @@ h2 em{background:linear-gradient(100deg,#E7704C 30%,#ffe2c4 50%,#E7704C 70%);bac
 .confetti{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:95;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
 </style>
-</head><body>
+<style>
+
+/* ===== v7: snow, polish and 20 more ===== */
+#sitesnow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden;display:none}
+#sitesnow.on{display:block}
+.sflake{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:sfall linear infinite}
+@keyframes sfall{to{transform:translate3d(18px,110vh,0)}}
+::selection{background:#E7704C;color:#0a0a0a}
+:focus-visible{outline:2px solid #E7704C!important;outline-offset:3px;box-shadow:0 0 0 6px #E7704C33}
+.cta{animation:ctaGlow 2.8s ease-in-out infinite}
+@keyframes ctaGlow{0%,100%{box-shadow:0 0 0 0 #E7704C55}50%{box-shadow:0 0 24px 2px #E7704C44}}
+#secnum{position:fixed;right:16px;top:112px;z-index:60;font:600 12px Inter,system-ui,sans-serif;color:#E7704C;letter-spacing:.12em;background:#0b0b0ecc;border:1px solid #ffffff1f;border-radius:999px;padding:5px 10px;pointer-events:none}
+#totop{position:fixed;right:18px;bottom:18px;z-index:60;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:conic-gradient(#E7704C var(--p,0%),#2a2a2e 0);opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+#totop.show{opacity:1;transform:none}
+#totop::after{content:"↑";position:absolute;inset:5px;border-radius:50%;background:#0b0b0e;color:#f3e4c8;display:grid;place-items:center;font-size:18px}
+.brand.spin svg{animation:spin3d 1.2s cubic-bezier(.2,.7,.2,1)}
+@keyframes spin3d{to{transform:perspective(300px) rotateY(720deg)}}
+nav a{transition:transform .25s}
+.cityhud button.on{border-color:#E7704C;color:#fff}
+@media (prefers-reduced-motion:reduce){.cta,.sflake{animation:none!important}#sitesnow{display:none!important}}
+</style>
+<style>
+/* ===== v8: three 3D features ===== */
+.w3{position:relative;height:460px;border:1px solid #ffffff1a;border-radius:20px;overflow:hidden;background:#07070b;margin-top:18px;cursor:grab;touch-action:pan-y}
+.w3 canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.lbl3{position:absolute;left:0;top:0;pointer-events:none;font:500 12px Inter,system-ui,sans-serif;color:#f3e4c8;background:#0b0b0ecc;border:1px solid #ffffff1f;border-radius:999px;padding:4px 9px;white-space:nowrap;transform:translate(-50%,-50%);transition:opacity .2s}
+.lbl3.hi{border-color:#E7704C;color:#fff}
+.w3 .fallback{position:absolute;inset:0;display:grid;place-items:center;color:#9a9aa6;font-size:14px}
+</style>
+<style id="phone-css">
+.ph3d{--sw:min(326px,calc(100vw - 88px));perspective:1400px;display:flex;flex-direction:column;align-items:center;margin:28px auto 0;animation:phFloat 6s ease-in-out infinite}
+@keyframes phFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.ph-body{position:relative;width:calc(var(--sw) + 24px);padding:12px;border-radius:64px;background:linear-gradient(150deg,#4a4540,#1b1815 45%,#0d0b0a);box-shadow:inset 0 0 0 1.5px #6d6660,inset 0 0 0 4px #0b0908,0 40px 70px -20px #000c,0 0 90px -20px #e7704c55;transform:rotateX(var(--rx,1.5deg)) rotateY(var(--ry,-5deg));transform-style:preserve-3d;transition:transform .35s ease-out}
+.ph-body:after{content:"";position:absolute;inset:12px;border-radius:52px;background:linear-gradient(115deg,#fff0 35%,#ffffff14 50%,#fff0 65%);pointer-events:none;z-index:6}
+.ph-btn{position:absolute;width:3px;background:#2e2925;border-radius:2px}
+.ph-btn.b1{left:-3px;top:130px;height:30px}.ph-btn.b2{left:-3px;top:184px;height:54px}.ph-btn.b3{left:-3px;top:250px;height:54px}.ph-btn.p{right:-3px;top:200px;height:82px}
+.ph-screen{position:relative;width:var(--sw);aspect-ratio:393/852;border-radius:52px;overflow:hidden;background:#f3efeb;display:flex;flex-direction:column;isolation:isolate;color-scheme:light}
+.ph-island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:98px;height:28px;border-radius:20px;background:#000;z-index:7}
+.ph-status{flex:0 0 50px;display:flex;justify-content:space-between;align-items:center;padding:8px 26px 0 34px;font:600 14px Inter,system-ui,sans-serif;color:#1c1714;background:#f3efeb;z-index:2}
+.ph-ico{width:24px;height:11px;border:1.5px solid #1c1714;border-radius:3px;position:relative}
+.ph-ico:after{content:"";position:absolute;inset:1.5px 3px 1.5px 1.5px;background:#1c1714;border-radius:1px}
+.ph-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;position:relative;padding:6px 12px 64px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ph-scroll::-webkit-scrollbar{display:none}
+.ph-scroll #f{margin:0;padding:16px;border-radius:18px;box-shadow:0 6px 20px #0001!important}
+.ph-scroll .stepbox{grid-template-columns:1fr!important}
+.ph-scroll .stepbox>*{grid-column:1/-1!important}
+.ph-scroll #f .ph,.ph-scroll #f .rcs{grid-template-columns:1fr!important}
+.ph-home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:3px;background:#1c1714;z-index:7;pointer-events:none}
+.ph-hint{margin:20px 0 0;font:400 14px/1.5 Inter,system-ui,sans-serif;color:#a59c95;text-align:center}
+@media (hover:none){.ph-body{transform:none}}
+@media (max-width:700px){#secnum{display:none}}
+@media (prefers-reduced-motion:reduce){.ph3d{animation:none}.ph-body{transform:none!important;transition:none}}
+.ph-brand{display:flex;align-items:center;gap:10px;padding:4px 16px 10px;background:#f3efeb;border-bottom:1px solid #e7e3df;z-index:2}
+.ph-brand svg{width:30px;height:30px;flex:0 0 30px}
+.ph-brand b{display:block;font:700 15px/1.2 Inter,system-ui,sans-serif;color:#1c1714}
+.ph-brand small{display:block;font:500 11px/1.3 Inter,system-ui,sans-serif;color:#7a6f68}
+.ph-toast{position:absolute;left:12px;right:12px;bottom:-90px;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:#1c1714f2;color:#fff;font:500 13px/1.35 Inter,system-ui,sans-serif;z-index:8;transition:bottom .45s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 10px 24px #0006}
+.ph-toast.show{bottom:76px}
+.ph-toast svg{width:26px;height:26px;flex:0 0 26px}
+#extras{overflow:visible}
+.xwrap{display:grid;gap:22px;margin-top:24px}
+@media(min-width:900px){.xwrap{grid-template-columns:1fr 1fr}}
+.xbox{background:#fff;color:#292725;border-radius:16px;padding:20px;border:1px solid #e7e3df;box-shadow:0 12px 32px #0003}
+.xbox label{color:#292725}
+.xbox h3{font:600 18px/1.3 Inter,system-ui,sans-serif;color:#292725}
+.xbox p{color:#555}
+.xbars{display:flex;align-items:flex-end;gap:6px;height:150px;margin:14px 0 6px;perspective:600px}
+.xbars i{flex:1;height:8%;border-radius:6px 6px 2px 2px;background:#e9e3de;transform-origin:bottom;transform:rotateX(14deg);transition:height .35s,background .3s,box-shadow .3s}
+.xbars i.on{background:linear-gradient(180deg,#f19170,#df6139);box-shadow:0 8px 0 #b8481f55}
+.xflip{perspective:900px;height:200px;cursor:pointer;outline-offset:4px}
+.xf-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.xflip[aria-pressed=true] .xf-in{transform:rotateY(180deg)}
+.xf-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:18px;background:linear-gradient(145deg,#fff,#f6ece6);border:1px solid #e7e3df;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.xf-back{transform:rotateY(180deg);background:linear-gradient(145deg,#2a1a13,#1a1310)}
+.xf-back h3,.xf-back p{color:#f5efe9}
+.xf-back p{color:#f2b38f}
+#xchat{display:flex;flex-direction:column;margin-top:8px}
+.xb{max-width:80%;padding:9px 12px;border-radius:14px;margin:4px 0;font:400 14px/1.45 Inter,system-ui,sans-serif;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.xb.show{opacity:1;transform:none}
+.xb.in{background:#f1ede9;color:#292725;border-bottom-left-radius:4px}
+.xb.out{background:#25d366;color:#0b2a14;align-self:flex-end;border-bottom-right-radius:4px}
+.xq{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.xq button{padding:9px 14px;border-radius:999px;border:1.5px solid #d9d2cc;background:#fff;color:#292725;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.xq button.on{border-color:#E7704C;background:#fbe6dc;color:#8a3412}
+.xqq{font:600 14px/1.4 Inter,system-ui,sans-serif;color:#292725;margin:12px 0 6px}
+#xqr{min-height:1.4em;margin:10px 0 0}
+#xqr a{color:#b8481f;font-weight:600}
+.hfeed{position:absolute;left:12px;bottom:12px;pointer-events:none;z-index:4;font:500 12px Inter,system-ui,sans-serif;color:#f5efe9;background:#0b0b0ecc;border:1px solid #ffffff1f;border-radius:999px;padding:6px 12px}
+.hfeed b{color:#f2b38f;font-weight:600;margin-right:6px}
+.spark{position:fixed;width:6px;height:6px;border-radius:50%;background:#f2b38f;box-shadow:0 0 10px #e7704c;pointer-events:none;z-index:45}
+.coin{position:fixed;top:-24px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffe3a3,#e7a33b);z-index:31;pointer-events:none;animation:coinFall linear forwards}
+@keyframes coinFall{to{transform:translateY(110vh) rotate(720deg)}}
+#snd{position:fixed;left:16px;bottom:24px;z-index:41;padding:8px 12px;border-radius:999px;border:1px solid #ffffff33;background:#17120f;color:#f2b38f;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}
+@media(max-width:700px){#snd{display:none}}
+@media(hover:hover) and (pointer:fine){#how .journey-steps>.st{transition:transform .3s}#how .journey-steps>.st:hover{transform:perspective(700px) rotateX(4deg) rotateY(-4deg) translateY(-4px)}}
+@media(max-width:700px){.ph-brand{padding:4px 14px 8px}}
+</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="logo" viewBox="0 0 301 301"><rect x=".3" y=".6" width="300" height="300" rx="68" fill="#E7704C"/><path fill="#1E1E1E" d="M47.3 68c-.6-10.3 8.8-10.5 15.1-4.6 14.6 11 29.1 22.1 43.6 33.1 1 .8 1.4 1.6 1.4 2.9-.1 45.9.4 91.9 0 137.8-.7 8.4-10.4 7.3-15.1 2.6-12.8-9.8-25.5-19.7-38.3-29.5-7.6-5.7-6.6-4-6.7-13.4V68z"/><path fill="#1E1E1E" d="M255 68c.6-10.3-8.8-10.5-15.1-4.6-14.6 11-29.1 22.1-43.6 33.1-1 .8-1.4 1.6-1.4 2.9.1 45.9-.3 91.9 0 137.8.7 8.4 10.4 7.3 15.1 2.6 12.8-9.8 25.5-19.7 38.3-29.5 7.6-5.7 6.6-4 6.7-13.4V68z"/><path fill="#1E1E1E" d="M181.8 193.8c.1 4.2-1.6 7.1-4.9 9.5-7 5-13.9 10.2-20.9 15.3-3.2 2.3-5.8 2.2-8.9-.2-6.8-5.2-13.6-10.4-20.6-15.4-3.3-2.4-6.1-4.9-6-9.1v-86.4c38.4 25.1 22.9 25.1 61.3 0v86.3z"/></symbol>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
@@ -852,7 +948,7 @@ h2 em{background:linear-gradient(100deg,#E7704C 30%,#ffe2c4 50%,#E7704C 70%);bac
 <div class="portal-side"><div class="portal-preview" aria-label="Freelancer portal access steps"><div class="portal-preview-head"><span class="portal-lock" aria-hidden="true">↗</span><span><small>AFTER ONBOARDING</small><b>Freelancer workspace</b></span><span class="portal-state-pill">PRIVATE ACCESS</span></div><div class="portal-path"><span>Selection</span><i></i><span>Onboarding</span><i></i><b>Portal access</b></div><p>Login details are shared privately after onboarding.</p></div><div class="facts"><div><b>Applying</b>Use this page to apply. Applying does not give portal access.</div><div><b>After onboarding</b>Sign in with the login details shared with you privately.</div><div><b>Need help?</b><a href="https://wa.me/918123676464?text=Hi%2C%20I%20have%20a%20question%20regarding%20my%20MOPID%20HR%20Freelancer%20application." target="_blank" rel="noopener">WhatsApp +91 81236 76464</a> or email support@mopid.me.</div></div></div></div></section>
 
 <section><div class="formwrap"><h2 id="apply">Apply as an HR freelancer</h2><p class="mut">One short form, about two minutes. There is no fee to apply.</p><p class="wal">Prefer chat? <a href="https://wa.me/918123676464?text=Hi%2C%20I%20have%20a%20question%20regarding%20my%20MOPID%20HR%20Freelancer%20application." target="_blank" rel="noopener">Start on WhatsApp</a> and our team will guide you.</p>
-<details class="prep"><summary>Before you apply: what you will need</summary><ul class="prep-l"><li>Your full name, WhatsApp or mobile number, and email</li><li>Your state and city</li><li>How you heard about Mopid</li><li>A date and time that suits you, Monday to Saturday</li></ul></details><form id="f" novalidate aria-labelledby="apply"></form><section id="track" class="trk" hidden aria-labelledby="trk-title"><p class="eyebrow">Your application</p><h2 id="trk-title">Track your <em>progress.</em></h2><p class="mut" id="trk-ref"></p><button id="trk-copy" class="btn g chip-btn" type="button">Copy reference</button><div class="trk-stage"><div id="trk-card" class="trk-card"><ol class="steps" id="steps"><li data-s="1"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#cal"/></svg></span><div><b>Applied</b><small>Application received</small></div></li><li data-s="2"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#clock"/></svg></span><div><b>Meeting</b><small>Your introductory meeting is being arranged or confirmed</small></div></li><li data-s="3"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#shield"/></svg></span><div><b>Selected</b><small>You’ve been selected as an MOPID HR freelancer</small></div></li><li data-s="4"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#pin"/></svg></span><div><b>Offer</b><small>Your engagement details are being shared</small></div></li><li data-s="5"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#chat"/></svg></span><div><b>Portal access</b><small>Your freelancer workspace is ready</small></div></li></ol><p id="trk-msg" class="trk-msg" aria-live="polite"></p><div class="trk-row"><button id="trk-refresh" class="btn g" type="button">Refresh status</button><span id="trk-upd" class="mut"></span></div></div></div><div class="trk-community"><a id="wa-comm" class="btn wa" href="#" target="_blank" rel="noopener" hidden>Join the Mopid applicants community ↗</a><p class="mut">For applicants only. Our team shares updates and next steps here.</p></div><div id="trk-card-host"></div><form id="trk-look" class="look" novalidate><p class="mut">Applied on another device? Enter your reference and mobile number.</p><div class="lk-row"><input id="trk-ref-in" placeholder="Reference" autocomplete="off" aria-label="Reference"><input id="trk-mob-in" placeholder="Mobile number" inputmode="tel" autocomplete="tel" aria-label="Mobile number"><button class="btn g" type="submit">Check status</button></div></form></section></div></section>
+<details class="prep"><summary>Before you apply: what you will need</summary><ul class="prep-l"><li>Your full name, WhatsApp or mobile number, and email</li><li>Your state and city</li><li>How you heard about Mopid</li><li>A date and time that suits you, Monday to Saturday</li></ul></details><div class="ph3d" id="ph3d"><div class="ph-body"><span class="ph-btn b1" aria-hidden="true"></span><span class="ph-btn b2" aria-hidden="true"></span><span class="ph-btn b3" aria-hidden="true"></span><span class="ph-btn p" aria-hidden="true"></span><div class="ph-screen"><div class="ph-island" aria-hidden="true"></div><div class="ph-status" aria-hidden="true"><span>9:41</span><span class="ph-ico"></span></div><div class="ph-brand"><svg viewBox="0 0 301 301" aria-hidden="true"><use href="#logo"/></svg><div><b>Mopid</b><small>HR Freelancer · apply free</small></div></div><div class="ph-scroll"><form id="f" novalidate aria-labelledby="apply"></form></div><span class="ph-home" aria-hidden="true"></span><div class="ph-toast" id="phToast" role="status"><svg viewBox="0 0 301 301" aria-hidden="true"><use href="#logo"/></svg><span>Apply in about 2 minutes. There is no fee.</span></div></div></div><p class="ph-hint">Fill in the form on the screen. Scroll inside the phone to reach the submit button.</p></div><section id="track" class="trk" hidden aria-labelledby="trk-title"><p class="eyebrow">Your application</p><h2 id="trk-title">Track your <em>progress.</em></h2><p class="mut" id="trk-ref"></p><button id="trk-copy" class="btn g chip-btn" type="button">Copy reference</button><div class="trk-stage"><div id="trk-card" class="trk-card"><ol class="steps" id="steps"><li data-s="1"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#cal"/></svg></span><div><b>Applied</b><small>Application received</small></div></li><li data-s="2"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#clock"/></svg></span><div><b>Meeting</b><small>Your introductory meeting is being arranged or confirmed</small></div></li><li data-s="3"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#shield"/></svg></span><div><b>Selected</b><small>You’ve been selected as an MOPID HR freelancer</small></div></li><li data-s="4"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#pin"/></svg></span><div><b>Offer</b><small>Your engagement details are being shared</small></div></li><li data-s="5"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#chat"/></svg></span><div><b>Portal access</b><small>Your freelancer workspace is ready</small></div></li></ol><p id="trk-msg" class="trk-msg" aria-live="polite"></p><div class="trk-row"><button id="trk-refresh" class="btn g" type="button">Refresh status</button><span id="trk-upd" class="mut"></span></div></div></div><div class="trk-community"><a id="wa-comm" class="btn wa" href="#" target="_blank" rel="noopener" hidden>Join the Mopid applicants community ↗</a><p class="mut">For applicants only. Our team shares updates and next steps here.</p></div><div id="trk-card-host"></div><form id="trk-look" class="look" novalidate><p class="mut">Applied on another device? Enter your reference and mobile number.</p><div class="lk-row"><input id="trk-ref-in" placeholder="Reference" autocomplete="off" aria-label="Reference"><input id="trk-mob-in" placeholder="Mobile number" inputmode="tel" autocomplete="tel" aria-label="Mobile number"><button class="btn g" type="submit">Check status</button></div></form></section></div></section>
 
 <section id="contact" class="rv"><div class="contact"><div><h2>Questions before you apply?</h2><p class="mut">Talk to our recruitment team directly. We reply during office hours, Monday to Saturday.</p></div>
 <div class="ca"><a class="cta" href="https://wa.me/918123676464?text=Hi%2C%20I%20came%20across%20the%20Mopid%20HR%20Freelancer%20recruitment%20page.%20I%20would%20like%20to%20know%20more%20about%20the%20opportunity." target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true"><use href="#wa"/></svg>Chat on WhatsApp</a><a class="btn g" href="tel:+918123676464"><svg class="ic" aria-hidden="true"><use href="#phone"/></svg>Call +91 81236 76464</a><p class="mut">Or email <a href="mailto:support@mopid.me">support@mopid.me</a></p></div></div></section>
@@ -904,8 +1000,8 @@ function bootCity() {
   scene.add(sun);
 
   // Ground and streets
-  var ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400),
-    new THREE.MeshStandardMaterial({ color: 0x2b2a3a, roughness: 0.95 }));
+  var groundMat = new THREE.MeshStandardMaterial({ color: 0x2b2a3a, roughness: 0.95 });
+  var ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), groundMat);
   ground.rotation.x = -Math.PI / 2;
   scene.add(ground);
   var grid = new THREE.GridHelper(400, 80, 0xff8a5c, 0x4a4868);
@@ -1021,6 +1117,22 @@ function bootCity() {
     for (var sh = 16; sh >= 0; sh -= 8) { var ca = (A >> sh) & 255, cb = (B >> sh) & 255; out = (out << 8) | Math.round(ca + (cb - ca) * t); }
     return '#' + ('000000' + out.toString(16)).slice(-6);
   }
+  // Heavy snowfall, moon, lightning, frost and tour
+  var SN = 3000, snowPos = new Float32Array(SN * 3), snowPh = new Float32Array(SN);
+  for (var si = 0; si < SN; si++) {
+    snowPos[si * 3] = (rnd() - 0.5) * 320; snowPos[si * 3 + 1] = rnd() * 140; snowPos[si * 3 + 2] = (rnd() - 0.5) * 320;
+    snowPh[si] = rnd() * 6.28;
+  }
+  var snowGeo = new THREE.BufferGeometry();
+  snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+  var snow = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.55, transparent: true, opacity: 0.9, depthWrite: false }));
+  scene.add(snow);
+  var snowOn = true, tourOn = false, tourT = 0, flashT = 0;
+  var groundColor = new THREE.Color(0x2b2a3a), frostColor = new THREE.Color(0xc9d6ec);
+  var moon = new THREE.Sprite(new THREE.SpriteMaterial({ color: 0xfff4dc, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+  moon.position.set(120, 110, -140); moon.scale.set(16, 16, 1); scene.add(moon);
+  var flash = new THREE.Mesh(new THREE.SphereGeometry(320, 16, 12), new THREE.MeshBasicMaterial({ color: 0xdfe8ff, transparent: true, opacity: 0, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+  scene.add(flash);
   // Traffic: light trails moving along the streets
   var cars = [];
   for (var c2 = 0; c2 < 26; c2++) {
@@ -1169,11 +1281,40 @@ function bootCity() {
       skyG.fillStyle = skyGr; skyG.fillRect(0, 0, 4, 256);
       scene.background.needsUpdate = true;
     }
+    snow.visible = snowOn;
+    if (snowOn) {
+      var sa = snowGeo.attributes.position.array;
+      var wind = 0.3 + 0.7 * Math.max(0, Math.sin(clock * 0.2) + 0.3 * Math.sin(clock * 1.3));
+      for (var sj = 0; sj < SN; sj++) {
+        var ix = sj * 3;
+        sa[ix + 1] -= 0.22 + 0.06 * Math.sin(snowPh[sj] + clock);
+        sa[ix] += wind * 0.09 * Math.sin(snowPh[sj] + clock * 0.7);
+        if (sa[ix + 1] < 0) sa[ix + 1] = 140;
+      }
+      snowGeo.attributes.position.needsUpdate = true;
+    }
+    groundMat.color.lerp(snowOn ? frostColor : groundColor, 0.02);
+    moon.material.opacity = 0.8 + 0.1 * Math.sin(clock);
+    if (Math.random() < 0.003) flashT = 1;
+    flash.material.opacity = flashT > 0 ? flashT * 0.45 : 0;
+    flashT = Math.max(0, flashT - 0.07);
+    scene.fog.density = 0.0075 + 0.001 * Math.sin(clock * 0.2);
+    if (tourOn) {
+      tourT += 0.016;
+      if (tourT > 6) {
+        tourT = 0;
+        var tw = towers[(Math.random() * towers.length) | 0];
+        lookGoal.set(tw.position.x, tw.position.y * 0.7, tw.position.z);
+        radius = 80;
+      }
+    }
     renderer.render(scene, cam);
   }
   window.cityCtl = {
     reset: function () { lookGoal.set(0, 14, 0); radius = 150; auto = true; },
-    toggle: function () { auto = !auto; return auto; }
+    toggle: function () { auto = !auto; return auto; },
+    snow: function () { snowOn = !snowOn; return snowOn; },
+    tour: function () { tourOn = !tourOn; tourT = 6; return tourOn; }
   };
   place();
   loop();
@@ -1188,6 +1329,31 @@ function bootCity() {
 })();
 </script>
 
+<section id="extras" class="rv" aria-labelledby="ex-h"><span class="tag">Try it</span><h2 id="ex-h">Explore the <em>example</em> numbers.</h2><p class="mut">Illustrations only. Earnings depend on successful placements and are not guaranteed.</p>
+<div class="xwrap">
+<div class="xbox"><h3>Placements calculator</h3><label for="xn">Placements in a month: <b id="xnv">3</b></label><input id="xn" type="range" min="1" max="10" value="3" style="width:100%;margin:10px 0"><div class="xbars" id="xbars" aria-hidden="true"></div><p id="xtot" style="margin:8px 0 0"></p></div>
+<div class="xbox"><h3>Sample role</h3><p style="margin:4px 0 10px">Tap the card to flip it.</p><div class="xflip" id="xflip" role="button" tabindex="0" aria-pressed="false" aria-label="Sample role card, tap to flip"><div class="xf-in"><div class="xf-face"><span class="tag">Sample role</span><h3>Area Sales Manager</h3><p>Fintrek · Bengaluru</p></div><div class="xf-face xf-back"><h3>Example details</h3><p>Example payout: ₹10,000 after 90 days</p><p>Shown as an example only.</p></div></div></div>
+<h3 style="margin:20px 0 0">Sample WhatsApp check-in</h3><p style="margin:2px 0 4px">Illustrative thread.</p><div id="xchat"><div class="xb in">Hi, thanks for applying to Mopid.</div><div class="xb out">Hi, is there a fee to apply?</div><div class="xb in">No. Applying is free.</div><div class="xb out">Great, I will book the meeting.</div></div></div>
+<div class="xbox"><h3>Is it for you? Two quick questions</h3><p class="xqq">1. How many hours a week could you give?</p><div class="xq" data-q="1"><button type="button" data-v="a">Under 10</button><button type="button" data-v="b">10 to 20</button><button type="button" data-v="c">20 or more</button></div><p class="xqq">2. Do you prefer calls or chat?</p><div class="xq" data-q="2"><button type="button" data-v="a">Calls</button><button type="button" data-v="b">Chat</button><button type="button" data-v="c">Either</button></div><p id="xqr" aria-live="polite"></p></div>
+</div></section>
+<section id="globe3d" class="rv" aria-labelledby="g3-h">
+  <span class="tag">3D · Job map</span>
+  <h2 id="g3-h">Roles across <em>India</em>, in three dimensions.</h2>
+  <p class="mut">Drag to spin. Arcs link the cities from the example roles in the Mopid manual. Illustrative only, not a live map.</p>
+  <div class="w3" id="globeWrap"></div>
+</section>
+<section id="pipe3d" class="rv" aria-labelledby="p3-h">
+  <span class="tag">3D · Pipeline</span>
+  <h2 id="p3-h">Watch a candidate climb the <em>tower</em>.</h2>
+  <p class="mut">Scroll through this section. The candidate moves up one floor per stage, using the stage names from the dashboard.</p>
+  <div class="w3" id="pipeWrap"></div>
+</section>
+<section id="carousel3d" class="rv" aria-labelledby="c3-h">
+  <span class="tag">3D · Job cards</span>
+  <h2 id="c3-h">Spin through the <em>roles</em>.</h2>
+  <p class="mut">Drag to spin. The three cards are the examples from the Mopid manual. Payouts shown are the manual's examples and differ by job.</p>
+  <div class="w3" id="carouselWrap"></div>
+</section>
 </main>
 <footer><div class="ft"><div><a class="brand" href="#top" style="margin:0 0 12px"><svg aria-hidden="true"><use href="#logo"/></svg>Mopid</a><p class="mut" style="font-size:14px;max-width:38ch">A frontline hiring partner helping businesses hire teams across India. Operated by Tapmark Private Limited.</p></div>
 <div><h3>Contact</h3><a class="it" href="tel:+918123676464"><svg class="ic" aria-hidden="true"><use href="#phone"/></svg>+91 81236 76464</a><a class="it" href="https://wa.me/918123676464?text=Hi%2C%20I%20came%20across%20the%20MOPID%20HR%20Freelancer%20opportunity.%20I%20would%20like%20to%20know%20more%20about%20how%20it%20works." target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a><a class="it" href="mailto:support@mopid.me"><svg class="ic" aria-hidden="true"><use href="#mail"/></svg>support@mopid.me</a><a class="it" href="https://mopid.me/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#globe"/></svg>mopid.me</a></div>
@@ -1922,4 +2088,405 @@ window.addEventListener('load', function () {
   });
 })();
 </script>
-</body></html>
+<script>
+
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  // Skyline HUD: snow, tour
+  var hud = document.querySelector('#cityWrap .cityhud');
+  if (hud) {
+    hud.insertAdjacentHTML('beforeend', '<button type="button" data-a="snow" class="on">Snow: on</button><button type="button" data-a="tour">Tour: off</button>');
+    hud.addEventListener('click', function (e) {
+      var a = e.target.getAttribute && e.target.getAttribute('data-a');
+      if (!window.cityCtl) return;
+      if (a === 'snow') { var on = cityCtl.snow(); e.target.textContent = 'Snow: ' + (on ? 'on' : 'off'); e.target.classList.toggle('on', on); }
+      if (a === 'tour') { var t = cityCtl.tour(); e.target.textContent = 'Tour: ' + (t ? 'on' : 'off'); e.target.classList.toggle('on', t); }
+    });
+  }
+  // Site-wide snow layer, toggled with the S key
+  var sn = document.createElement('div');
+  sn.id = 'sitesnow'; sn.setAttribute('aria-hidden', 'true');
+  for (var i = 0; i < 70; i++) {
+    var f = document.createElement('i');
+    f.className = 'sflake';
+    f.style.left = (Math.random() * 100) + 'vw';
+    f.style.animationDuration = (8 + Math.random() * 10) + 's';
+    f.style.animationDelay = (-Math.random() * 12) + 's';
+    f.style.opacity = (0.3 + Math.random() * 0.6).toFixed(2);
+    f.style.width = f.style.height = (3 + Math.random() * 5) + 'px';
+    sn.appendChild(f);
+  }
+  document.body.appendChild(sn);
+  // Section counter and back-to-top ring
+  var secs = Array.prototype.slice.call(document.querySelectorAll('main > section'));
+  var num = document.createElement('div'); num.id = 'secnum'; num.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(num);
+  var top = document.createElement('button');
+  top.id = 'totop'; top.type = 'button'; top.setAttribute('aria-label', 'Back to top');
+  top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  document.body.appendChild(top);
+  var pend = false;
+  function onScrollUI() {
+    var y = window.scrollY || 0, max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(100, (y / max) * 100) : 0;
+    top.style.setProperty('--p', p.toFixed(1) + '%');
+    top.classList.toggle('show', y > 700);
+    var cur = 0;
+    secs.forEach(function (sc, idx) { if (sc.getBoundingClientRect().top <= window.innerHeight * 0.4) cur = idx; });
+    num.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(secs.length).padStart(2, '0');
+  }
+  window.addEventListener('scroll', function () {
+    if (pend) return; pend = true;
+    requestAnimationFrame(function () { pend = false; onScrollUI(); });
+  }, { passive: true });
+  onScrollUI();
+  // Keyboard: S toggles snow, typing "mopid" spins the logo (never while typing in a field)
+  var mb = '';
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+    if (e.key === 's' || e.key === 'S') {
+      sn.classList.toggle('on');
+      if (window.cityCtl) cityCtl.snow() ;
+    }
+    mb = (mb + e.key.toLowerCase()).slice(-5);
+    if (mb === 'mopid') {
+      mb = '';
+      var br = document.querySelector('.brand');
+      if (br && !reduce) { br.classList.remove('spin'); void br.offsetWidth; br.classList.add('spin'); setTimeout(function () { br.classList.remove('spin'); }, 1300); }
+    }
+  });
+  // Magnetic nav links
+  if (fine && !reduce) {
+    document.querySelectorAll('nav a').forEach(function (a) {
+      a.addEventListener('pointermove', function (e) {
+        var r = a.getBoundingClientRect();
+        a.style.transform = 'translate3d(' + ((e.clientX - r.left - r.width / 2) * 0.08) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.12) + 'px,0)';
+      });
+      a.addEventListener('pointerleave', function () { a.style.transform = ''; });
+    });
+  }
+})();
+</script>
+<script>
+(function () {
+  if (!window.THREE) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function makeScene(wrap, camZ, fov) {
+    var r;
+    try { r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
+    catch (e) { var f = document.createElement('div'); f.className = 'fallback'; f.textContent = '3D needs WebGL, which this browser does not support.'; wrap.appendChild(f); return null; }
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    var W = function () { return wrap.clientWidth; }, H = function () { return wrap.clientHeight; };
+    r.setSize(W(), H());
+    wrap.appendChild(r.domElement);
+    var sc = new THREE.Scene();
+    var cam = new THREE.PerspectiveCamera(fov || 40, W() / H(), 0.1, 200);
+    cam.position.z = camZ;
+    function resize() { r.setSize(W(), H()); cam.aspect = W() / H(); cam.updateProjectionMatrix(); }
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(wrap);
+    return { r: r, sc: sc, cam: cam, W: W, H: H };
+  }
+  function label(wrap, text) {
+    var el = document.createElement('div');
+    el.className = 'lbl3';
+    el.textContent = text;
+    wrap.appendChild(el);
+    return el;
+  }
+  function placeLabel(el, pos, cam, W, H, facing) {
+    var v = pos.clone().project(cam);
+    var ok = v.z < 1 && (facing === undefined || facing);
+    el.style.opacity = ok ? '1' : '0';
+    el.style.left = ((v.x + 1) / 2 * W()) + 'px';
+    el.style.top = ((1 - v.y) / 2 * H()) + 'px';
+  }
+  function whenVisible(wrap, start) {
+    var started = false;
+    var vis = false;
+    var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (en) {
+      vis = en[0].isIntersecting;
+      if (vis && !started) { started = true; start(function () { return vis; }); }
+    }, { rootMargin: '200px' }) : null;
+    if (io) io.observe(wrap); else { started = true; start(function () { return true; }); }
+  }
+
+  // ---------- 1. Globe ----------
+  var gw = document.getElementById('globeWrap');
+  if (gw) whenVisible(gw, function (isVis) {
+    var S = makeScene(gw, 4.4, 40);
+    if (!S) return;
+    var sc = S.sc, cam = S.cam, R = 2;
+    sc.add(new THREE.AmbientLight(0xffffff, 0.8));
+    var dl = new THREE.DirectionalLight(0xffd7b0, 1.2); dl.position.set(5, 3, 5); sc.add(dl);
+    var globe = new THREE.Group(); sc.add(globe);
+    globe.add(new THREE.Mesh(new THREE.SphereGeometry(R, 48, 32), new THREE.MeshStandardMaterial({ color: 0x15152c, roughness: 0.9 })));
+    globe.add(new THREE.Mesh(new THREE.SphereGeometry(R + 0.01, 36, 24), new THREE.MeshBasicMaterial({ color: 0x7078c0, wireframe: true, transparent: true, opacity: 0.2 })));
+    function ll(lat, lon, rad) {
+      var phi = (90 - lat) * Math.PI / 180, th = (lon + 180) * Math.PI / 180;
+      return new THREE.Vector3(-rad * Math.sin(phi) * Math.cos(th), rad * Math.cos(phi), rad * Math.sin(phi) * Math.sin(th));
+    }
+    var cities = [
+      { n: 'Bengaluru', lat: 12.97, lon: 77.59, dx: -12, dy: 24 }, { n: 'Noida', lat: 28.54, lon: 77.39, dx: 0, dy: -24 },
+      { n: 'Mumbai', lat: 19.08, lon: 72.88, dx: -58, dy: -8 }, { n: 'Hyderabad', lat: 17.39, lon: 78.49, dx: 34, dy: -16 },
+      { n: 'Pune', lat: 18.52, lon: 73.86, dx: -20, dy: -34 }, { n: 'Chennai', lat: 13.08, lon: 80.27, dx: 44, dy: 16 }
+    ];
+    var labels = cities.map(function (c) {
+      c.p = ll(c.lat, c.lon, R + 0.03);
+      var m = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 12), new THREE.MeshBasicMaterial({ color: 0xE7704C }));
+      m.position.copy(c.p); globe.add(m);
+      c.el = label(gw, c.n);
+      return c;
+    });
+    var travellers = [];
+    for (var a = 1; a < cities.length; a++) {
+      var A = cities[0].p, B = cities[a].p;
+      var mid = A.clone().add(B).multiplyScalar(0.5).normalize().multiplyScalar(R + 1.1);
+      var curve = new THREE.QuadraticBezierCurve3(A, mid, B);
+      var pts = curve.getPoints(48);
+      globe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xE7704C, transparent: true, opacity: 0.7 })));
+      var dot = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffe2c4 }));
+      globe.add(dot);
+      travellers.push({ m: dot, curve: curve, t: a / cities.length });
+    }
+    var drag = false, lx = 0, ly = 0, vy = 0, rotY = 3.36, rotX = 0.25;
+    var el = gw;
+    el.addEventListener('pointerdown', function (e) { drag = true; lx = e.clientX; ly = e.clientY; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', function (e) { if (!drag) return; vy = (e.clientX - lx) * 0.005; rotY += vy; rotX = Math.max(-1.2, Math.min(1.2, rotX + (e.clientY - ly) * 0.004)); lx = e.clientX; ly = e.clientY; });
+    el.addEventListener('pointerup', function () { drag = false; });
+    el.addEventListener('pointercancel', function () { drag = false; });
+    (function loop() {
+      requestAnimationFrame(loop);
+      if (!isVis()) return;
+      if (!drag) { rotY += reduce ? 0 : 0.003 + vy * 0.2; vy *= 0.92; }
+      globe.rotation.set(rotX, rotY, 0);
+      globe.updateMatrixWorld();
+      for (var i = 0; i < travellers.length; i++) {
+        var tr = travellers[i];
+        tr.t = (tr.t + 0.004) % 1;
+        tr.m.position.copy(tr.curve.getPoint(tr.t));
+      }
+      cities.forEach(function (c) {
+        var world = c.p.clone().applyMatrix4(globe.matrixWorld);
+        var facing = world.clone().normalize().dot(new THREE.Vector3(0, 0, 1)) > 0.15;
+        placeLabel(c.el, world, cam, S.W, S.H, facing);
+        c.el.style.transform = 'translate(calc(-50% + ' + c.dx + 'px), calc(-50% + ' + c.dy + 'px))';
+      });
+      S.r.render(sc, cam);
+    })();
+  });
+
+  // ---------- 2. Pipeline tower ----------
+  var pw = document.getElementById('pipeWrap');
+  if (pw) whenVisible(pw, function (isVis) {
+    var S = makeScene(pw, 9, 38);
+    if (!S) return;
+    var sc = S.sc, cam = S.cam;
+    sc.add(new THREE.AmbientLight(0xffffff, 0.7));
+    var dl = new THREE.DirectionalLight(0xffd7b0, 1.1); dl.position.set(4, 6, 6); sc.add(dl);
+    var stages = ['Signed up', 'Applying', 'Not responding', 'Booking interview', 'Interview booked', 'Gave interview', 'Got offer'];
+    var GAP = 0.95, base = -3.1, slabs = [];
+    var tower = new THREE.Group(); sc.add(tower);
+    stages.forEach(function (name, i) {
+      var y = base + i * GAP;
+      var slab = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.1, 2.2), new THREE.MeshStandardMaterial({ color: 0x2a2a3c, emissive: 0xE7704C, emissiveIntensity: 0.05, roughness: 0.6 }));
+      slab.position.set(0, y, 0); tower.add(slab); slabs.push(slab);
+    });
+    [[-1.5, -1.0], [1.5, -1.0], [-1.5, 1.0], [1.5, 1.0]].forEach(function (c) {
+      var col = new THREE.Mesh(new THREE.BoxGeometry(0.08, GAP * 6 + 0.6, 0.08), new THREE.MeshStandardMaterial({ color: 0x5a5a7a, roughness: 0.4, metalness: 0.4 }));
+      col.position.set(c[0], base + (GAP * 6) / 2, c[1]); tower.add(col);
+    });
+    var cube = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.5), new THREE.MeshStandardMaterial({ color: 0xE7704C, emissive: 0xff5a1a, emissiveIntensity: 0.9, roughness: 0.3 }));
+    tower.add(cube);
+    var labs = stages.map(function (n) { return label(pw, n); });
+    var narrowPipe = S.W() < 520;
+    if (narrowPipe) { cam.position.z = 14; tower.position.x = -0.5; }
+    var labX = narrowPipe ? 1.7 : 2.4;
+    var wrapRect = function () { return pw.getBoundingClientRect(); };
+    (function loop(now) {
+      requestAnimationFrame(loop);
+      if (!isVis()) return;
+      var rc = wrapRect();
+      var p = Math.min(1, Math.max(0, (S.H() - rc.top) / (rc.height + S.H() * 0.6)));
+      var idx = p * (stages.length - 1);
+      var lo = Math.floor(idx), frac = idx - lo;
+      var hi = Math.min(stages.length - 1, lo + 1);
+      var y = base + idx * GAP + (reduce ? 0 : Math.sin((now || 0) / 600) * 0.03);
+      cube.position.set(0, y + 0.35, 0);
+      cube.rotation.y += reduce ? 0 : 0.02;
+      tower.rotation.y = reduce ? 0.4 : 0.4 + Math.sin((now || 0) / 4000) * 0.25;
+      slabs.forEach(function (s, i) {
+        var reached = i <= idx + 0.01;
+        s.material.emissiveIntensity = reached ? 0.45 : 0.05;
+      });
+      stages.forEach(function (n, i) {
+        var pos = new THREE.Vector3(labX, base + i * GAP + 0.05, 0.3).applyMatrix4(tower.matrixWorld);
+        placeLabel(labs[i], pos, cam, S.W, S.H, true);
+        labs[i].classList.toggle('hi', Math.round(idx) === i);
+      });
+      S.r.render(sc, cam);
+    })(0);
+  });
+
+  // ---------- 3. Job card carousel ----------
+  var cw = document.getElementById('carouselWrap');
+  if (cw) whenVisible(cw, function (isVis) {
+    var S = makeScene(cw, 9.5, 40);
+    if (!S) return;
+    var sc = S.sc, cam = S.cam;
+    sc.add(new THREE.AmbientLight(0xffffff, 1));
+    var cards = [
+      ['Team Leader, Voice Process', 'Tapmark · Bengaluru', 'Example payout: ₹10,000 after 90 days'],
+      ['Area Sales Manager', 'Fintrek · Bengaluru', 'Example payout: ₹10,000 after 90 days'],
+      ['Hindi Voice Process', 'Pine Labs · Noida', 'Example payout: ₹3,500 after 45 days'],
+      ['More open roles', 'Browse on your dashboard', 'Filter by city, language and payout']
+    ];
+    var ring = new THREE.Group(); sc.add(ring);
+    var RR = 3.6;
+    cards.forEach(function (c, i) {
+      var cvs = document.createElement('canvas'); cvs.width = 512; cvs.height = 300;
+      var g = cvs.getContext('2d');
+      g.fillStyle = '#16161f'; g.fillRect(0, 0, 512, 300);
+      g.fillStyle = '#E7704C'; g.fillRect(0, 0, 8, 300);
+      g.fillStyle = '#f3e4c8'; g.font = '600 30px Inter, system-ui, sans-serif'; g.fillText(c[0], 36, 90);
+      g.fillStyle = '#c9c9d4'; g.font = '400 26px Inter, system-ui, sans-serif'; g.fillText(c[1], 36, 150);
+      g.fillStyle = '#E7704C'; g.font = '500 24px Inter, system-ui, sans-serif'; g.fillText(c[2], 36, 230);
+      var tex = new THREE.CanvasTexture(cvs);
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.0), new THREE.MeshBasicMaterial({ map: tex }));
+      var a = i / cards.length * Math.PI * 2;
+      m.position.set(Math.sin(a) * RR, 0, Math.cos(a) * RR);
+      m.rotation.y = a;
+      ring.add(m);
+    });
+    var drag = false, lx = 0, vel = 0, rot = 0.3;
+    cw.addEventListener('pointerdown', function (e) { drag = true; lx = e.clientX; cw.setPointerCapture(e.pointerId); });
+    cw.addEventListener('pointermove', function (e) { if (!drag) return; vel = (e.clientX - lx) * 0.004; rot += vel; lx = e.clientX; });
+    cw.addEventListener('pointerup', function () { drag = false; });
+    cw.addEventListener('pointercancel', function () { drag = false; });
+    (function loop() {
+      requestAnimationFrame(loop);
+      if (!isVis()) return;
+      if (!drag) { rot += reduce ? 0 : 0.004 + vel * 0.2; vel *= 0.93; }
+      ring.rotation.y = rot;
+      S.r.render(sc, cam);
+    })();
+  });
+})();
+</script>
+<script>
+(function () {
+  var box = document.getElementById('ph3d');
+  if (!box || !window.matchMedia('(pointer:fine)').matches) return;
+  var body = box.querySelector('.ph-body');
+  box.addEventListener('pointermove', function (e) {
+    var r = box.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    body.style.setProperty('--ry', (-5 + x * 8).toFixed(2) + 'deg');
+    body.style.setProperty('--rx', (1.5 - y * 6).toFixed(2) + 'deg');
+  });
+  box.addEventListener('pointerleave', function () {
+    body.style.removeProperty('--rx');
+    body.style.removeProperty('--ry');
+  });
+})();
+(function () {
+  var toast = document.getElementById('phToast');
+  if (toast) { setTimeout(function () { toast.classList.add('show'); }, 1200); setTimeout(function () { toast.classList.remove('show'); }, 5200); }
+
+  var xn = document.getElementById('xn');
+  if (xn) {
+    var bars = document.getElementById('xbars');
+    for (var i = 0; i < 10; i++) bars.appendChild(document.createElement('i'));
+    var draw = function () {
+      var n = +xn.value;
+      document.getElementById('xnv').textContent = n;
+      [].forEach.call(bars.children, function (b, k) { b.style.height = k < n ? (30 + k * 7) + '%' : '8%'; b.classList.toggle('on', k < n); });
+      document.getElementById('xtot').textContent = 'Example total at ₹10,000 per placement: ₹' + (n * 10000).toLocaleString('en-IN') + ' (example figure, not a guarantee)';
+    };
+    xn.addEventListener('input', draw); draw();
+  }
+
+  var fl = document.getElementById('xflip');
+  if (fl) {
+    var tog = function () { fl.setAttribute('aria-pressed', fl.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); };
+    fl.addEventListener('click', tog);
+    fl.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
+  }
+
+  var chat = document.getElementById('xchat');
+  if (chat && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      [].forEach.call(chat.children, function (b, k) { setTimeout(function () { b.classList.add('show'); }, 600 * k + 300); });
+    }, { threshold: 0.4 });
+    io.observe(chat);
+  } else if (chat) { [].forEach.call(chat.children, function (b) { b.classList.add('show'); }); }
+
+  var answers = {};
+  document.querySelectorAll('.xq').forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      [].forEach.call(g.children, function (x) { x.classList.remove('on'); });
+      b.classList.add('on'); answers[g.dataset.q] = b.dataset.v;
+      if (answers[1] && answers[2]) document.getElementById('xqr').innerHTML = 'Worth exploring. Selection is not automatic. <a href="#apply">Apply below</a>, it is free, and our team will review your application.';
+    });
+  });
+
+  var stage = document.getElementById('stage');
+  if (stage) {
+    if (getComputedStyle(stage).position === 'static') stage.style.position = 'relative';
+    var fd = document.createElement('div'); fd.className = 'hfeed'; fd.setAttribute('aria-hidden', 'true');
+    fd.innerHTML = '<b>Sample pipeline</b><span></span>';
+    stage.appendChild(fd);
+    var st = ['Signed up', 'Applying', 'Booking interview', 'Interview booked', 'Gave interview', 'Got offer'], k = 0, sp = fd.querySelector('span');
+    sp.textContent = st[0];
+    setInterval(function () { k = (k + 1) % st.length; sp.textContent = st[k]; }, 2200);
+  }
+
+  if (window.matchMedia('(pointer:fine)').matches) {
+    var last = 0;
+    document.addEventListener('pointermove', function (e) {
+      var t = performance.now(); if (t - last < 45) return; last = t;
+      var s = document.createElement('i'); s.className = 'spark';
+      s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
+      document.body.appendChild(s);
+      var a = s.animate([{ opacity: 0.9, transform: 'translate(-50%,-50%) scale(1)' }, { opacity: 0, transform: 'translate(-50%,-50%) scale(.2) translateY(14px)' }], { duration: 650, easing: 'ease-out' });
+      a.onfinish = function () { s.remove(); };
+    });
+  }
+
+  var ac = null, soundOn = false, sb = document.createElement('button');
+  sb.id = 'snd'; sb.type = 'button'; sb.setAttribute('aria-pressed', 'false'); sb.textContent = 'Sound: off';
+  document.body.appendChild(sb);
+  sb.addEventListener('click', function () {
+    soundOn = !soundOn;
+    sb.setAttribute('aria-pressed', String(soundOn));
+    sb.textContent = 'Sound: ' + (soundOn ? 'on' : 'off');
+    if (soundOn && !ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+  });
+  document.addEventListener('click', function (e) {
+    if (!soundOn || !ac || !e.target.closest('.btn,.nav2 button,.xq button,.xflip')) return;
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = 720; g.gain.value = 0.03;
+    o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.04);
+  });
+
+  var done = document.getElementById('done');
+  if (done && window.MutationObserver) {
+    new MutationObserver(function () {
+      if (done.hidden) return;
+      for (var c = 0; c < 36; c++) {
+        var coin = document.createElement('i'); coin.className = 'coin';
+        coin.style.left = (Math.random() * 100) + 'vw';
+        coin.style.animationDelay = (Math.random() * 0.8) + 's';
+        coin.style.animationDuration = (1.8 + Math.random() * 1.2) + 's';
+        done.appendChild(coin);
+        setTimeout(function (el) { return function () { el.remove(); }; }(coin), 3400);
+      }
+    }).observe(done, { attributes: true, attributeFilter: ['hidden'] });
+  }
+})();
+</script></body></html>
