@@ -857,6 +857,16 @@ nav a{transition:transform .25s}
 @media(max-width:700px){#snd{display:none}}
 @media(hover:hover) and (pointer:fine){#how .journey-steps>.st{transition:transform .3s}#how .journey-steps>.st:hover{transform:perspective(700px) rotateX(4deg) rotateY(-4deg) translateY(-4px)}}
 @media(max-width:700px){.ph-brand{padding:4px 14px 8px}}
+h1 em,h2 em{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#E7704C!important;-webkit-text-fill-color:#E7704C!important;animation:none!important;text-shadow:none!important}
+@media (max-width:640px){.steps:before,.steps:after{display:none!important}.line{border-left:0!important;padding-left:0!important}.line li:before{display:none}}
+.ph3d{isolation:isolate;position:relative}
+.ph3d:before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--sw) + 80px);height:calc(var(--sw) * 2.25 + 80px);transform:translate(-50%,-50%);border-radius:90px;background:radial-gradient(closest-side,#E7704C88,#E7704C22 60%,transparent 75%);filter:blur(22px);z-index:-1;pointer-events:none;animation:phPulse 2.6s ease-in-out infinite}
+@keyframes phPulse{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+.ph-callout{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:11px 18px;border-radius:999px;background:linear-gradient(180deg,#f19170,#df6139);color:#fff;font:700 15px/1.2 Inter,system-ui,sans-serif;box-shadow:0 12px 30px #e7704c66,inset 0 1px #ffffff66;animation:calloutBob 1.8s ease-in-out infinite;text-align:center}
+.ph-callout span{font-weight:500;opacity:.92;font-size:13px}
+.ph-callout i{font-style:normal;font-size:18px;line-height:1}
+@keyframes calloutBob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.ph-hint{color:#d9cfc8;font-weight:500}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="logo" viewBox="0 0 301 301"><rect x=".3" y=".6" width="300" height="300" rx="68" fill="#E7704C"/><path fill="#1E1E1E" d="M47.3 68c-.6-10.3 8.8-10.5 15.1-4.6 14.6 11 29.1 22.1 43.6 33.1 1 .8 1.4 1.6 1.4 2.9-.1 45.9.4 91.9 0 137.8-.7 8.4-10.4 7.3-15.1 2.6-12.8-9.8-25.5-19.7-38.3-29.5-7.6-5.7-6.6-4-6.7-13.4V68z"/><path fill="#1E1E1E" d="M255 68c.6-10.3-8.8-10.5-15.1-4.6-14.6 11-29.1 22.1-43.6 33.1-1 .8-1.4 1.6-1.4 2.9.1 45.9-.3 91.9 0 137.8.7 8.4 10.4 7.3 15.1 2.6 12.8-9.8 25.5-19.7 38.3-29.5 7.6-5.7 6.6-4 6.7-13.4V68z"/><path fill="#1E1E1E" d="M181.8 193.8c.1 4.2-1.6 7.1-4.9 9.5-7 5-13.9 10.2-20.9 15.3-3.2 2.3-5.8 2.2-8.9-.2-6.8-5.2-13.6-10.4-20.6-15.4-3.3-2.4-6.1-4.9-6-9.1v-86.4c38.4 25.1 22.9 25.1 61.3 0v86.3z"/></symbol>
@@ -948,7 +958,7 @@ nav a{transition:transform .25s}
 <div class="portal-side"><div class="portal-preview" aria-label="Freelancer portal access steps"><div class="portal-preview-head"><span class="portal-lock" aria-hidden="true">↗</span><span><small>AFTER ONBOARDING</small><b>Freelancer workspace</b></span><span class="portal-state-pill">PRIVATE ACCESS</span></div><div class="portal-path"><span>Selection</span><i></i><span>Onboarding</span><i></i><b>Portal access</b></div><p>Login details are shared privately after onboarding.</p></div><div class="facts"><div><b>Applying</b>Use this page to apply. Applying does not give portal access.</div><div><b>After onboarding</b>Sign in with the login details shared with you privately.</div><div><b>Need help?</b><a href="https://wa.me/918123676464?text=Hi%2C%20I%20have%20a%20question%20regarding%20my%20MOPID%20HR%20Freelancer%20application." target="_blank" rel="noopener">WhatsApp +91 81236 76464</a> or email support@mopid.me.</div></div></div></div></section>
 
 <section><div class="formwrap"><h2 id="apply">Apply as an HR freelancer</h2><p class="mut">One short form, about two minutes. There is no fee to apply.</p><p class="wal">Prefer chat? <a href="https://wa.me/918123676464?text=Hi%2C%20I%20have%20a%20question%20regarding%20my%20MOPID%20HR%20Freelancer%20application." target="_blank" rel="noopener">Start on WhatsApp</a> and our team will guide you.</p>
-<details class="prep"><summary>Before you apply: what you will need</summary><ul class="prep-l"><li>Your full name, WhatsApp or mobile number, and email</li><li>Your state and city</li><li>How you heard about Mopid</li><li>A date and time that suits you, Monday to Saturday</li></ul></details><div class="ph3d" id="ph3d"><div class="ph-body"><span class="ph-btn b1" aria-hidden="true"></span><span class="ph-btn b2" aria-hidden="true"></span><span class="ph-btn b3" aria-hidden="true"></span><span class="ph-btn p" aria-hidden="true"></span><div class="ph-screen"><div class="ph-island" aria-hidden="true"></div><div class="ph-status" aria-hidden="true"><span>9:41</span><span class="ph-ico"></span></div><div class="ph-brand"><svg viewBox="0 0 301 301" aria-hidden="true"><use href="#logo"/></svg><div><b>Mopid</b><small>HR Freelancer · apply free</small></div></div><div class="ph-scroll"><form id="f" novalidate aria-labelledby="apply"></form></div><span class="ph-home" aria-hidden="true"></span><div class="ph-toast" id="phToast" role="status"><svg viewBox="0 0 301 301" aria-hidden="true"><use href="#logo"/></svg><span>Apply in about 2 minutes. There is no fee.</span></div></div></div><p class="ph-hint">Fill in the form on the screen. Scroll inside the phone to reach the submit button.</p></div><section id="track" class="trk" hidden aria-labelledby="trk-title"><p class="eyebrow">Your application</p><h2 id="trk-title">Track your <em>progress.</em></h2><p class="mut" id="trk-ref"></p><button id="trk-copy" class="btn g chip-btn" type="button">Copy reference</button><div class="trk-stage"><div id="trk-card" class="trk-card"><ol class="steps" id="steps"><li data-s="1"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#cal"/></svg></span><div><b>Applied</b><small>Application received</small></div></li><li data-s="2"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#clock"/></svg></span><div><b>Meeting</b><small>Your introductory meeting is being arranged or confirmed</small></div></li><li data-s="3"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#shield"/></svg></span><div><b>Selected</b><small>You’ve been selected as an MOPID HR freelancer</small></div></li><li data-s="4"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#pin"/></svg></span><div><b>Offer</b><small>Your engagement details are being shared</small></div></li><li data-s="5"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#chat"/></svg></span><div><b>Portal access</b><small>Your freelancer workspace is ready</small></div></li></ol><p id="trk-msg" class="trk-msg" aria-live="polite"></p><div class="trk-row"><button id="trk-refresh" class="btn g" type="button">Refresh status</button><span id="trk-upd" class="mut"></span></div></div></div><div class="trk-community"><a id="wa-comm" class="btn wa" href="#" target="_blank" rel="noopener" hidden>Join the Mopid applicants community ↗</a><p class="mut">For applicants only. Our team shares updates and next steps here.</p></div><div id="trk-card-host"></div><form id="trk-look" class="look" novalidate><p class="mut">Applied on another device? Enter your reference and mobile number.</p><div class="lk-row"><input id="trk-ref-in" placeholder="Reference" autocomplete="off" aria-label="Reference"><input id="trk-mob-in" placeholder="Mobile number" inputmode="tel" autocomplete="tel" aria-label="Mobile number"><button class="btn g" type="submit">Check status</button></div></form></section></div></section>
+<details class="prep"><summary>Before you apply: what you will need</summary><ul class="prep-l"><li>Your full name, WhatsApp or mobile number, and email</li><li>Your state and city</li><li>How you heard about Mopid</li><li>A date and time that suits you, Monday to Saturday</li></ul></details><div class="ph3d" id="ph3d"><div class="ph-callout" role="note"><b>Apply here</b><span>about 2 minutes · no fee</span><i>↓</i></div><div class="ph-body"><span class="ph-btn b1" aria-hidden="true"></span><span class="ph-btn b2" aria-hidden="true"></span><span class="ph-btn b3" aria-hidden="true"></span><span class="ph-btn p" aria-hidden="true"></span><div class="ph-screen"><div class="ph-island" aria-hidden="true"></div><div class="ph-status" aria-hidden="true"><span>9:41</span><span class="ph-ico"></span></div><div class="ph-brand"><svg viewBox="0 0 301 301" aria-hidden="true"><use href="#logo"/></svg><div><b>Mopid</b><small>HR Freelancer · apply free</small></div></div><div class="ph-scroll"><form id="f" novalidate aria-labelledby="apply"></form></div><span class="ph-home" aria-hidden="true"></span><div class="ph-toast" id="phToast" role="status"><svg viewBox="0 0 301 301" aria-hidden="true"><use href="#logo"/></svg><span>Apply in about 2 minutes. There is no fee.</span></div></div></div><p class="ph-hint">Step 1: start at the top of the phone and fill each step. Step 2: scroll inside the phone to the orange Submit application button.</p></div><section id="track" class="trk" hidden aria-labelledby="trk-title"><p class="eyebrow">Your application</p><h2 id="trk-title">Track your <em>progress.</em></h2><p class="mut" id="trk-ref"></p><button id="trk-copy" class="btn g chip-btn" type="button">Copy reference</button><div class="trk-stage"><div id="trk-card" class="trk-card"><ol class="steps" id="steps"><li data-s="1"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#cal"/></svg></span><div><b>Applied</b><small>Application received</small></div></li><li data-s="2"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#clock"/></svg></span><div><b>Meeting</b><small>Your introductory meeting is being arranged or confirmed</small></div></li><li data-s="3"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#shield"/></svg></span><div><b>Selected</b><small>You’ve been selected as an MOPID HR freelancer</small></div></li><li data-s="4"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#pin"/></svg></span><div><b>Offer</b><small>Your engagement details are being shared</small></div></li><li data-s="5"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#chat"/></svg></span><div><b>Portal access</b><small>Your freelancer workspace is ready</small></div></li></ol><p id="trk-msg" class="trk-msg" aria-live="polite"></p><div class="trk-row"><button id="trk-refresh" class="btn g" type="button">Refresh status</button><span id="trk-upd" class="mut"></span></div></div></div><div class="trk-community"><a id="wa-comm" class="btn wa" href="#" target="_blank" rel="noopener" hidden>Join the Mopid applicants community ↗</a><p class="mut">For applicants only. Our team shares updates and next steps here.</p></div><div id="trk-card-host"></div><form id="trk-look" class="look" novalidate><p class="mut">Applied on another device? Enter your reference and mobile number.</p><div class="lk-row"><input id="trk-ref-in" placeholder="Reference" autocomplete="off" aria-label="Reference"><input id="trk-mob-in" placeholder="Mobile number" inputmode="tel" autocomplete="tel" aria-label="Mobile number"><button class="btn g" type="submit">Check status</button></div></form></section></div></section>
 
 <section id="contact" class="rv"><div class="contact"><div><h2>Questions before you apply?</h2><p class="mut">Talk to our recruitment team directly. We reply during office hours, Monday to Saturday.</p></div>
 <div class="ca"><a class="cta" href="https://wa.me/918123676464?text=Hi%2C%20I%20came%20across%20the%20Mopid%20HR%20Freelancer%20recruitment%20page.%20I%20would%20like%20to%20know%20more%20about%20the%20opportunity." target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true"><use href="#wa"/></svg>Chat on WhatsApp</a><a class="btn g" href="tel:+918123676464"><svg class="ic" aria-hidden="true"><use href="#phone"/></svg>Call +91 81236 76464</a><p class="mut">Or email <a href="mailto:support@mopid.me">support@mopid.me</a></p></div></div></section>
@@ -1994,13 +2004,15 @@ window.addEventListener('load', function () {
   // 3 & 10. Scramble kickers and tags into place when visible
   var chars = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   function scramble(el) {
-    var final = el.textContent, len = final.length, f = 0;
-    var t = setInterval(function () {
+    if (!el.dataset.final) el.dataset.final = el.textContent;
+    var final = el.dataset.final, len = final.length, f = 0;
+    if (el._scTimer) clearInterval(el._scTimer);
+    el._scTimer = setInterval(function () {
       f++;
       var out = '';
       for (var i = 0; i < len; i++) out += (i < f / 2) ? final[i] : chars[(Math.random() * chars.length) | 0];
       el.textContent = out;
-      if (f / 2 >= len) { el.textContent = final; clearInterval(t); }
+      if (f / 2 >= len) { el.textContent = final; clearInterval(el._scTimer); el._scTimer = null; }
     }, 32);
   }
   if ('IntersectionObserver' in window) {
@@ -2221,9 +2233,18 @@ window.addEventListener('load', function () {
     var sc = S.sc, cam = S.cam, R = 2;
     sc.add(new THREE.AmbientLight(0xffffff, 0.8));
     var dl = new THREE.DirectionalLight(0xffd7b0, 1.2); dl.position.set(5, 3, 5); sc.add(dl);
-    var globe = new THREE.Group(); sc.add(globe);
+    var globe = new THREE.Group(); sc.add(globe); globe.scale.setScalar(0.01);
     globe.add(new THREE.Mesh(new THREE.SphereGeometry(R, 48, 32), new THREE.MeshStandardMaterial({ color: 0x15152c, roughness: 0.9 })));
     globe.add(new THREE.Mesh(new THREE.SphereGeometry(R + 0.01, 36, 24), new THREE.MeshBasicMaterial({ color: 0x7078c0, wireframe: true, transparent: true, opacity: 0.2 })));
+    globe.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.14, 48, 32), new THREE.MeshBasicMaterial({ color: 0xE7704C, transparent: true, opacity: 0.03, side: THREE.BackSide, depthWrite: false })));
+    var starPos = [];
+    for (var si = 0; si < 500; si++) {
+      var sr = 12 + Math.random() * 10, sth = Math.random() * Math.PI * 2, sph = Math.acos(2 * Math.random() - 1);
+      starPos.push(sr * Math.sin(sph) * Math.cos(sth), sr * Math.cos(sph), sr * Math.sin(sph) * Math.sin(sth));
+    }
+    var starG = new THREE.BufferGeometry();
+    starG.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
+    sc.add(new THREE.Points(starG, new THREE.PointsMaterial({ color: 0xffe2c4, size: 0.05, transparent: true, opacity: 0.7, depthWrite: false })));
     function ll(lat, lon, rad) {
       var phi = (90 - lat) * Math.PI / 180, th = (lon + 180) * Math.PI / 180;
       return new THREE.Vector3(-rad * Math.sin(phi) * Math.cos(th), rad * Math.cos(phi), rad * Math.sin(phi) * Math.sin(th));
@@ -2233,10 +2254,14 @@ window.addEventListener('load', function () {
       { n: 'Mumbai', lat: 19.08, lon: 72.88, dx: -58, dy: -8 }, { n: 'Hyderabad', lat: 17.39, lon: 78.49, dx: 34, dy: -16 },
       { n: 'Pune', lat: 18.52, lon: 73.86, dx: -20, dy: -34 }, { n: 'Chennai', lat: 13.08, lon: 80.27, dx: 44, dy: 16 }
     ];
+    var pulse = [], waves = [];
     var labels = cities.map(function (c) {
       c.p = ll(c.lat, c.lon, R + 0.03);
       var m = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 12), new THREE.MeshBasicMaterial({ color: 0xE7704C }));
-      m.position.copy(c.p); globe.add(m);
+      m.position.copy(c.p); globe.add(m); pulse.push(m);
+      var wv = new THREE.Mesh(new THREE.RingGeometry(0.04, 0.055, 32), new THREE.MeshBasicMaterial({ color: 0xE7704C, transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthWrite: false }));
+      wv.position.copy(c.p); wv.lookAt(c.p.clone().multiplyScalar(2)); globe.add(wv);
+      waves.push({ m: wv, ph: waves.length / cities.length });
       c.el = label(gw, c.n);
       return c;
     });
@@ -2249,7 +2274,8 @@ window.addEventListener('load', function () {
       globe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xE7704C, transparent: true, opacity: 0.7 })));
       var dot = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffe2c4 }));
       globe.add(dot);
-      travellers.push({ m: dot, curve: curve, t: a / cities.length });
+      var trails = [0, 1, 2].map(function () { var tm = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 8), new THREE.MeshBasicMaterial({ color: 0xE7704C, transparent: true, opacity: 0.5 })); globe.add(tm); return tm; });
+      travellers.push({ m: dot, curve: curve, t: a / cities.length, trails: trails });
     }
     var drag = false, lx = 0, ly = 0, vy = 0, rotY = 3.36, rotX = 0.25;
     var el = gw;
@@ -2263,10 +2289,17 @@ window.addEventListener('load', function () {
       if (!drag) { rotY += reduce ? 0 : 0.003 + vy * 0.2; vy *= 0.92; }
       globe.rotation.set(rotX, rotY, 0);
       globe.updateMatrixWorld();
+      pulse.forEach(function (pm, k) { pm.scale.setScalar(1 + 0.3 * Math.sin(performance.now() / 300 + k)); });
+      waves.forEach(function (w) { w.ph = (w.ph + 0.008) % 1; var s = 1 + w.ph * 5; w.m.scale.set(s, s, s); w.m.material.opacity = 0.8 * (1 - w.ph); });
+      if (globe.userData.t0 === undefined) globe.userData.t0 = performance.now();
+      var et = Math.min(1, (performance.now() - globe.userData.t0) / 1200);
+      var eased = 1 - Math.pow(1 - et, 3) + 0.12 * Math.sin(et * Math.PI) * (1 - et);
+      globe.scale.setScalar(et < 1 ? 0.01 + 0.99 * eased : 1);
       for (var i = 0; i < travellers.length; i++) {
         var tr = travellers[i];
         tr.t = (tr.t + 0.004) % 1;
         tr.m.position.copy(tr.curve.getPoint(tr.t));
+        tr.trails.forEach(function (tm, j) { tm.position.copy(tr.curve.getPoint((tr.t - (j + 1) * 0.03 + 1) % 1)); });
       }
       cities.forEach(function (c) {
         var world = c.p.clone().applyMatrix4(globe.matrixWorld);
@@ -2300,7 +2333,30 @@ window.addEventListener('load', function () {
     });
     var cube = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.5), new THREE.MeshStandardMaterial({ color: 0xE7704C, emissive: 0xff5a1a, emissiveIntensity: 0.9, roughness: 0.3 }));
     tower.add(cube);
+    var cubeLight = new THREE.PointLight(0xff7a3a, 1.4, 6); tower.add(cubeLight);
     var labs = stages.map(function (n) { return label(pw, n); });
+    var lastIdx = -1, parts = [];
+    function burst(at) {
+      var n = 30, pos = new Float32Array(n * 3), vel = [];
+      for (var q = 0; q < n; q++) {
+        pos[q * 3] = at.x; pos[q * 3 + 1] = at.y; pos[q * 3 + 2] = at.z;
+        vel.push(new THREE.Vector3((Math.random() - 0.5) * 0.12, Math.random() * 0.12, (Math.random() - 0.5) * 0.12));
+      }
+      var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      var mat = new THREE.PointsMaterial({ color: 0xffb27a, size: 0.12, transparent: true, opacity: 1, depthWrite: false });
+      var pts = new THREE.Points(g, mat); tower.add(pts);
+      parts.push({ pts: pts, g: g, vel: vel, life: 1 });
+    }
+    function updateParts() {
+      for (var k = parts.length - 1; k >= 0; k--) {
+        var pt = parts[k]; pt.life -= 0.025;
+        var arr = pt.g.attributes.position.array;
+        for (var q = 0; q < pt.vel.length; q++) { pt.vel[q].y -= 0.004; arr[q * 3] += pt.vel[q].x; arr[q * 3 + 1] += pt.vel[q].y; arr[q * 3 + 2] += pt.vel[q].z; }
+        pt.g.attributes.position.needsUpdate = true;
+        pt.pts.material.opacity = Math.max(0, pt.life);
+        if (pt.life <= 0) { tower.remove(pt.pts); pt.g.dispose(); parts.splice(k, 1); }
+      }
+    }
     var narrowPipe = S.W() < 520;
     if (narrowPipe) { cam.position.z = 14; tower.position.x = -0.5; }
     var labX = narrowPipe ? 1.7 : 2.4;
@@ -2311,10 +2367,14 @@ window.addEventListener('load', function () {
       var rc = wrapRect();
       var p = Math.min(1, Math.max(0, (S.H() - rc.top) / (rc.height + S.H() * 0.6)));
       var idx = p * (stages.length - 1);
+      var roundIdx = Math.round(idx);
+      if (roundIdx !== lastIdx) { lastIdx = roundIdx; burst(new THREE.Vector3(0, base + roundIdx * GAP + 0.35, 0)); }
+      updateParts();
       var lo = Math.floor(idx), frac = idx - lo;
       var hi = Math.min(stages.length - 1, lo + 1);
       var y = base + idx * GAP + (reduce ? 0 : Math.sin((now || 0) / 600) * 0.03);
       cube.position.set(0, y + 0.35, 0);
+      cubeLight.position.copy(cube.position);
       cube.rotation.y += reduce ? 0 : 0.02;
       tower.rotation.y = reduce ? 0.4 : 0.4 + Math.sin((now || 0) / 4000) * 0.25;
       slabs.forEach(function (s, i) {
@@ -2343,7 +2403,7 @@ window.addEventListener('load', function () {
       ['Hindi Voice Process', 'Pine Labs · Noida', 'Example payout: ₹3,500 after 45 days'],
       ['More open roles', 'Browse on your dashboard', 'Filter by city, language and payout']
     ];
-    var ring = new THREE.Group(); sc.add(ring);
+    var ring = new THREE.Group(); sc.add(ring); var cardMeshes = [];
     var RR = 3.6;
     cards.forEach(function (c, i) {
       var cvs = document.createElement('canvas'); cvs.width = 512; cvs.height = 300;
@@ -2358,7 +2418,7 @@ window.addEventListener('load', function () {
       var a = i / cards.length * Math.PI * 2;
       m.position.set(Math.sin(a) * RR, 0, Math.cos(a) * RR);
       m.rotation.y = a;
-      ring.add(m);
+      ring.add(m); cardMeshes.push(m);
     });
     var drag = false, lx = 0, vel = 0, rot = 0.3;
     cw.addEventListener('pointerdown', function (e) { drag = true; lx = e.clientX; cw.setPointerCapture(e.pointerId); });
@@ -2370,6 +2430,8 @@ window.addEventListener('load', function () {
       if (!isVis()) return;
       if (!drag) { rot += reduce ? 0 : 0.004 + vel * 0.2; vel *= 0.93; }
       ring.rotation.y = rot;
+      var tnow = performance.now();
+      cardMeshes.forEach(function (m, i) { m.position.y = reduce ? 0 : Math.sin(tnow / 700 + i * 1.6) * 0.28; });
       S.r.render(sc, cam);
     })();
   });
