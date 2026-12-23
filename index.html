@@ -867,6 +867,22 @@ h1 em,h2 em{background:none!important;-webkit-background-clip:border-box!importa
 .ph-callout i{font-style:normal;font-size:18px;line-height:1}
 @keyframes calloutBob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 .ph-hint{color:#d9cfc8;font-weight:500}
+.ph-more{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);padding:7px 14px;border-radius:999px;background:#1c1714ee;color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;white-space:nowrap;z-index:8;pointer-events:none;animation:calloutBob 1.4s ease-in-out infinite;transition:opacity .3s}
+.ph-more.off{opacity:0}
+.ph-tut{list-style:none;counter-reset:t;margin:16px auto 0;padding:0;max-width:380px;text-align:left;color:#d9cfc8;font:400 14px/1.5 Inter,system-ui,sans-serif}
+.ph-tut li{counter-increment:t;position:relative;padding:9px 0 9px 38px;border-bottom:1px solid #ffffff14}
+.ph-tut li:before{content:counter(t);position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:#E7704C;color:#fff;font:700 13px/24px Inter,system-ui,sans-serif;text-align:center}
+.ph-tut b{color:#fff}
+.tip{display:inline-flex;align-items:center;gap:8px;margin:4px 0 14px;padding:6px 13px 6px 7px;border-radius:999px;background:#E7704C1f;border:1px solid #E7704C55;color:#f2b38f;font:600 12.5px/1.4 Inter,system-ui,sans-serif}
+.tip:before{content:"i";display:grid;place-items:center;width:18px;height:18px;flex:0 0 18px;border-radius:50%;background:#E7704C;color:#fff;font:700 11px/1 Inter,system-ui,sans-serif}
+.glance{margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 18px;justify-content:space-between;align-items:center}
+.glance ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.glance li{padding:7px 12px;border-radius:999px;background:#ffffff10;border:1px solid #ffffff1f;color:#f1ebe6;font:500 13px/1.3 Inter,system-ui,sans-serif}
+.glance li:before{content:"\2713";color:#f2b38f;margin-right:6px;font-weight:700}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump a{padding:7px 13px;border-radius:999px;border:1px solid #E7704C88;color:#f2b38f;font:600 13px/1.3 Inter,system-ui,sans-serif;text-decoration:none}
+.jump a:hover,.jump a:focus-visible{background:#E7704C;color:#fff;outline:none}
+@media(max-width:640px){.glance{margin-top:16px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="logo" viewBox="0 0 301 301"><rect x=".3" y=".6" width="300" height="300" rx="68" fill="#E7704C"/><path fill="#1E1E1E" d="M47.3 68c-.6-10.3 8.8-10.5 15.1-4.6 14.6 11 29.1 22.1 43.6 33.1 1 .8 1.4 1.6 1.4 2.9-.1 45.9.4 91.9 0 137.8-.7 8.4-10.4 7.3-15.1 2.6-12.8-9.8-25.5-19.7-38.3-29.5-7.6-5.7-6.6-4-6.7-13.4V68z"/><path fill="#1E1E1E" d="M255 68c.6-10.3-8.8-10.5-15.1-4.6-14.6 11-29.1 22.1-43.6 33.1-1 .8-1.4 1.6-1.4 2.9.1 45.9-.3 91.9 0 137.8.7 8.4 10.4 7.3 15.1 2.6 12.8-9.8 25.5-19.7 38.3-29.5 7.6-5.7 6.6-4 6.7-13.4V68z"/><path fill="#1E1E1E" d="M181.8 193.8c.1 4.2-1.6 7.1-4.9 9.5-7 5-13.9 10.2-20.9 15.3-3.2 2.3-5.8 2.2-8.9-.2-6.8-5.2-13.6-10.4-20.6-15.4-3.3-2.4-6.1-4.9-6-9.1v-86.4c38.4 25.1 22.9 25.1 61.3 0v86.3z"/></symbol>
@@ -958,7 +974,7 @@ h1 em,h2 em{background:none!important;-webkit-background-clip:border-box!importa
 <div class="portal-side"><div class="portal-preview" aria-label="Freelancer portal access steps"><div class="portal-preview-head"><span class="portal-lock" aria-hidden="true">↗</span><span><small>AFTER ONBOARDING</small><b>Freelancer workspace</b></span><span class="portal-state-pill">PRIVATE ACCESS</span></div><div class="portal-path"><span>Selection</span><i></i><span>Onboarding</span><i></i><b>Portal access</b></div><p>Login details are shared privately after onboarding.</p></div><div class="facts"><div><b>Applying</b>Use this page to apply. Applying does not give portal access.</div><div><b>After onboarding</b>Sign in with the login details shared with you privately.</div><div><b>Need help?</b><a href="https://wa.me/918123676464?text=Hi%2C%20I%20have%20a%20question%20regarding%20my%20MOPID%20HR%20Freelancer%20application." target="_blank" rel="noopener">WhatsApp +91 81236 76464</a> or email support@mopid.me.</div></div></div></div></section>
 
 <section><div class="formwrap"><h2 id="apply">Apply as an HR freelancer</h2><p class="mut">One short form, about two minutes. There is no fee to apply.</p><p class="wal">Prefer chat? <a href="https://wa.me/918123676464?text=Hi%2C%20I%20have%20a%20question%20regarding%20my%20MOPID%20HR%20Freelancer%20application." target="_blank" rel="noopener">Start on WhatsApp</a> and our team will guide you.</p>
-<details class="prep"><summary>Before you apply: what you will need</summary><ul class="prep-l"><li>Your full name, WhatsApp or mobile number, and email</li><li>Your state and city</li><li>How you heard about Mopid</li><li>A date and time that suits you, Monday to Saturday</li></ul></details><div class="ph3d" id="ph3d"><div class="ph-callout" role="note"><b>Apply here</b><span>about 2 minutes · no fee</span><i>↓</i></div><div class="ph-body"><span class="ph-btn b1" aria-hidden="true"></span><span class="ph-btn b2" aria-hidden="true"></span><span class="ph-btn b3" aria-hidden="true"></span><span class="ph-btn p" aria-hidden="true"></span><div class="ph-screen"><div class="ph-island" aria-hidden="true"></div><div class="ph-status" aria-hidden="true"><span>9:41</span><span class="ph-ico"></span></div><div class="ph-brand"><svg viewBox="0 0 301 301" aria-hidden="true"><use href="#logo"/></svg><div><b>Mopid</b><small>HR Freelancer · apply free</small></div></div><div class="ph-scroll"><form id="f" novalidate aria-labelledby="apply"></form></div><span class="ph-home" aria-hidden="true"></span><div class="ph-toast" id="phToast" role="status"><svg viewBox="0 0 301 301" aria-hidden="true"><use href="#logo"/></svg><span>Apply in about 2 minutes. There is no fee.</span></div></div></div><p class="ph-hint">Step 1: start at the top of the phone and fill each step. Step 2: scroll inside the phone to the orange Submit application button.</p></div><section id="track" class="trk" hidden aria-labelledby="trk-title"><p class="eyebrow">Your application</p><h2 id="trk-title">Track your <em>progress.</em></h2><p class="mut" id="trk-ref"></p><button id="trk-copy" class="btn g chip-btn" type="button">Copy reference</button><div class="trk-stage"><div id="trk-card" class="trk-card"><ol class="steps" id="steps"><li data-s="1"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#cal"/></svg></span><div><b>Applied</b><small>Application received</small></div></li><li data-s="2"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#clock"/></svg></span><div><b>Meeting</b><small>Your introductory meeting is being arranged or confirmed</small></div></li><li data-s="3"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#shield"/></svg></span><div><b>Selected</b><small>You’ve been selected as an MOPID HR freelancer</small></div></li><li data-s="4"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#pin"/></svg></span><div><b>Offer</b><small>Your engagement details are being shared</small></div></li><li data-s="5"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#chat"/></svg></span><div><b>Portal access</b><small>Your freelancer workspace is ready</small></div></li></ol><p id="trk-msg" class="trk-msg" aria-live="polite"></p><div class="trk-row"><button id="trk-refresh" class="btn g" type="button">Refresh status</button><span id="trk-upd" class="mut"></span></div></div></div><div class="trk-community"><a id="wa-comm" class="btn wa" href="#" target="_blank" rel="noopener" hidden>Join the Mopid applicants community ↗</a><p class="mut">For applicants only. Our team shares updates and next steps here.</p></div><div id="trk-card-host"></div><form id="trk-look" class="look" novalidate><p class="mut">Applied on another device? Enter your reference and mobile number.</p><div class="lk-row"><input id="trk-ref-in" placeholder="Reference" autocomplete="off" aria-label="Reference"><input id="trk-mob-in" placeholder="Mobile number" inputmode="tel" autocomplete="tel" aria-label="Mobile number"><button class="btn g" type="submit">Check status</button></div></form></section></div></section>
+<details class="prep"><summary>Before you apply: what you will need</summary><ul class="prep-l"><li>Your full name, WhatsApp or mobile number, and email</li><li>Your state and city</li><li>How you heard about Mopid</li><li>A date and time that suits you, Monday to Saturday</li></ul></details><div class="ph3d" id="ph3d"><div class="ph-callout" role="note"><b>Apply here</b><span>about 2 minutes · no fee</span><i>↓</i></div><div class="ph-body"><span class="ph-btn b1" aria-hidden="true"></span><span class="ph-btn b2" aria-hidden="true"></span><span class="ph-btn b3" aria-hidden="true"></span><span class="ph-btn p" aria-hidden="true"></span><div class="ph-screen"><div class="ph-island" aria-hidden="true"></div><div class="ph-status" aria-hidden="true"><span>9:41</span><span class="ph-ico"></span></div><div class="ph-brand"><svg viewBox="0 0 301 301" aria-hidden="true"><use href="#logo"/></svg><div><b>Mopid</b><small>HR Freelancer · apply free</small></div></div><div class="ph-scroll"><form id="f" novalidate aria-labelledby="apply"></form></div><div class="ph-more" id="phMore" aria-hidden="true">Scroll down for Submit ↓</div><span class="ph-home" aria-hidden="true"></span><div class="ph-toast" id="phToast" role="status"><svg viewBox="0 0 301 301" aria-hidden="true"><use href="#logo"/></svg><span>Apply in about 2 minutes. There is no fee.</span></div></div></div><ol class="ph-tut" aria-label="How to apply"><li><b>Start at the top</b> of the phone and fill in each section.</li><li><b>Scroll inside the phone</b>: swipe up with your finger, or use your mouse wheel over the screen, until you reach the orange button.</li><li><b>Tap "Submit application"</b> at the bottom. It takes about 3 minutes in total.</li></ol></div><section id="track" class="trk" hidden aria-labelledby="trk-title"><p class="eyebrow">Your application</p><h2 id="trk-title">Track your <em>progress.</em></h2><p class="mut" id="trk-ref"></p><button id="trk-copy" class="btn g chip-btn" type="button">Copy reference</button><div class="trk-stage"><div id="trk-card" class="trk-card"><ol class="steps" id="steps"><li data-s="1"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#cal"/></svg></span><div><b>Applied</b><small>Application received</small></div></li><li data-s="2"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#clock"/></svg></span><div><b>Meeting</b><small>Your introductory meeting is being arranged or confirmed</small></div></li><li data-s="3"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#shield"/></svg></span><div><b>Selected</b><small>You’ve been selected as an MOPID HR freelancer</small></div></li><li data-s="4"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#pin"/></svg></span><div><b>Offer</b><small>Your engagement details are being shared</small></div></li><li data-s="5"><span class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#chat"/></svg></span><div><b>Portal access</b><small>Your freelancer workspace is ready</small></div></li></ol><p id="trk-msg" class="trk-msg" aria-live="polite"></p><div class="trk-row"><button id="trk-refresh" class="btn g" type="button">Refresh status</button><span id="trk-upd" class="mut"></span></div></div></div><div class="trk-community"><a id="wa-comm" class="btn wa" href="#" target="_blank" rel="noopener" hidden>Join the Mopid applicants community ↗</a><p class="mut">For applicants only. Our team shares updates and next steps here.</p></div><div id="trk-card-host"></div><form id="trk-look" class="look" novalidate><p class="mut">Applied on another device? Enter your reference and mobile number.</p><div class="lk-row"><input id="trk-ref-in" placeholder="Reference" autocomplete="off" aria-label="Reference"><input id="trk-mob-in" placeholder="Mobile number" inputmode="tel" autocomplete="tel" aria-label="Mobile number"><button class="btn g" type="submit">Check status</button></div></form></section></div></section>
 
 <section id="contact" class="rv"><div class="contact"><div><h2>Questions before you apply?</h2><p class="mut">Talk to our recruitment team directly. We reply during office hours, Monday to Saturday.</p></div>
 <div class="ca"><a class="cta" href="https://wa.me/918123676464?text=Hi%2C%20I%20came%20across%20the%20Mopid%20HR%20Freelancer%20recruitment%20page.%20I%20would%20like%20to%20know%20more%20about%20the%20opportunity." target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true"><use href="#wa"/></svg>Chat on WhatsApp</a><a class="btn g" href="tel:+918123676464"><svg class="ic" aria-hidden="true"><use href="#phone"/></svg>Call +91 81236 76464</a><p class="mut">Or email <a href="mailto:support@mopid.me">support@mopid.me</a></p></div></div></section>
@@ -1358,12 +1374,7 @@ function bootCity() {
   <p class="mut">Scroll through this section. The candidate moves up one floor per stage, using the stage names from the dashboard.</p>
   <div class="w3" id="pipeWrap"></div>
 </section>
-<section id="carousel3d" class="rv" aria-labelledby="c3-h">
-  <span class="tag">3D · Job cards</span>
-  <h2 id="c3-h">Spin through the <em>roles</em>.</h2>
-  <p class="mut">Drag to spin. The three cards are the examples from the Mopid manual. Payouts shown are the manual's examples and differ by job.</p>
-  <div class="w3" id="carouselWrap"></div>
-</section>
+
 </main>
 <footer><div class="ft"><div><a class="brand" href="#top" style="margin:0 0 12px"><svg aria-hidden="true"><use href="#logo"/></svg>Mopid</a><p class="mut" style="font-size:14px;max-width:38ch">A frontline hiring partner helping businesses hire teams across India. Operated by Tapmark Private Limited.</p></div>
 <div><h3>Contact</h3><a class="it" href="tel:+918123676464"><svg class="ic" aria-hidden="true"><use href="#phone"/></svg>+91 81236 76464</a><a class="it" href="https://wa.me/918123676464?text=Hi%2C%20I%20came%20across%20the%20MOPID%20HR%20Freelancer%20opportunity.%20I%20would%20like%20to%20know%20more%20about%20how%20it%20works." target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a><a class="it" href="mailto:support@mopid.me"><svg class="ic" aria-hidden="true"><use href="#mail"/></svg>support@mopid.me</a><a class="it" href="https://mopid.me/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#globe"/></svg>mopid.me</a></div>
@@ -2390,51 +2401,6 @@ window.addEventListener('load', function () {
     })(0);
   });
 
-  // ---------- 3. Job card carousel ----------
-  var cw = document.getElementById('carouselWrap');
-  if (cw) whenVisible(cw, function (isVis) {
-    var S = makeScene(cw, 9.5, 40);
-    if (!S) return;
-    var sc = S.sc, cam = S.cam;
-    sc.add(new THREE.AmbientLight(0xffffff, 1));
-    var cards = [
-      ['Team Leader, Voice Process', 'Tapmark · Bengaluru', 'Example payout: ₹10,000 after 90 days'],
-      ['Area Sales Manager', 'Fintrek · Bengaluru', 'Example payout: ₹10,000 after 90 days'],
-      ['Hindi Voice Process', 'Pine Labs · Noida', 'Example payout: ₹3,500 after 45 days'],
-      ['More open roles', 'Browse on your dashboard', 'Filter by city, language and payout']
-    ];
-    var ring = new THREE.Group(); sc.add(ring); var cardMeshes = [];
-    var RR = 3.6;
-    cards.forEach(function (c, i) {
-      var cvs = document.createElement('canvas'); cvs.width = 512; cvs.height = 300;
-      var g = cvs.getContext('2d');
-      g.fillStyle = '#16161f'; g.fillRect(0, 0, 512, 300);
-      g.fillStyle = '#E7704C'; g.fillRect(0, 0, 8, 300);
-      g.fillStyle = '#f3e4c8'; g.font = '600 30px Inter, system-ui, sans-serif'; g.fillText(c[0], 36, 90);
-      g.fillStyle = '#c9c9d4'; g.font = '400 26px Inter, system-ui, sans-serif'; g.fillText(c[1], 36, 150);
-      g.fillStyle = '#E7704C'; g.font = '500 24px Inter, system-ui, sans-serif'; g.fillText(c[2], 36, 230);
-      var tex = new THREE.CanvasTexture(cvs);
-      var m = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.0), new THREE.MeshBasicMaterial({ map: tex }));
-      var a = i / cards.length * Math.PI * 2;
-      m.position.set(Math.sin(a) * RR, 0, Math.cos(a) * RR);
-      m.rotation.y = a;
-      ring.add(m); cardMeshes.push(m);
-    });
-    var drag = false, lx = 0, vel = 0, rot = 0.3;
-    cw.addEventListener('pointerdown', function (e) { drag = true; lx = e.clientX; cw.setPointerCapture(e.pointerId); });
-    cw.addEventListener('pointermove', function (e) { if (!drag) return; vel = (e.clientX - lx) * 0.004; rot += vel; lx = e.clientX; });
-    cw.addEventListener('pointerup', function () { drag = false; });
-    cw.addEventListener('pointercancel', function () { drag = false; });
-    (function loop() {
-      requestAnimationFrame(loop);
-      if (!isVis()) return;
-      if (!drag) { rot += reduce ? 0 : 0.004 + vel * 0.2; vel *= 0.93; }
-      ring.rotation.y = rot;
-      var tnow = performance.now();
-      cardMeshes.forEach(function (m, i) { m.position.y = reduce ? 0 : Math.sin(tnow / 700 + i * 1.6) * 0.28; });
-      S.r.render(sc, cam);
-    })();
-  });
 })();
 </script>
 <script>
@@ -2550,5 +2516,41 @@ window.addEventListener('load', function () {
       }
     }).observe(done, { attributes: true, attributeFilter: ['hidden'] });
   }
+})();
+</script><script>
+(function () {
+  var scrollEl = document.querySelector('#ph3d .ph-scroll'), more = document.getElementById('phMore');
+  if (scrollEl && more) {
+    var upd = function () { more.classList.toggle('off', scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 24); };
+    scrollEl.addEventListener('scroll', upd, { passive: true });
+    upd();
+  }
+  var tips = [
+    ['#apply', 'Fill the form from top to bottom, then scroll inside the phone to Submit.'],
+    ['#trk-title', 'Enter your reference and mobile number to see your status.'],
+    ['#extras h2', 'Move the slider, tap the card or pick an answer to try each example.'],
+    ['#globe3d h2', 'Drag the globe to spin it.'],
+    ['#pipe3d h2', 'Scroll down the page and the candidate climbs the tower.'],
+    ['#faq h2', 'Type in the search box to filter the questions.'],
+    ['#portal h2', 'Portal access is shared only after selection and onboarding.'],
+    ['#how h2', 'Selection and onboarding are not automatic.'],
+    ['#contact h2', 'Message us on WhatsApp for a quicker reply during office hours.']
+  ];
+  tips.forEach(function (t) {
+    var el = document.querySelector(t[0]);
+    if (!el) return;
+    var p = document.createElement('p');
+    p.className = 'tip'; p.textContent = t[1];
+    if (el.tagName === 'H2') el.insertAdjacentElement('afterend', p);
+    else el.insertAdjacentElement('beforebegin', p);
+  });
+})();
+</script><script>
+(function () {
+  var hero = document.querySelector('.hero');
+  if (!hero) return;
+  var tpl = document.createElement('template');
+  tpl.innerHTML = "<div class=\"glance\" aria-label=\"At a glance\"><ul><li>Free to apply</li><li>About 3 minutes to fill the form</li><li>Track your status online</li><li>Work around your availability</li></ul><nav class=\"jump\" aria-label=\"Jump to a section\"><a href=\"#apply\">Apply</a><a href=\"#how\">How it works</a><a href=\"#faq\">FAQ</a><a href=\"#contact\">Contact</a></nav></div>";
+  hero.insertAdjacentElement('afterend', tpl.content.firstElementChild);
 })();
 </script></body></html>
