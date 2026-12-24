@@ -1442,8 +1442,8 @@ function bootCity() {
 <div><h3>Contact</h3><a class="it" href="tel:+918123676464"><svg class="ic" aria-hidden="true"><use href="#phone"/></svg>+91 81236 76464</a><a class="it" href="https://wa.me/918123676464?text=Hi%2C%20I%20came%20across%20the%20MOPID%20HR%20Freelancer%20opportunity.%20I%20would%20like%20to%20know%20more%20about%20how%20it%20works." target="_blank" rel="noopener"><svg class="ic f" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a><a class="it" href="mailto:support@mopid.me"><svg class="ic" aria-hidden="true"><use href="#mail"/></svg>support@mopid.me</a><a class="it" href="https://mopid.me/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#globe"/></svg>mopid.me</a></div>
 <div><h3>India Office</h3><a class="it" href="https://www.google.com/maps/dir/?api=1&destination=Second%20Floor%2C%20No.%2011%2C%201st%20Cross%20Rd%2C%20near%20Sony%20World%20Signal%2C%20Chandra%20Reddy%20Layout%2C%20Stag%20Extension%2C%20Ejipura%2C%20Bengaluru%2C%20Karnataka%20560047&travelmode=driving" target="_blank" rel="noopener" aria-label="Get directions to the Mopid office on Google Maps"><svg class="ic" aria-hidden="true"><use href="#pin"/></svg><address style="font-style:normal">Tapmark Private Limited<br>Second Floor, No. 11, 1st Cross Rd,<br>near Sony World Signal, Chandra Reddy Layout,<br>Stag Extension, Ejipura,<br>Bengaluru, Karnataka 560047</address></a><p class="it"><svg class="ic" aria-hidden="true"><use href="#clock"/></svg><span>Mon–Sat, 11:00 AM–6:00 PM</span></p></div></div>
 <div class="cp"><span>© <span id="yr"></span> Mopid | Tapmark Private Limited. All rights reserved.</span><span>City data: dr5hn/countries-states-cities-database (ODbL)</span><a href="#privacy">Privacy information</a><button type="button" id="shr" class="lnk">Share this page</button></div><div class="tsz" role="group" aria-label="Text size"><span class="mut">Text size</span><button type="button" data-z="0.92" aria-label="Smaller text">A−</button><button type="button" data-z="1" aria-label="Default text">A</button><button type="button" data-z="1.12" aria-label="Larger text">A+</button></div></footer>
-<!-- Replace the LinkedIn href with the profile URL -->
-<p class="owner-credit">Owner: <strong>Sharveesh M</strong> · <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></p>
+<!-- Replace the LinkedIn href with Sharveesh's LinkedIn profile URL -->
+<p class="owner-credit">Owner: <strong>Sharveesh M</strong> · <a href="https://sharveesh.netlify.app/#contact" target="_blank" rel="noopener">Portfolio</a> · <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></p>
 <script>
 // Freelancer Portal gate. The portal opens only when the applicant's status reaches Hired (stage 3) or later.
 // The stage comes from the application tracker (window.mopidPortal is called by it).
@@ -1965,6 +1965,33 @@ window.addEventListener('load', function () {
 @media (min-width:701px) and (max-height:860px){.mira-capbox{bottom:430px;width:260px}}
 .mira-capbox.dim{opacity:.28;pointer-events:none}
 @media (max-width:700px){.mira-capbox{right:12px;left:12px;width:auto;bottom:84px;max-height:none}}
+
+/* ===== new 3D features ===== */
+/* 1. sections unfold from alternating sides */
+.js section.rv:not(.in):nth-of-type(odd){opacity:0;transform:perspective(1200px) rotateY(-11deg) translateX(-46px)}
+.js section.rv:not(.in):nth-of-type(even){opacity:0;transform:perspective(1200px) rotateY(11deg) translateX(46px)}
+.js section.rv{transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+/* 2. magnetic buttons */
+.btn,.cta,.ph-btn,.wa{transition:translate .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,background .3s ease,filter .3s ease}
+/* 3. floating 3D rings behind the hero */
+.hero{isolation:isolate}
+.fx-rings{position:absolute;inset:0;pointer-events:none;perspective:900px;overflow:hidden;z-index:0;opacity:.55}
+.fx-rings i{position:absolute;left:62%;top:38%;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;border:1px solid #E7704C4d;transform-style:preserve-3d;transform:rotateX(68deg);animation:fxSpin 22s linear infinite}
+.fx-rings i:nth-child(2){width:340px;height:340px;margin:-170px 0 0 -170px;border-color:#f2b38f40;transform:rotateX(58deg) rotateY(30deg);animation-duration:15s;animation-direction:reverse}
+.fx-rings i:nth-child(3){width:600px;height:600px;margin:-300px 0 0 -300px;border-color:#ffffff14;transform:rotateX(78deg) rotateZ(20deg);animation-duration:34s}
+@keyframes fxSpin{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(68deg) rotateZ(360deg)}}
+@media (max-width:700px){.fx-rings{display:none}}
+/* 4. layered depth on scroll: JS sets translate on hero layers */
+.hero > :first-child,.hero > :last-child{will-change:translate}
+/* 5. portal jump overlay */
+.fx-portal{position:fixed;inset:0;z-index:300;pointer-events:none;background:radial-gradient(circle at var(--px,50%) var(--py,50%),#f2a07a 0%,#E7704C 28%,#2a120a 70%,#0c0c0d 100%);clip-path:circle(0px at var(--px,50%) var(--py,50%))}
+/* form guidance card */
+.gd-next{margin:8px 0 12px;padding:11px 13px;border-radius:12px;border:1px solid #E7704C88;background:linear-gradient(180deg,#fff8f3,#fdeee5);color:#1c1714;font:500 13px/1.45 Inter,system-ui,sans-serif;box-shadow:0 6px 18px -10px #E7704C99}
+.gd-next b{display:block;font:700 14px/1.3 Inter,system-ui,sans-serif;color:#1c1714;margin-bottom:3px}
+.gd-next span{display:block;color:#5a4c44}
+.gd-next button{margin-top:8px;font:600 12px/1 Inter,system-ui,sans-serif;color:#fff;background:#E7704C;border:0;border-radius:999px;padding:8px 12px;cursor:pointer}
+.gd-next button:hover{background:#d75d33}
+@media (prefers-reduced-motion:reduce){.fx-rings i{animation:none}.js section.rv:not(.in){opacity:1;transform:none}.fx-portal{display:none}}
 </style>
 <script>
 (function () {
@@ -2943,4 +2970,52 @@ window.addEventListener('load', function () {
 
 </script>
 <script>(()=>{const f=document.getElementById('f'),c=document.getElementById('miraCapBox');if(!f||!c)return;f.addEventListener('focusin',()=>c.classList.add('dim'));f.addEventListener('focusout',()=>setTimeout(()=>{if(!f.contains(document.activeElement))c.classList.remove('dim')},150));})();</script>
+<script>(()=>{
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+// 3. rings
+const hero=document.querySelector(".hero");
+if(hero&&!reduce&&!hero.querySelector(".fx-rings")){const r=document.createElement("div");r.className="fx-rings";r.setAttribute("aria-hidden","true");r.innerHTML="<i></i><i></i><i></i>";hero.prepend(r);}
+// 2. magnetic buttons
+if(fine&&!reduce){document.querySelectorAll(".btn,.cta,.ph-btn,.wa").forEach(el=>{
+  el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);el.style.translate=(dx*0.16).toFixed(1)+"px "+(dy*0.22).toFixed(1)+"px"});
+  el.addEventListener("pointerleave",()=>{el.style.translate=""});
+});}
+// 4. layered depth
+if(hero&&!reduce){let raf=0;const L=hero.children[0],R=hero.children[hero.children.length-1];
+  const apply=()=>{raf=0;const y=Math.min(window.scrollY,1400);if(L)L.style.translate="0 "+(-y*0.07).toFixed(1)+"px";if(R)R.style.translate="0 "+(y*0.04).toFixed(1)+"px"};
+  addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(apply)},{passive:true});apply();}
+// 5. portal jump for same-page links
+if(!reduce){document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.target)return;const id=a.getAttribute("href").slice(1);const t=id?document.getElementById(id):document.body;if(!t||(id&&t.closest("[hidden]")))return;
+  e.preventDefault();const fx=document.createElement("div");fx.className="fx-portal";fx.style.setProperty("--px",e.clientX+"px");fx.style.setProperty("--py",e.clientY+"px");document.body.appendChild(fx);
+  const a1=fx.animate([{clipPath:"circle(0px at "+e.clientX+"px "+e.clientY+"px)"},{clipPath:"circle(150vmax at "+e.clientX+"px "+e.clientY+"px)"}],{duration:420,easing:"cubic-bezier(.7,0,.3,1)",fill:"forwards"});
+  a1.onfinish=()=>{if(id){t.scrollIntoView({block:"start",behavior:"auto"});history.replaceState(null,"","#"+id)}else scrollTo({top:0,behavior:"auto"});
+    const a2=fx.animate([{clipPath:"circle(150vmax at "+e.clientX+"px "+e.clientY+"px)",opacity:1},{clipPath:"circle(0px at "+e.clientX+"px "+e.clientY+"px)",opacity:0}],{duration:520,delay:120,easing:"cubic-bezier(.2,.8,.2,1)",fill:"forwards"});a2.onfinish=()=>fx.remove();};
+});}
+// 1. form guidance
+const f=document.getElementById("f");
+if(f){
+  const HINT={fullName:"Type your name as it appears on your ID.",country:"Start typing your country, then pick it from the list.",mobile:"Your WhatsApp number with country code, for example +91 98765 43210.",email:"Use an address you check often, for example name@example.com.",state:"Start typing your state or union territory, then pick it from the list.",city:"Start typing your city or town. If it isn't listed, add it manually.",howHeard:"Choose the option closest to how you found us.",interviewType:"Choose walk-in at our Bengaluru office, or an online meeting.",interview:"Pick a date and a one-hour window. Your time is not confirmed until our team contacts you.",consent:"Tick this to confirm the details are accurate and that we may contact you about this opportunity."};
+  const card=document.createElement("div");card.className="gd-next";card.id="gdNext";card.setAttribute("role","status");card.setAttribute("aria-live","polite");
+  const fh=f.querySelector(".fh");fh?fh.insertAdjacentElement("afterend",card):f.prepend(card);
+  let focusW=null;
+  const fields=()=>[].filter.call(f.querySelectorAll(".fld[data-f]"),w=>w.offsetParent!==null&&!w.closest("[hidden]"));
+  const labelOf=w=>{const l=w.querySelector("label");return l?l.textContent.replace("*","").trim():""};
+  const render=()=>{
+    const ws=fields();const todo=ws.filter(w=>!w.classList.contains("ok"));
+    const w=(focusW&&!focusW.classList.contains("ok")&&ws.includes(focusW))?focusW:todo[0];
+    card.replaceChildren();
+    if(!w){const b=document.createElement("b");b.textContent="All required fields are complete";const s=document.createElement("span");s.textContent="Scroll down inside the phone to Submit application.";card.append(b,s);return}
+    const b=document.createElement("b");b.textContent=(w===focusW?"You're on: ":"Next: ")+labelOf(w);
+    const s=document.createElement("span");s.textContent=HINT[w.dataset.f]||"Fill in this field to continue.";
+    const btn=document.createElement("button");btn.type="button";btn.textContent=w===focusW?"Keep going":"Go to this field";
+    btn.addEventListener("click",()=>{const el=w.querySelector("input,select,textarea,button");w.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"});setTimeout(()=>{el&&el.focus({preventScroll:true})},280)});
+    card.append(b,s,btn);
+  };
+  f.addEventListener("focusin",e=>{const w=e.target.closest&&e.target.closest(".fld[data-f]");if(w){focusW=w;render()}});
+  f.addEventListener("focusout",()=>setTimeout(()=>{if(!f.contains(document.activeElement)){focusW=null;render()}},120));
+  f.addEventListener("input",render);f.addEventListener("change",render);
+  render();
+}
+})();</script>
 </body></html>
