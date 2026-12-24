@@ -1959,6 +1959,12 @@ window.addEventListener('load', function () {
 @media (max-width:700px){.mira-capbox{right:12px;left:12px;width:auto;bottom:84px;max-height:none}}
 @media (prefers-reduced-motion:reduce){.mira-cloud,.mira-scan{animation:none!important}}
 .dock-count,.counter,[class*="count"]{z-index:1}
+
+/* sit just above Mira on the right, clear of the phone form */
+.mira-capbox{right:14px;left:auto;bottom:486px;width:280px;max-height:calc(100vh - 120px);transition:opacity .3s ease}
+@media (min-width:701px) and (max-height:860px){.mira-capbox{bottom:430px;width:260px}}
+.mira-capbox.dim{opacity:.28;pointer-events:none}
+@media (max-width:700px){.mira-capbox{right:12px;left:12px;width:auto;bottom:84px;max-height:none}}
 </style>
 <script>
 (function () {
@@ -2936,4 +2942,5 @@ window.addEventListener('load', function () {
 })();
 
 </script>
+<script>(()=>{const f=document.getElementById('f'),c=document.getElementById('miraCapBox');if(!f||!c)return;f.addEventListener('focusin',()=>c.classList.add('dim'));f.addEventListener('focusout',()=>setTimeout(()=>{if(!f.contains(document.activeElement))c.classList.remove('dim')},150));})();</script>
 </body></html>
