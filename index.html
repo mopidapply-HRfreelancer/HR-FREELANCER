@@ -927,12 +927,12 @@ h1 em,h2 em{background:none!important;-webkit-background-clip:border-box!importa
 .mira-cloud::before{width:54%;height:74%;left:12%;top:-26%}
 .mira-cloud::after{width:40%;height:58%;right:13%;top:-18%}
 @keyframes miraCloudIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
-.mira-cap{margin:0;cursor:pointer;font:600 16px/1.5 'Noto Sans Devanagari','Noto Sans Kannada','Noto Sans Telugu','Noto Sans Tamil',Inter,system-ui,sans-serif;color:#111;text-align:center}
+.mira-cap{margin:0;cursor:pointer;font:600 16px/1.5 'Noto Sans Malayalam','Noto Sans Devanagari','Noto Sans Kannada','Noto Sans Telugu','Noto Sans Malayalam','Noto Sans Tamil',Inter,system-ui,sans-serif;color:#111;text-align:center}
 .mira-cap[hidden],.mira-pick[hidden]{display:none}
 .mira-q{margin:0 0 14px;font:700 15px/1.45 Inter,system-ui,sans-serif;color:#111;text-align:center}
 .mira-q span{display:inline;margin-left:5px;font-size:13px;color:#8a4a2e;font-weight:600}
 .mira-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.mira-opt{font:700 15px/1 'Noto Sans Devanagari','Noto Sans Kannada','Noto Sans Telugu','Noto Sans Tamil',Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#F5966F 0%,#E7704C 100%);border:0;border-radius:16px;padding:13px 8px;cursor:pointer;box-shadow:0 8px 18px -6px #E7704Caa,inset 0 1px 0 #ffffff66;transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+.mira-opt{font:700 15px/1 'Noto Sans Devanagari','Noto Sans Kannada','Noto Sans Telugu','Noto Sans Malayalam','Noto Sans Tamil',Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#F5966F 0%,#E7704C 100%);border:0;border-radius:16px;padding:13px 8px;cursor:pointer;box-shadow:0 8px 18px -6px #E7704Caa,inset 0 1px 0 #ffffff66;transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
 .mira-opt:hover,.mira-opt:focus-visible{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 12px 22px -6px #E7704Ccc,inset 0 1px 0 #ffffff77;outline:none}
 .mira-opt:active{transform:translateY(1px)}
 .mira-ctrl{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #11111214}
@@ -943,7 +943,7 @@ h1 em,h2 em{background:none!important;-webkit-background-clip:border-box!importa
 .owner-credit strong{color:#f5efe9}
 .owner-credit a{color:#f2b38f;text-decoration:none;border-bottom:1px solid #f2b38f66}
 .owner-credit a:hover{color:#fff;border-color:#fff}
-@media (min-width:701px) and (max-height:860px){.mira{width:220px;bottom:84px}#miraCv{width:220px;height:322px}.mira-capbox{bottom:420px;width:280px}.mira-show{bottom:84px}.mira-bar>span:first-child{display:none}}
+@media (min-width:701px) and (max-height:860px){.mira{width:220px;bottom:84px}#miraCv{width:220px;height:322px}.mira-capbox{bottom:400px;width:280px}.mira-show{bottom:84px}.mira-bar>span:first-child{display:none}}
 @media (prefers-reduced-motion:reduce){.mira-cloud,.mira-cloud *{transition:none!important;animation:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1920,6 +1920,45 @@ window.addEventListener('load', function () {
   #depth{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
   #depth i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;background:radial-gradient(circle,#E7704C,transparent 70%);will-change:transform}
 }
+
+/* rich cream + gold, Cormorant type */
+.mira-cloud{background:linear-gradient(180deg,#fbf5ec 0%,#efe3d1 100%);color:#1d1510;box-shadow:0 30px 60px -16px #000e,0 0 0 1px #c9a57a99,inset 0 1px 0 #ffffffb3}
+.mira-cloud::before,.mira-cloud::after{background:linear-gradient(180deg,#fbf5ec,#efe3d1)}
+.mira-cap{font-family:var(--serif),'Noto Sans Malayalam','Noto Sans Devanagari','Noto Sans Kannada','Noto Sans Telugu','Noto Sans Tamil',sans-serif;font-size:21px;font-weight:600;line-height:1.35;color:#1d1510;letter-spacing:.005em}
+.mira-q{font-family:var(--serif);font-size:21px;font-weight:600;color:#1d1510;line-height:1.3}
+.mira-q span{font-family:var(--serif);font-size:16px;color:#9a5330;font-weight:600}
+.mira-opt{font-family:var(--serif),'Noto Sans Malayalam','Noto Sans Devanagari','Noto Sans Kannada','Noto Sans Telugu','Noto Sans Tamil',sans-serif;font-size:19px;font-weight:600;letter-spacing:.01em;border-radius:999px;color:#fff8f0;background:linear-gradient(180deg,#f08f66 0%,#d75d33 100%);box-shadow:inset 0 1px 0 #ffffff66,inset 0 -2px 0 #0000001f,0 10px 22px -8px #d75d3399;border:1px solid #c9a57a80;padding:12px 8px}
+.mira-opt:hover,.mira-opt:focus-visible{background:linear-gradient(180deg,#f7a07a 0%,#e26c40 100%);box-shadow:inset 0 1px 0 #ffffff88,0 14px 26px -8px #d75d33bb}
+.mira-ctrl{border-top:1px solid #c9a57a66}
+.mira-ctrl button{font-family:Inter,system-ui,sans-serif;background:#1d1510;color:#f6e7d2;border:1px solid #c9a57a55;letter-spacing:.02em}
+.mira-ctrl button:hover,.mira-ctrl button:focus-visible,.mira-ctrl button[aria-pressed="true"]{background:#d75d33;color:#fff8f0}
+/* pointer-following glare on cards: a subtle 3D sheen */
+.card,.trust{position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .3s}
+.card::after,.trust::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),#ffffff1f,transparent 62%)}
+.card:hover::after,.trust:hover::after{opacity:1}
+.card:hover,.trust:hover{box-shadow:0 22px 40px -22px #000d,0 0 0 1px #e7704c40}
+@media (prefers-reduced-motion:reduce){.card::after,.trust::after{display:none}}
+
+/* side entrance: slides in from the right with a light sweep, compact */
+.mira-capbox{position:fixed;right:300px;bottom:118px;width:286px;z-index:43;max-height:calc(100vh - 150px)}
+.mira-cloud{padding:16px 16px 12px;border-radius:30px;animation:miraSideIn .8s cubic-bezier(.16,1,.3,1) both;overflow:visible}
+.mira-cloud.flash{animation:miraSideIn .8s cubic-bezier(.16,1,.3,1) both}
+@keyframes miraSideIn{0%{opacity:0;transform:translateX(60px) scale(.96);filter:blur(10px) brightness(1.5);clip-path:inset(0 0 0 100%)}55%{opacity:1;filter:blur(0) brightness(1.08);clip-path:inset(0 0 0 0)}100%{opacity:1;transform:none;filter:none;clip-path:inset(-20px -20px -20px -20px)}}
+.mira-scan{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;background:linear-gradient(100deg,transparent 35%,#ffe2c499 50%,transparent 65%);background-size:250% 100%;background-repeat:no-repeat;animation:miraSweep 1.1s ease-out .15s both}
+@keyframes miraSweep{from{background-position:120% 0}to{background-position:-40% 0}}
+.mira-cloud::after{box-shadow:none}
+.mira-cloud{box-shadow:0 26px 54px -18px #000e,0 0 0 1px #c9a57a99,0 0 38px -6px #E7704C55,inset 0 1px 0 #ffffffb3}
+.mira-cap{font-size:17px;line-height:1.35}
+.mira-q{font-size:18px;margin:0 0 10px}
+.mira-opts{gap:8px}
+.mira-opt{font-size:16px;padding:9px 6px;border-radius:14px}
+.mira-ctrl{margin-top:10px;padding-top:10px}
+.mira-ctrl button{padding:7px 11px;font-size:11px}
+.mira-cloud::before{width:50%;height:60%;left:12%;top:-16%}
+.mira-cloud::after{width:36%;height:48%;right:14%;top:-11%}
+@media (max-width:700px){.mira-capbox{right:12px;left:12px;width:auto;bottom:84px;max-height:none}}
+@media (prefers-reduced-motion:reduce){.mira-cloud,.mira-scan{animation:none!important}}
+.dock-count,.counter,[class*="count"]{z-index:1}
 </style>
 <script>
 (function () {
@@ -2614,7 +2653,7 @@ window.addEventListener('load', function () {
   var hero = document.querySelector('.hero');
   if (!hero) return;
   var tpl = document.createElement('template');
-  tpl.innerHTML = "<div class=\"glance\" aria-label=\"At a glance\"><ul><li>Free to apply</li><li>About 3 minutes to fill the form</li><li>Track your status online</li><li>Work around your availability</li></ul><nav class=\"jump\" aria-label=\"Jump to a section\"><a href=\"#apply\">Apply</a><a href=\"#how\">How it works</a><a href=\"#faq\">FAQ</a><a href=\"#contact\">Contact</a></nav></div>";
+  tpl.innerHTML = "<div class=\"glance\" aria-label=\"At a glance\"><ul><li>Free to apply</li><li>About 3 minutes to fill the form</li><li>Track your status online</li><li>Work around your availability</li></ul></div>";
   hero.insertAdjacentElement('afterend', tpl.content.firstElementChild);
 })();
 </script><script>
@@ -2646,16 +2685,17 @@ window.addEventListener('load', function () {
 </div>
 <button type="button" class="mira-show" id="miraShow" hidden>Show guide</button>
 <div class="mira-capbox" id="miraCapBox">
-  <div class="mira-cloud" id="miraCloud">
+  <div class="mira-cloud" id="miraCloud"><span class="mira-scan" aria-hidden="true"></span>
     <p class="mira-cap" id="miraCap" aria-live="polite" hidden></p>
     <div class="mira-pick" id="miraPick" hidden>
-      <p class="mira-q">Hi, I'm Mira. Which language should I use?<span lang="hi">भाषा चुनें</span><span lang="kn">ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ</span><span lang="te">భాష ఎంచుకోండి</span><span lang="ta">மொழியைத் தேர்ந்தெடுக்கவும்</span></p>
+      <p class="mira-q">Hi, I'm Mira. Which language should I use?</p>
       <div class="mira-opts">
         <button type="button" class="mira-opt" data-lang="en" lang="en">English</button>
         <button type="button" class="mira-opt" data-lang="hi" lang="hi">हिन्दी</button>
         <button type="button" class="mira-opt" data-lang="kn" lang="kn">ಕನ್ನಡ</button>
         <button type="button" class="mira-opt" data-lang="te" lang="te">తెలుగు</button>
         <button type="button" class="mira-opt" data-lang="ta" lang="ta">தமிழ்</button>
+        <button type="button" class="mira-opt" data-lang="ml" lang="ml">മലയാളം</button>
       </div>
     </div>
     <div class="mira-ctrl" role="group" aria-label="Guide controls">
@@ -2673,7 +2713,8 @@ window.addEventListener('load', function () {
     hi: { welcome: 'नमस्ते, मैं मीरा हूँ। मैं आपको Mopid के बारे में और आवेदन करने का तरीका, क़दम-दर-क़दम दिखाऊँगी। आवेदन मुफ़्त है और लगभग 3 मिनट लगते हैं।', about: 'Mopid भारत भर में फ़्रंटलाइन टीमों की भर्ती में बिज़नेस की मदद करता है। आइए, एक झलक देखें।', earn: 'कमाई सफल भर्तियों पर निर्भर करती है। यह फ़िक्स्ड सैलरी नहीं है और इसकी गारंटी नहीं है।', voices: 'यहाँ लोग अपने शब्दों में क्या कहते हैं, देखिए।', do: 'कम से कम एक घंटे का केंद्रित भर्ती काम। आपकी उपलब्धता के अनुसार।', who: 'आपका अनुभव कहीं से भी शुरू हो सकता है। देखें कि यह काम आपकी ज़िंदगी में फ़िट होता है या नहीं।', how: 'यहाँ दिखाया गया है कि आवेदन से लेकर ऑनबोर्डिंग तक फ़्रीलांस काम कैसे आगे बढ़ता है।', faq: 'कोई सवाल है? किसी भी सवाल पर टैप करें और उसका जवाब खुलेगा।', portal: 'पोर्टल एक्सेस तभी मिलता है जब आप चुने जाएँ और ऑनबोर्ड हो जाएँ। सिर्फ़ आवेदन करने से एक्सेस नहीं मिलता।', track: 'अपनी प्रगति जाँचने के लिए, यहाँ अपना रेफ़रेंस नंबर और मोबाइल नंबर डालें।', apply: 'यह आवेदन फ़ॉर्म है। फ़ोन के ऊपर से शुरू करें।', fill: 'हर भाग को क्रम से भरें। तारे (*) वाले फ़ील्ड ज़रूरी हैं।', submit: 'पूरा होने पर फ़ोन के अंदर स्क्रॉल करके नारंगी "Submit application" बटन दबाएँ।', contact: 'आवेदन से पहले सवाल? हमें WhatsApp पर संदेश दें। हम सोमवार से शनिवार, ऑफ़िस के समय में जवाब देते हैं।', privacy: 'देखें कि आपकी जानकारी कैसे इस्तेमाल होती है, प्राइवेसी जानकारी में पढ़ें।', city: 'यह स्काईलाइन भारत में भर्ती का एक चित्रण है, लाइव मैप नहीं।', extras: 'यहाँ उदाहरण आज़माएँ। दिखाई गई कमाई केवल उदाहरण है, गारंटी नहीं।', globe: 'उदाहरण भूमिकाएँ देखने के लिए ग्लोब घुमाएँ। ये आर्क केवल चित्रण के लिए हैं।', pipe: 'यह दिखाता है कि एक उम्मीदवार साइन अप से लेकर ऑफ़र तक कैसे आगे बढ़ता है।', done: 'धन्यवाद। हमारी टीम आपके आवेदन की समीक्षा करेगी। आवेदन करने से पोर्टल एक्सेस नहीं मिलता।' },
     kn: { welcome: 'ನಮಸ್ಕಾರ, ನಾನು ಮೀರಾ. Mopid ಬಗ್ಗೆ ಮತ್ತು ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನವನ್ನು ಹಂತ ಹಂತವಾಗಿ ತೋರಿಸುತ್ತೇನೆ. ಅರ್ಜಿ ಉಚಿತ, ಸುಮಾರು 3 ನಿಮಿಷ ಬೇಕು.', about: 'Mopid ಭಾರತದಾದ್ಯಂತ ಮುಂಚೂಣಿ ತಂಡಗಳನ್ನು ನೇಮಿಸಲು ವ್ಯವಹಾರಗಳಿಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಸಂಕ್ಷಿಪ್ತ ನೋಟ ನೋಡೋಣ.', earn: 'ಗಳಿಕೆ ಯಶಸ್ವಿ ನೇಮಕಾತಿಗಳನ್ನು ಅವಲಂಬಿಸಿದೆ. ಇದು ಸ್ಥಿರ ಸಂಬಳವಲ್ಲ ಮತ್ತು ಖಾತರಿ ಇಲ್ಲ.', voices: 'ಜನರು ತಮ್ಮ ಮಾತುಗಳಲ್ಲಿ ಏನು ಹೇಳುತ್ತಾರೆ ಎಂಬುದನ್ನು ಇಲ್ಲಿ ನೋಡಿ.', do: 'ಕನಿಷ್ಠ ಒಂದು ಗಂಟೆಯ ಕೇಂದ್ರೀಕೃತ ನೇಮಕಾತಿ ಕೆಲಸ. ನಿಮ್ಮ ಲಭ್ಯತೆಗೆ ಅನುಗುಣವಾಗಿ.', who: 'ನಿಮ್ಮ ಅನುಭವ ಎಲ್ಲಿಂದಾದರೂ ಪ್ರಾರಂಭವಾಗಬಹುದು. ಈ ಕೆಲಸ ನಿಮ್ಮ ಜೀವನಕ್ಕೆ ಹೊಂದುತ್ತದೆಯೇ ನೋಡಿ.', how: 'ಅರ್ಜಿಯಿಂದ ಆನ್‌ಬೋರ್ಡಿಂಗ್‌ವರೆಗೆ ಫ್ರೀಲಾನ್ಸ್ ಕೆಲಸ ಹೇಗೆ ಸಾಗುತ್ತದೆ ಎಂಬುದು ಇಲ್ಲಿದೆ.', faq: 'ಪ್ರಶ್ನೆ ಇದೆಯೇ? ಯಾವುದೇ ಪ್ರಶ್ನೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ, ಉತ್ತರ ತೆರೆಯುತ್ತದೆ.', portal: 'ನೀವು ಆಯ್ಕೆಯಾಗಿ ಆನ್‌ಬೋರ್ಡ್ ಆದ ನಂತರವೇ ಪೋರ್ಟಲ್ ಪ್ರವೇಶ ಸಿಗುತ್ತದೆ. ಅರ್ಜಿ ಸಲ್ಲಿಸುವುದರಿಂದ ಮಾತ್ರ ಪ್ರವೇಶ ಸಿಗುವುದಿಲ್ಲ.', track: 'ನಿಮ್ಮ ಪ್ರಗತಿ ಪರಿಶೀಲಿಸಲು, ಇಲ್ಲಿ ನಿಮ್ಮ ರೆಫರೆನ್ಸ್ ಸಂಖ್ಯೆ ಮತ್ತು ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.', apply: 'ಇದು ಅರ್ಜಿ ಫಾರ್ಮ್. ಫೋನ್‌ನ ಮೇಲ್ಭಾಗದಿಂದ ಪ್ರಾರಂಭಿಸಿ.', fill: 'ಪ್ರತಿ ವಿಭಾಗವನ್ನು ಕ್ರಮವಾಗಿ ಭರ್ತಿ ಮಾಡಿ. ನಕ್ಷತ್ರ (*) ಇರುವ ಕ್ಷೇತ್ರಗಳು ಮುಖ್ಯ.', submit: 'ಮುಗಿದ ನಂತರ, ಫೋನ್ ಒಳಗೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ ಕಿತ್ತಳೆ "Submit application" ಬಟನ್ ಒತ್ತಿ.', contact: 'ಅರ್ಜಿ ಮೊದಲು ಪ್ರಶ್ನೆಗಳಿವೆಯೇ? WhatsApp ನಲ್ಲಿ ಸಂದೇಶ ಕಳುಹಿಸಿ. ಸೋಮವಾರದಿಂದ ಶನಿವಾರ, ಕಚೇರಿ ಸಮಯದಲ್ಲಿ ಉತ್ತರಿಸುತ್ತೇವೆ.', privacy: 'ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ಹೇಗೆ ಬಳಸಲಾಗುತ್ತದೆ ಎಂಬುದನ್ನು ಗೌಪ್ಯತಾ ಮಾಹಿತಿಯಲ್ಲಿ ಓದಿ.', city: 'ಈ ಸ್ಕೈಲೈನ್ ಭಾರತದಾದ್ಯಂತ ನೇಮಕಾತಿಯ ಚಿತ್ರಣ, ಲೈವ್ ನಕ್ಷೆ ಅಲ್ಲ.', extras: 'ಇಲ್ಲಿ ಉದಾಹರಣೆಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ. ತೋರಿಸಿದ ಗಳಿಕೆ ಕೇವಲ ಉದಾಹರಣೆ, ಖಾತರಿಯಲ್ಲ.', globe: 'ಉದಾಹರಣೆ ಪಾತ್ರಗಳನ್ನು ನೋಡಲು ಗ್ಲೋಬ್ ತಿರುಗಿಸಿ. ಈ ಆರ್ಕ್‌ಗಳು ಕೇವಲ ಚಿತ್ರಣಕ್ಕಾಗಿ.', pipe: 'ಒಬ್ಬ ಅಭ್ಯರ್ಥಿ ಸೈನ್ ಅಪ್‌ನಿಂದ ಆಫರ್‌ವರೆಗೆ ಹೇಗೆ ಸಾಗುತ್ತಾರೆ ಎಂಬುದನ್ನು ಇದು ತೋರಿಸುತ್ತದೆ.', done: 'ಧನ್ಯವಾದಗಳು. ನಮ್ಮ ತಂಡ ನಿಮ್ಮ ಅರ್ಜಿಯನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ. ಅರ್ಜಿ ಸಲ್ಲಿಸುವುದರಿಂದ ಪೋರ್ಟಲ್ ಪ್ರವೇಶ ಸಿಗುವುದಿಲ್ಲ.' },
     te: { welcome: 'నమస్కారం, నేను మీరా. Mopid గురించి, దరఖాస్తు ఎలా చేయాలో అడుగడుగునా చూపిస్తాను. దరఖాస్తు ఉచితం, సుమారు 3 నిమిషాలు పడుతుంది.', about: 'Mopid భారతదేశం అంతటా ఫ్రంట్‌లైన్ బృందాలను నియమించడంలో వ్యాపారాలకు సహాయం చేస్తుంది. ఒక చిన్న పరిచయం చూద్దాం.', earn: 'ఆదాయం విజయవంతమైన నియామకాలపై ఆధారపడి ఉంటుంది. ఇది స్థిర జీతం కాదు, హామీ కూడా లేదు.', voices: 'ప్రజలు తమ మాటల్లో ఏమి చెబుతున్నారో ఇక్కడ చూడండి.', do: 'కనీసం ఒక గంట కేంద్రీకృత నియామక పని. మీ లభ్యతను బట్టి.', who: 'మీ అనుభవం ఎక్కడి నుంచైనా మొదలవ్వవచ్చు. ఈ పని మీ జీవితానికి సరిపోతుందో చూడండి.', how: 'దరఖాస్తు నుంచి ఆన్‌బోర్డింగ్ వరకు ఫ్రీలాన్స్ పని ఎలా సాగుతుందో ఇక్కడ ఉంది.', faq: 'ప్రశ్న ఉందా? ఏ ప్రశ్నపైనైనా నొక్కండి, సమాధానం తెరుచుకుంటుంది.', portal: 'మీరు ఎంపికై ఆన్‌బోర్డ్ అయిన తర్వాతే పోర్టల్ యాక్సెస్ వస్తుంది. దరఖాస్తు చేయడం వల్ల మాత్రమే యాక్సెస్ రాదు.', track: 'మీ ప్రగతిని చూడటానికి, ఇక్కడ మీ రిఫరెన్స్ నంబర్, మొబైల్ నంబర్ ఇవ్వండి.', apply: 'ఇది దరఖాస్తు ఫారం. ఫోన్ పై భాగం నుంచి మొదలు పెట్టండి.', fill: 'ప్రతి విభాగాన్ని క్రమంగా నింపండి. నక్షత్రం (*) ఉన్న ఫీల్డ్‌లు ముఖ్యమైనవి.', submit: 'పూర్తయ్యాక, ఫోన్ లోపల స్క్రోల్ చేసి నారింజ రంగు "Submit application" బటన్ నొక్కండి.', contact: 'దరఖాస్తుకు ముందు ప్రశ్నలా? WhatsApp లో మెసేజ్ పంపండి. సోమవారం నుంచి శనివారం వరకు, కార్యాలయ సమయంలో సమాధానం ఇస్తాము.', privacy: 'మీ వివరాలు ఎలా ఉపయోగిస్తారో గోప్యతా సమాచారంలో చదవండి.', city: 'ఈ స్కైలైన్ భారతదేశంలో నియామకానికి ఒక చిత్రణ మాత్రమే, లైవ్ మ్యాప్ కాదు.', extras: 'ఇక్కడ ఉదాహరణలను ప్రయత్నించండి. చూపిన ఆదాయం కేవలం ఉదాహరణ, హామీ కాదు.', globe: 'ఉదాహరణ పాత్రలను చూడటానికి గ్లోబ్‌ను తిప్పండి. ఈ ఆర్క్‌లు చిత్రణ కోసం మాత్రమే.', pipe: 'ఒక అభ్యర్థి సైన్ అప్ నుంచి ఆఫర్ వరకు ఎలా ముందుకు సాగుతారో ఇది చూపుతుంది.', done: 'ధన్యవాదాలు. మా బృందం మీ దరఖాస్తును సమీక్షిస్తుంది. దరఖాస్తు చేయడం వల్ల పోర్టల్ యాక్సెస్ రాదు.' },
-    ta: { welcome: 'வணக்கம், நான் மீரா. Mopid பற்றியும் விண்ணப்பிப்பது எப்படி என்றும் படிப்படியாகக் காட்டுகிறேன். விண்ணப்பம் இலவசம், சுமார் 3 நிமிடங்கள் ஆகும்.', about: 'Mopid இந்தியா முழுவதும் களப்பணி குழுக்களை பணியமர்த்த வணிகங்களுக்கு உதவுகிறது. ஒரு சிறு பார்வை பார்ப்போம்.', earn: 'வருமானம் வெற்றிகரமான பணியமர்த்தல்களைப் பொறுத்தது. இது நிலையான சம்பளம் அல்ல; உத்தரவாதமும் இல்லை.', voices: 'மக்கள் தங்கள் சொற்களில் என்ன சொல்கிறார்கள் என்று இங்கே பாருங்கள்.', do: 'குறைந்தது ஒரு மணி நேர கவனம் செலுத்தும் பணியமர்த்தல் வேலை. உங்கள் கிடைக்கும் நேரத்திற்கு ஏற்ப.', who: 'உங்கள் அனுபவம் எங்கிருந்தும் தொடங்கலாம். இந்த வேலை உங்கள் வாழ்க்கைக்குப் பொருந்துமா என்று பாருங்கள்.', how: 'விண்ணப்பத்திலிருந்து ஆன்போர்டிங் வரை ஃப்ரீலான்ஸ் வேலை எப்படி முன்னேறுகிறது என்பது இங்கே.', faq: 'கேள்வி உள்ளதா? எந்தக் கேள்வியையும் தட்டுங்கள், பதில் திறக்கும்.', portal: 'நீங்கள் தேர்ந்தெடுக்கப்பட்டு ஆன்போர்டு ஆன பின்னரே போர்ட்டல் அணுகல் கிடைக்கும். விண்ணப்பிப்பதால் மட்டும் அணுகல் கிடைக்காது.', track: 'உங்கள் முன்னேற்றத்தைப் பார்க்க, இங்கே உங்கள் குறிப்பு எண்ணையும் கைபேசி எண்ணையும் உள்ளிடுங்கள்.', apply: 'இது விண்ணப்பப் படிவம். தொலைபேசியின் மேலிருந்து தொடங்குங்கள்.', fill: 'ஒவ்வொரு பகுதியையும் வரிசையாக நிரப்புங்கள். நட்சத்திரக் (*) குறி உள்ள புலங்கள் முக்கியம்.', submit: 'முடிந்ததும், தொலைபேசிக்குள் கீழே உருட்டி ஆரஞ்சு "Submit application" பொத்தானைத் தட்டுங்கள்.', contact: 'விண்ணப்பிக்கும் முன் கேள்விகளா? WhatsApp-இல் செய்தி அனுப்புங்கள். திங்கள் முதல் சனி வரை, அலுவலக நேரத்தில் பதிலளிப்போம்.', privacy: 'உங்கள் விவரங்கள் எவ்வாறு பயன்படுத்தப்படுகின்றன என்பதை தனியுரிமைத் தகவலில் படியுங்கள்.', city: 'இந்த வானலை இந்தியா முழுவதும் பணியமர்த்தலின் ஓர் உருவகம் மட்டுமே, நேரடி வரைபடம் அல்ல.', extras: 'இங்கே எடுத்துக்காட்டுகளை முயலுங்கள். காட்டப்படும் வருமானம் எடுத்துக்காட்டு மட்டுமே, உத்தரவாதம் அல்ல.', globe: 'எடுத்துக்காட்டுப் பாத்திரங்களைப் பார்க்க உலகத்தைச் சுழற்றுங்கள். இந்த வளைவுகள் உருவகத்திற்கு மட்டுமே.', pipe: 'ஒரு வேட்பாளர் பதிவு செய்வதிலிருந்து சலுகை பெறும் வரை எவ்வாறு முன்னேறுகிறார் என்பதை இது காட்டுகிறது.', done: 'நன்றி. எங்கள் குழு உங்கள் விண்ணப்பத்தை மதிப்பாய்வு செய்யும். விண்ணப்பிப்பதால் போர்ட்டல் அணுகல் கிடைக்காது.' }
+    ta: { welcome: 'வணக்கம், நான் மீரா. Mopid பற்றியும் விண்ணப்பிப்பது எப்படி என்றும் படிப்படியாகக் காட்டுகிறேன். விண்ணப்பம் இலவசம், சுமார் 3 நிமிடங்கள் ஆகும்.', about: 'Mopid இந்தியா முழுவதும் களப்பணி குழுக்களை பணியமர்த்த வணிகங்களுக்கு உதவுகிறது. ஒரு சிறு பார்வை பார்ப்போம்.', earn: 'வருமானம் வெற்றிகரமான பணியமர்த்தல்களைப் பொறுத்தது. இது நிலையான சம்பளம் அல்ல; உத்தரவாதமும் இல்லை.', voices: 'மக்கள் தங்கள் சொற்களில் என்ன சொல்கிறார்கள் என்று இங்கே பாருங்கள்.', do: 'குறைந்தது ஒரு மணி நேர கவனம் செலுத்தும் பணியமர்த்தல் வேலை. உங்கள் கிடைக்கும் நேரத்திற்கு ஏற்ப.', who: 'உங்கள் அனுபவம் எங்கிருந்தும் தொடங்கலாம். இந்த வேலை உங்கள் வாழ்க்கைக்குப் பொருந்துமா என்று பாருங்கள்.', how: 'விண்ணப்பத்திலிருந்து ஆன்போர்டிங் வரை ஃப்ரீலான்ஸ் வேலை எப்படி முன்னேறுகிறது என்பது இங்கே.', faq: 'கேள்வி உள்ளதா? எந்தக் கேள்வியையும் தட்டுங்கள், பதில் திறக்கும்.', portal: 'நீங்கள் தேர்ந்தெடுக்கப்பட்டு ஆன்போர்டு ஆன பின்னரே போர்ட்டல் அணுகல் கிடைக்கும். விண்ணப்பிப்பதால் மட்டும் அணுகல் கிடைக்காது.', track: 'உங்கள் முன்னேற்றத்தைப் பார்க்க, இங்கே உங்கள் குறிப்பு எண்ணையும் கைபேசி எண்ணையும் உள்ளிடுங்கள்.', apply: 'இது விண்ணப்பப் படிவம். தொலைபேசியின் மேலிருந்து தொடங்குங்கள்.', fill: 'ஒவ்வொரு பகுதியையும் வரிசையாக நிரப்புங்கள். நட்சத்திரக் (*) குறி உள்ள புலங்கள் முக்கியம்.', submit: 'முடிந்ததும், தொலைபேசிக்குள் கீழே உருட்டி ஆரஞ்சு "Submit application" பொத்தானைத் தட்டுங்கள்.', contact: 'விண்ணப்பிக்கும் முன் கேள்விகளா? WhatsApp-இல் செய்தி அனுப்புங்கள். திங்கள் முதல் சனி வரை, அலுவலக நேரத்தில் பதிலளிப்போம்.', privacy: 'உங்கள் விவரங்கள் எவ்வாறு பயன்படுத்தப்படுகின்றன என்பதை தனியுரிமைத் தகவலில் படியுங்கள்.', city: 'இந்த வானலை இந்தியா முழுவதும் பணியமர்த்தலின் ஓர் உருவகம் மட்டுமே, நேரடி வரைபடம் அல்ல.', extras: 'இங்கே எடுத்துக்காட்டுகளை முயலுங்கள். காட்டப்படும் வருமானம் எடுத்துக்காட்டு மட்டுமே, உத்தரவாதம் அல்ல.', globe: 'எடுத்துக்காட்டுப் பாத்திரங்களைப் பார்க்க உலகத்தைச் சுழற்றுங்கள். இந்த வளைவுகள் உருவகத்திற்கு மட்டுமே.', pipe: 'ஒரு வேட்பாளர் பதிவு செய்வதிலிருந்து சலுகை பெறும் வரை எவ்வாறு முன்னேறுகிறார் என்பதை இது காட்டுகிறது.', done: 'நன்றி. எங்கள் குழு உங்கள் விண்ணப்பத்தை மதிப்பாய்வு செய்யும். விண்ணப்பிப்பதால் போர்ட்டல் அணுகல் கிடைக்காது.' },
+    ml: { welcome: "നമസ്കാരം, ഞാൻ മീര. Mopid-നെക്കുറിച്ചും അപേക്ഷിക്കുന്ന വിധവും ഘട്ടം ഘട്ടമായി ഞാൻ കാണിച്ചുതരാം. അപേക്ഷ സൗജന്യമാണ്, ഏകദേശം 3 മിനിറ്റ് മതി.", about: "Mopid ഇന്ത്യയിലുടനീളം ഫ്രണ്ട്‌ലൈൻ ടീമുകളെ നിയമിക്കാൻ ബിസിനസുകളെ സഹായിക്കുന്നു. ഞങ്ങൾ ആരാണെന്ന് ഒരു ചെറിയ നോട്ടം നോക്കാം.", earn: "വരുമാനം വിജയകരമായ നിയമനങ്ങളെ ആശ്രയിച്ചിരിക്കുന്നു. ഇത് സ്ഥിരശമ്പളമല്ല, ഉറപ്പുമില്ല.", voices: "ആളുകൾ സ്വന്തം വാക്കുകളിൽ എന്തു പറയുന്നു എന്ന് ഇവിടെ കാണൂ.", do: "കുറഞ്ഞത് ഒരു മണിക്കൂർ ശ്രദ്ധയോടെയുള്ള നിയമന ജോലി. നിങ്ങളുടെ ലഭ്യതയ്ക്ക് അനുസരിച്ച്.", who: "നിങ്ങളുടെ അനുഭവം എവിടെ നിന്നും തുടങ്ങാം. ഈ ജോലി നിങ്ങളുടെ ജീവിതത്തിന് ചേരുമോ എന്ന് നോക്കൂ.", how: "അപേക്ഷ മുതൽ ഓൺബോർഡിങ് വരെ ഫ്രീലാൻസ് ജോലി എങ്ങനെ മുന്നോട്ടുപോകുന്നു എന്ന് ഇതാ.", faq: "ചോദ്യമുണ്ടോ? ഏത് ചോദ്യത്തിലും ടാപ്പ് ചെയ്യൂ, ഉത്തരം തുറക്കും.", portal: "നിങ്ങൾ തിരഞ്ഞെടുക്കപ്പെട്ട് ഓൺബോർഡ് ആയ ശേഷമേ പോർട്ടൽ ആക്സസ് ലഭിക്കൂ. അപേക്ഷിക്കുന്നത് മാത്രം ആക്സസ് നൽകില്ല.", track: "നിങ്ങളുടെ പുരോഗതി പരിശോധിക്കാൻ, ഇവിടെ നിങ്ങളുടെ റഫറൻസ് നമ്പറും മൊബൈൽ നമ്പറും നൽകൂ.", apply: "ഇതാണ് അപേക്ഷാ ഫോം. ഫോണിന്റെ മുകളിൽ നിന്ന് തുടങ്ങൂ.", fill: "ഓരോ ഭാഗവും ക്രമത്തിൽ പൂരിപ്പിക്കൂ. നക്ഷത്രചിഹ്നമുള്ള ഫീൽഡുകൾ പ്രധാനമാണ്.", submit: "പൂർത്തിയായാൽ ഫോണിനുള്ളിൽ സ്ക്രോൾ ചെയ്ത് ഓറഞ്ച് നിറത്തിലുള്ള \"Submit application\" ബട്ടൺ അമർത്തൂ.", contact: "അപേക്ഷയ്ക്ക് മുമ്പ് ചോദ്യങ്ങളുണ്ടോ? WhatsApp-ൽ സന്ദേശം അയയ്ക്കൂ. തിങ്കൾ മുതൽ ശനി വരെ, ഓഫീസ് സമയത്ത് ഞങ്ങൾ മറുപടി നൽകുന്നു.", privacy: "നിങ്ങളുടെ വിവരങ്ങൾ എങ്ങനെ ഉപയോഗിക്കുന്നു എന്ന് കാണാൻ സ്വകാര്യതാ വിവരങ്ങൾ വായിക്കൂ.", city: "ഈ സ്കൈലൈൻ ഇന്ത്യയിലുടനീളമുള്ള നിയമനത്തിന്റെ ഒരു ചിത്രീകരണമാണ്, തത്സമയ മാപ്പല്ല.", extras: "ഇവിടെ ഉദാഹരണങ്ങൾ പരീക്ഷിക്കൂ. കാണിച്ചിരിക്കുന്ന വരുമാനം ഉദാഹരണം മാത്രമാണ്, ഉറപ്പല്ല.", globe: "ഉദാഹരണ റോളുകൾ കാണാൻ ഗ്ലോബ് തിരിക്കൂ. ഈ വളവുകൾ ചിത്രീകരണത്തിന് മാത്രം.", pipe: "ഒരു ഉദ്യോഗാർഥി സൈൻ അപ്പ് മുതൽ ഓഫർ വരെ എങ്ങനെ മുന്നേറുന്നു എന്ന് ഇത് കാണിക്കുന്നു.", done: "നന്ദി. ഞങ്ങളുടെ ടീം നിങ്ങളുടെ അപേക്ഷ പരിശോധിക്കും. അപേക്ഷിക്കുന്നത് പോർട്ടൽ ആക്സസ് നൽകില്ല." }
   };
   // id, pose, where to point / trigger
   var SCENES = [
@@ -2710,7 +2751,7 @@ window.addEventListener('load', function () {
   // ---- figure: woman in a dark blazer, white blouse, long brown hair (built from primitives) ----
   var W = 260, H = 380;
   var renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(W, H, false);
   var scene = new THREE.Scene();
   var cam = new THREE.PerspectiveCamera(32, W / H, 0.1, 50);
@@ -2847,8 +2888,9 @@ window.addEventListener('load', function () {
     var el = elFor(sc); aim = el && el.getBoundingClientRect().height > 0 ? el : null;
   }
   function play(id) { if (!chosen || hidden || paused || played[id]) return; show(id); }
-  function showCap(text) { pick.hidden = true; cap.hidden = false; cap.textContent = text; }
-  function showPicker() { cap.hidden = true; pick.hidden = false; pose = 'wave'; aim = null; speakingUntil = performance.now() + 5000; }
+  function flashCloud() { cloud.classList.remove('flash'); void cloud.offsetWidth; cloud.classList.add('flash'); }
+  function showCap(text) { pick.hidden = true; cap.hidden = false; cap.textContent = text; flashCloud(); }
+  function showPicker() { cap.hidden = true; pick.hidden = false; flashCloud(); pose = 'wave'; aim = null; speakingUntil = performance.now() + 5000; }
   function choose(code) {
     if (!LANGS[code]) return;
     lang = code; chosen = true;
